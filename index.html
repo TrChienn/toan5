@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <title>Ôn Tập Toán Lớp 5 - Luyện Đề Hằng Ngày</title>
+
+    <!-- KaTeX CDN (phiên bản cố định 0.16.11) -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+      crossorigin="anonymous"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+      crossorigin="anonymous"
+    ></script>
+
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">📐</span>
+          <div>
+            <h1 class="brand-title">Ôn Tập Toán Lớp 5</h1>
+            <p class="brand-subtitle">Kết nối tri thức • Luyện đề hằng ngày</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Thanh thông báo bài nộp chờ gửi lại khi có mạng -->
+    <div
+      id="pending-banner"
+      class="pending-banner hidden"
+      role="status"
+      aria-live="polite"
+    >
+      <div class="container pending-inner">
+        <span id="pending-text">Bạn có bài làm chưa gửi được do mất mạng.</span>
+        <button
+          type="button"
+          id="btn-retry-pending"
+          class="btn btn-sm btn-warning"
+        >
+          Gửi lại ngay
+        </button>
+      </div>
+    </div>
+
+    <main class="container main-content">
+      <!-- ==================== MÀN HÌNH 1: CHỌN ĐỀ & TÊN ==================== -->
+      <section id="screen-home" class="screen" aria-labelledby="home-heading">
+        <h2 id="home-heading" class="visually-hidden">
+          Chọn học sinh và đề ôn tập
+        </h2>
+
+        <div class="card student-card">
+          <h3 class="card-title">1. Chọn tên học sinh</h3>
+          <div class="form-group">
+            <label for="student-select" class="form-label">Danh sách lớp</label>
+            <select id="student-select" class="form-control">
+              <option value="">-- Đang tải danh sách... --</option>
+            </select>
+          </div>
+
+          <div id="new-student-wrap" class="form-group hidden">
+            <label for="student-input" class="form-label"
+              >Nhập họ và tên của con</label
+            >
+            <input
+              type="text"
+              id="student-input"
+              class="form-control"
+              maxlength="50"
+              autocomplete="name"
+              placeholder="Ví dụ: Nguyễn Minh An"
+            />
+            <div
+              id="name-suggestion"
+              class="name-suggestion hidden"
+              aria-live="polite"
+            ></div>
+          </div>
+          <p id="student-error" class="field-error hidden" role="alert"></p>
+        </div>
+
+        <div class="card exam-list-card">
+          <div class="card-header-row">
+            <h3 class="card-title">2. Chọn đề luyện tập</h3>
+            <button
+              type="button"
+              id="btn-reload-exams"
+              class="btn btn-ghost btn-sm"
+            >
+              Tải lại đề
+            </button>
+          </div>
+
+          <div id="exam-list-status" class="status-box" aria-live="polite">
+            Đang tải danh sách đề...
+          </div>
+          <div
+            id="exam-list"
+            class="exam-grid"
+            role="radiogroup"
+            aria-label="Danh sách đề ôn tập"
+          ></div>
+        </div>
+
+        <div class="start-bar">
+          <button
+            type="button"
+            id="btn-start-exam"
+            class="btn btn-primary btn-lg btn-block"
+            disabled
+          >
+            Bắt đầu làm bài
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== MÀN HÌNH 2: LÀM BÀI ==================== -->
+      <section
+        id="screen-exam"
+        class="screen hidden"
+        aria-labelledby="exam-title-heading"
+      >
+        <!-- Thanh đồng hồ ghim cố định -->
+        <div class="sticky-exam-bar">
+          <div class="exam-bar-top">
+            <div class="exam-meta">
+              <h2 id="exam-title-heading" class="exam-bar-title">Đề ôn tập</h2>
+              <p id="exam-student-label" class="exam-bar-student"></p>
+            </div>
+            <div
+              id="timer-box"
+              class="timer-box"
+              aria-live="off"
+              aria-label="Thời gian còn lại"
+            >
+              <span class="timer-icon" aria-hidden="true">⏱</span>
+              <span id="timer-display">40:00</span>
+            </div>
+          </div>
+          <div
+            id="timer-sr-alert"
+            class="visually-hidden"
+            aria-live="assertive"
+          ></div>
+
+          <!-- Bảng điều hướng câu hỏi -->
+          <nav class="question-nav" aria-label="Điều hướng câu hỏi">
+            <div id="question-nav-list" class="question-nav-list"></div>
+          </nav>
+        </div>
+
+        <div
+          id="draft-photo-notice"
+          class="alert alert-info hidden"
+          role="status"
+        >
+          Bài làm trước đó đã được khôi phục. Lưu ý: ảnh bài tự luận không lưu
+          trên máy, nếu con đã chụp trước đó hãy chụp lại nhé!
+        </div>
+
+        <div id="questions-container" class="questions-container"></div>
+
+        <div class="submit-footer">
+          <button
+            type="button"
+            id="btn-open-submit"
+            class="btn btn-success btn-lg btn-block"
+          >
+            Nộp bài
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== MÀN HÌNH 3: KẾT QUẢ & LỜI GIẢI ==================== -->
+      <section
+        id="screen-result"
+        class="screen hidden"
+        aria-labelledby="result-heading"
+      >
+        <div class="card result-summary-card">
+          <h2 id="result-heading" class="result-title">Hoàn thành bài làm!</h2>
+          <p id="result-meta" class="result-meta"></p>
+
+          <div class="score-highlight">
+            <div class="score-label">Điểm Trắc nghiệm</div>
+            <div id="result-score" class="score-value">0 / 5 đ</div>
+            <p class="score-note">
+              Phần Tự luận (5 điểm) sẽ được thầy/cô chấm và cộng vào bảng điểm.
+            </p>
+          </div>
+
+          <!-- Trạng thái gửi về Google Sheets -->
+          <div
+            id="sync-status-box"
+            class="sync-status sync-loading"
+            role="status"
+            aria-live="polite"
+          >
+            <span id="sync-status-text"
+              >⏳ Đang lưu kết quả lên hệ thống...</span
+            >
+            <button
+              type="button"
+              id="btn-resend-current"
+              class="btn btn-sm btn-warning hidden"
+            >
+              Gửi lại
+            </button>
+          </div>
+
+          <div class="result-actions">
+            <button type="button" id="btn-back-home" class="btn btn-primary">
+              Về trang chọn đề
+            </button>
+            <button
+              type="button"
+              id="btn-scroll-review"
+              class="btn btn-outline"
+            >
+              Xem lại bài &amp; Lời giải
+            </button>
+          </div>
+        </div>
+
+        <div id="review-container" class="review-container"></div>
+      </section>
+    </main>
+
+    <!-- Hộp thoại xác nhận dùng chung (Tiếp tục nháp / Xác nhận nộp bài) -->
+    <div
+      id="modal-overlay"
+      class="modal-overlay hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+      <div class="modal-box">
+        <h3 id="modal-title" class="modal-title">Xác nhận</h3>
+        <p id="modal-message" class="modal-message"></p>
+        <div class="modal-actions">
+          <button type="button" id="modal-btn-cancel" class="btn btn-outline">
+            Hủy
+          </button>
+          <button type="button" id="modal-btn-confirm" class="btn btn-primary">
+            Đồng ý
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

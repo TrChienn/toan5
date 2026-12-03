@@ -1,0 +1,172 @@
+{
+  "id": "ngay-1",
+  "title": "Đề ôn tập Toán 5 - Ngày 1 (Phân số, Số thập phân & Diện tích)",
+  "duration": 40,
+  "total_points": 10,
+  "questions": [
+    {
+      "no": 1,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Chữ số $7$ trong số thập phân $25{,}374$ có giá trị là bao nhiêu?",
+      "options": {
+        "A": "$\\frac{7}{10}$",
+        "B": "$\\frac{7}{100}$",
+        "C": "$\\frac{7}{1000}$",
+        "D": "$70$"
+      },
+      "answer": "B",
+      "explanation": "Trong số $25{,}374$, chữ số $7$ đứng ở hàng phần trăm nên có giá trị là $\\frac{7}{100}$."
+    },
+    {
+      "no": 2,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Hỗn số $3\\frac{2}{5}$ viết dưới dạng phân số là:",
+      "options": {
+        "A": "$\\frac{17}{5}$",
+        "B": "$\\frac{11}{5}$",
+        "C": "$\\frac{15}{5}$",
+        "D": "$\\frac{10}{5}$"
+      },
+      "answer": "A",
+      "explanation": "Ta có $3\\frac{2}{5} = \\frac{3 \\times 5 + 2}{5} = \\frac{17}{5}$."
+    },
+    {
+      "no": 3,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Số thích hợp điền vào chỗ chấm: $2\\text{ ha } 350\\text{ m}^2 = \\dots\\text{ m}^2$ là:",
+      "options": {
+        "A": "$2350$",
+        "B": "$23\\,500$",
+        "C": "$20\\,350$",
+        "D": "$200\\,350$"
+      },
+      "answer": "C",
+      "explanation": "Vì $1\\text{ ha} = 10\\,000\\text{ m}^2$ nên $2\\text{ ha } 350\\text{ m}^2 = 20\\,000\\text{ m}^2 + 350\\text{ m}^2 = 20\\,350\\text{ m}^2$."
+    },
+    {
+      "no": 4,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Kết quả của phép tính $\\frac{5}{6} + \\frac{3}{4}$ là:",
+      "options": {
+        "A": "$\\frac{8}{10}$",
+        "B": "$\\frac{19}{12}$",
+        "C": "$\\frac{17}{12}$",
+        "D": "$\\frac{15}{24}$"
+      },
+      "answer": "B",
+      "explanation": "Quy đồng mẫu số chung là $12$: $\\frac{5}{6} + \\frac{3}{4} = \\frac{10}{12} + \\frac{9}{12} = \\frac{19}{12}$."
+    },
+    {
+      "no": 5,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Lớp 5A có $18$ bạn nữ và $12$ bạn nam. Tỉ số của số bạn nam và số học sinh cả lớp là:",
+      "options": {
+        "A": "$\\frac{2}{3}$",
+        "B": "$\\frac{3}{5}$",
+        "C": "$\\frac{2}{5}$",
+        "D": "$\\frac{3}{2}$"
+      },
+      "answer": "C",
+      "explanation": "Tổng số học sinh cả lớp là $18 + 12 = 30$ (học sinh). Tỉ số của số bạn nam và số học sinh cả lớp là $\\frac{12}{30} = \\frac{2}{5}$."
+    },
+    {
+      "no": 6,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Trên bản đồ tỉ lệ $1 : 10\\,000$, quãng đường từ nhà Minh đến trường dài $4\\text{ cm}$. Độ dài thật của quãng đường đó là:",
+      "options": {
+        "A": "$40\\text{ m}$",
+        "B": "$400\\text{ m}$",
+        "C": "$4\\text{ km}$",
+        "D": "$40\\text{ km}$"
+      },
+      "answer": "B",
+      "explanation": "Độ dài thật của quãng đường là $4 \\times 10\\,000 = 40\\,000\\text{ cm} = 400\\text{ m}$."
+    },
+    {
+      "no": 7,
+      "type": "true_false",
+      "points": 1,
+      "question": "Xét các khẳng định sau về số thập phân và đơn vị đo diện tích. Chọn Đúng hoặc Sai cho mỗi ý:",
+      "sub_items": [
+        {
+          "key": "a",
+          "text": "$3{,}5\\text{ km}^2 = 350\\text{ ha}$",
+          "answer": true,
+          "explanation": "Vì $1\\text{ km}^2 = 100\\text{ ha}$ nên $3{,}5\\text{ km}^2 = 3{,}5 \\times 100 = 350\\text{ ha}$."
+        },
+        {
+          "key": "b",
+          "text": "Phân số $\\frac{3}{8}$ viết dưới dạng số thập phân là $0{,}38$.",
+          "answer": false,
+          "explanation": "Ta có $\\frac{3}{8} = \\frac{3 \\times 125}{8 \\times 125} = \\frac{375}{1000} = 0{,}375$, không phải $0{,}38$."
+        },
+        {
+          "key": "c",
+          "text": "Làm tròn số $47{,}682$ đến hàng phần mười ta được $47{,}7$.",
+          "answer": true,
+          "explanation": "Chữ số ở hàng phần trăm là $8 \\ge 5$ nên khi làm tròn đến hàng phần mười ta tăng hàng phần mười thêm $1$, được $47{,}7$."
+        },
+        {
+          "key": "d",
+          "text": "$4\\text{ m}^2\\ 5\\text{ dm}^2 = 4{,}5\\text{ m}^2$",
+          "answer": false,
+          "explanation": "Vì $1\\text{ m}^2 = 100\\text{ dm}^2$ nên $5\\text{ dm}^2 = 0{,}05\\text{ m}^2$. Do đó $4\\text{ m}^2\\ 5\\text{ dm}^2 = 4{,}05\\text{ m}^2$."
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "type": "true_false",
+      "points": 1,
+      "question": "Một khu vườn hình chữ nhật có chiều dài $40\\text{ m}$ và chiều rộng bằng $\\frac{3}{4}$ chiều dài. Chọn Đúng hoặc Sai cho mỗi phát biểu sau:",
+      "sub_items": [
+        {
+          "key": "a",
+          "text": "Chiều rộng khu vườn là $30\\text{ m}$.",
+          "answer": true,
+          "explanation": "Chiều rộng khu vườn là $40 \\times \\frac{3}{4} = 30\\text{ (m)}$."
+        },
+        {
+          "key": "b",
+          "text": "Chu vi khu vườn là $70\\text{ m}$.",
+          "answer": false,
+          "explanation": "$70\\text{ m}$ chỉ là nửa chu vi. Chu vi khu vườn là $(40 + 30) \\times 2 = 140\\text{ (m)}$."
+        },
+        {
+          "key": "c",
+          "text": "Diện tích khu vườn là $1200\\text{ m}^2$.",
+          "answer": true,
+          "explanation": "Diện tích khu vườn là $40 \\times 30 = 1200\\text{ (m}^2)$."
+        },
+        {
+          "key": "d",
+          "text": "Diện tích khu vườn lớn hơn $1\\text{ ha}$.",
+          "answer": false,
+          "explanation": "Vì $1\\text{ ha} = 10\\,000\\text{ m}^2$ mà $1200\\text{ m}^2 < 10\\,000\\text{ m}^2$ nên diện tích khu vườn nhỏ hơn $1\\text{ ha}$."
+        }
+      ]
+    },
+    {
+      "no": 9,
+      "type": "essay",
+      "points": 2.5,
+      "question": "Một thửa ruộng hình chữ nhật có chu vi là $320\\text{ m}$, chiều rộng bằng $\\frac{3}{5}$ chiều dài. Người ta trồng lúa trên thửa ruộng đó, biết rằng trung bình cứ $100\\text{ m}^2$ thu hoạch được $65\\text{ kg}$ thóc. Hỏi trên cả thửa ruộng đó người ta thu hoạch được bao nhiêu tạ thóc?",
+      "final_answer_hint": "Ghi rõ các bước giải hoặc đáp số kèm đơn vị (tạ thóc), đồng thời chụp ảnh bài làm trong vở.",
+      "solution": "<b>Bài giải:</b>\nNửa chu vi thửa ruộng hình chữ nhật là:\n$$320 : 2 = 160\\text{ (m)}$$\nTổng số phần bằng nhau là:\n$$3 + 5 = 8\\text{ (phần)}$$\nChiều rộng thửa ruộng là:\n$$160 : 8 \\times 3 = 60\\text{ (m)}$$\nChiều dài thửa ruộng là:\n$$160 - 60 = 100\\text{ (m)}$$\nDiện tích thửa ruộng là:\n$$100 \\times 60 = 6000\\text{ (m}^2)$$\nSố ki-lô-gam thóc thu hoạch được trên cả thửa ruộng là:\n$$6000 : 100 \\times 65 = 3900\\text{ (kg)}$$\nĐổi: $3900\\text{ kg} = 39\\text{ tạ}$.\n<b>Đáp số:</b> $39\\text{ tạ thóc}$."
+    },
+    {
+      "no": 10,
+      "type": "essay",
+      "points": 2.5,
+      "question": "Thực hiện các yêu cầu sau:<br>a) Tính bằng cách thuận tiện: $A = \\frac{5}{7} \\times \\frac{3}{8} + \\frac{5}{7} \\times \\frac{5}{8} + \\frac{2}{7}$<br>b) Một cửa hàng nhập về một số gạo. Ngày thứ nhất cửa hàng bán được $\\frac{2}{5}$ số gạo đó, ngày thứ hai bán được $\\frac{1}{3}$ số gạo ban đầu thì còn lại $120\\text{ kg}$ gạo. Hỏi ban đầu cửa hàng nhập về bao nhiêu ki-lô-gam gạo?",
+      "final_answer_hint": "Ghi đáp số cả hai phần a và b (kèm đơn vị kg), đồng thời chụp ảnh bài làm trong vở.",
+      "solution": "<b>a) Tính bằng cách thuận tiện:</b>\n$$A = \\frac{5}{7} \\times \\left(\\frac{3}{8} + \\frac{5}{8}\\right) + \\frac{2}{7}$$\n$$A = \\frac{5}{7} \\times 1 + \\frac{2}{7} = \\frac{5}{7} + \\frac{2}{7} = \\frac{7}{7} = 1$$\n<b>b) Bài giải:</b>\nPhân số chỉ tổng số gạo cửa hàng đã bán trong hai ngày là:\n$$\\frac{2}{5} + \\frac{1}{3} = \\frac{6}{15} + \\frac{5}{15} = \\frac{11}{15}\\text{ (số gạo ban đầu)}$$\nPhân số chỉ số gạo còn lại sau hai ngày là:\n$$1 - \\frac{11}{15} = \\frac{4}{15}\\text{ (số gạo ban đầu)}$$\nBan đầu cửa hàng nhập về số ki-lô-gam gạo là:\n$$120 : \\frac{4}{15} = 120 \\times \\frac{15}{4} = 450\\text{ (kg)}$$\n<b>Đáp số:</b> a) $1$; b) $450\\text{ kg gạo}$."
+    }
+  ]
+}
