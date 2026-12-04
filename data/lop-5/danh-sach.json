@@ -1,3 +1,13 @@
 {
-  "exams": []
+  "exams": [
+    {
+      "id": "lop5-chuong1-ontap1",
+      "title": "Đề ôn tập Chương 1 – Ôn tập và bổ sung (Toán 5)",
+      "date": "2026-12-04",
+      "duration": 40,
+      "term": "Học kỳ 1",
+      "topic": "Chương 1: Phân số, Hỗn số & Diện tích",
+      "file": "data/lop-5/chuong1-ontap1.json"
+    }
+  ]
 }
