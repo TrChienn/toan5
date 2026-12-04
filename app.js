@@ -334,6 +334,9 @@ const Storage = {
       const lightPayload = {
         ...payload,
         images: [],
+        essayQuestions: Array.isArray(payload.essayQuestions)
+          ? payload.essayQuestions.map((q) => ({ ...q, images: [] }))
+          : [],
         imagesMissing: true,
         essayText: payload.essayText
           ? `${payload.essayText}\n[Lưu ý: Ảnh bài làm chưa gửi được do mất mạng và bộ nhớ tạm đầy]`
@@ -2223,12 +2226,23 @@ const UI = {
     this.state.currentExam.questions.forEach((q) => {
       if (q.type === "essay") {
         const ans = this.state.answers[q.no];
+        const qImages =
+          ans && Array.isArray(ans.images)
+            ? ans.images.map((img, idx) => ({
+                questionNo: q.no,
+                index: idx + 1,
+                sizeKB: img.sizeKB,
+                dataUrl: img.dataUrl,
+              }))
+            : [];
         list.push({
           no: q.no,
           points: q.points,
+          maxScore: q.points,
           question: q.question,
           solution: q.solution || "",
           studentText: ans && ans.text ? String(ans.text).trim() : "",
+          images: qImages,
         });
       }
     });
@@ -2261,7 +2275,13 @@ const UI = {
       images,
     };
 
-    const payloadBytes = Api.calculatePayloadBytes(payload);
+    const payloadBytes = Api.calculatePayloadBytes({
+      ...payload,
+      essayQuestions: essayQuestions.map((q) => ({
+        ...q,
+        images: q.images.map((img) => ({ index: img.index, sizeKB: img.sizeKB })),
+      })),
+    });
     if (!isAutoSubmit && payloadBytes > CONFIG.MAX_TOTAL_PAYLOAD_BYTES) {
       await this.openModal(
         "Tổng dung lượng ảnh hơi lớn",
@@ -2504,6 +2524,7 @@ const UI = {
             aiBox.appendChild(head);
             aiBox.appendChild(body);
             aiBox.classList.remove("hidden");
+            Utils.renderMath(aiBox);
           }
         });
       }
