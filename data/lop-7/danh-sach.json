@@ -9,6 +9,16 @@
       "term": "Học kỳ 1",
       "topic": "Số hữu tỉ & Hình học 7",
       "file": "data/lop-7/de-1.json"
+    },
+    {
+      "id": "lop7-de-2",
+      "title": "Đề ôn tập Toán 7 - Tam giác cân & Tam giác đều",
+      "date": "2026-12-04",
+      "duration": 45,
+      "book": "Kết nối tri thức",
+      "term": "Học kỳ 1",
+      "topic": "Tam giác cân & Tam giác đều",
+      "file": "data/lop-7/de-2.json"
     }
   ]
 }

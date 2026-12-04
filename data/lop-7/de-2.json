@@ -1,0 +1,271 @@
+{
+  "id": "lop7-de-2",
+  "grade": 7,
+  "title": "Đề ôn tập Toán 7 - Tam giác cân & Tam giác đều",
+  "duration": 45,
+  "total_points": 10,
+  "questions": [
+    {
+      "no": 1,
+      "type": "mcq",
+      "points": 0.25,
+      "question": "Tam giác cân là tam giác có tính chất nào sau đây?",
+      "options": {
+        "A": "Có hai cạnh bằng nhau.",
+        "B": "Có hai đường cao bằng nhau.",
+        "C": "Có hai đường trung tuyến bằng nhau.",
+        "D": "Có ba góc nhọn."
+      },
+      "answer": "A",
+      "explanation": "Theo định nghĩa, tam giác cân là tam giác có hai cạnh bằng nhau."
+    },
+    {
+      "no": 2,
+      "type": "mcq",
+      "points": 0.25,
+      "question": "Cho $\\Delta ABC$ cân tại $A$. Khẳng định nào sau đây là đúng?",
+      "options": {
+        "A": "$\\widehat{A} = \\widehat{B}$",
+        "B": "$\\widehat{B} = \\widehat{C}$",
+        "C": "$\\widehat{A} = \\widehat{C}$",
+        "D": "$AB = BC$"
+      },
+      "answer": "B",
+      "explanation": "Trong tam giác cân, hai góc ở đáy bằng nhau. $\\Delta ABC$ cân tại $A$ nên $\\widehat{B} = \\widehat{C}$."
+    },
+    {
+      "no": 3,
+      "type": "mcq",
+      "points": 0.25,
+      "question": "Dấu hiệu nào sau đây nhận biết một tam giác là tam giác đều?",
+      "options": {
+        "A": "Tam giác cân có một góc bằng $60^\\circ$.",
+        "B": "Tam giác có hai góc bằng nhau.",
+        "C": "Tam giác có một góc vuông và hai cạnh bằng nhau.",
+        "D": "Tam giác có hai cạnh bằng nhau."
+      },
+      "answer": "A",
+      "explanation": "Nếu một tam giác cân có một góc bằng $60^\\circ$ thì cả ba góc đều bằng $60^\\circ$, nên tam giác đó là tam giác đều."
+    },
+    {
+      "no": 4,
+      "type": "mcq",
+      "points": 0.25,
+      "question": "Cho $\\Delta MNP$ vuông cân tại $M$. Số đo của góc $\\widehat{N}$ là giá trị nào sau đây?",
+      "options": {
+        "A": "$30^\\circ$",
+        "B": "$45^\\circ$",
+        "C": "$60^\\circ$",
+        "D": "$90^\\circ$"
+      },
+      "answer": "B",
+      "explanation": "Trong tam giác vuông cân $\\Delta MNP$ tại $M$, ta có $\\widehat{M} = 90^\\circ$ và $\\widehat{N} = \\widehat{P} = \\frac{180^\\circ - 90^\\circ}{2} = 45^\\circ$."
+    },
+    {
+      "no": 5,
+      "type": "mcq",
+      "points": 0.25,
+      "question": "Cho $\\Delta ABC$ cân tại $A$ có $\\widehat{A} = 80^\\circ$. Số đo góc $\\widehat{B}$ là kết quả nào sau đây?",
+      "options": {
+        "A": "$40^\\circ$",
+        "B": "$50^\\circ$",
+        "C": "$80^\\circ$",
+        "D": "$100^\\circ$"
+      },
+      "answer": "B",
+      "explanation": "$\\Delta ABC$ cân tại $A$ nên $\\widehat{B} = \\widehat{C} = \\frac{180^\\circ - 80^\\circ}{2} = 50^\\circ$."
+    },
+    {
+      "no": 6,
+      "type": "mcq",
+      "points": 0.25,
+      "question": "Cho $\\Delta ABC$ cân tại $A$ có $\\widehat{B} = 75^\\circ$. Số đo góc $\\widehat{A}$ là kết quả nào sau đây?",
+      "options": {
+        "A": "$30^\\circ$",
+        "B": "$45^\\circ$",
+        "C": "$75^\\circ$",
+        "D": "$105^\\circ$"
+      },
+      "answer": "A",
+      "explanation": "Vì $\\Delta ABC$ cân tại $A$ nên $\\widehat{C} = \\widehat{B} = 75^\\circ$, suy ra $\\widehat{A} = 180^\\circ - 75^\\circ - 75^\\circ = 30^\\circ$."
+    },
+    {
+      "no": 7,
+      "type": "mcq",
+      "points": 0.25,
+      "question": "Cho $\\Delta ABC$ có $\\widehat{A} = 100^\\circ$ và $\\widehat{C} = 40^\\circ$. Kết luận nào sau đây về $\\Delta ABC$ là đúng?",
+      "options": {
+        "A": "$\\Delta ABC$ cân tại $A$.",
+        "B": "$\\Delta ABC$ cân tại $B$.",
+        "C": "$\\Delta ABC$ cân tại $C$.",
+        "D": "$\\Delta ABC$ là tam giác đều."
+      },
+      "answer": "A",
+      "explanation": "Ta có $\\widehat{B} = 180^\\circ - 100^\\circ - 40^\\circ = 40^\\circ = \\widehat{C}$, nên $\\Delta ABC$ cân tại $A$."
+    },
+    {
+      "no": 8,
+      "type": "mcq",
+      "points": 0.25,
+      "question": "Cho $\\Delta ABC$ cân tại $A$, trên cạnh $AB, AC$ lần lượt lấy các điểm $M, N$ sao cho $AM = AN$. Khẳng định nào sau đây là sai?",
+      "options": {
+        "A": "$BM = CN$",
+        "B": "$\\Delta AMN$ cân tại $A$",
+        "C": "$CM = BN$",
+        "D": "$MN = BC$"
+      },
+      "answer": "D",
+      "explanation": "Ta có $AB = AC$ và $AM = AN$ nên $BM = CN$, $\\Delta AMN$ cân tại $A$ và $\\Delta AMC = \\Delta ANB$ (c.g.c) suy ra $CM = BN$. Do đó $MN = BC$ là khẳng định sai."
+    },
+    {
+      "no": 9,
+      "type": "mcq",
+      "points": 0.25,
+      "question": "Cho $\\Delta ABC$ cân tại $A$ có $\\widehat{A} = 36^\\circ$. Tia phân giác của góc $B$ cắt cạnh $AC$ tại $D$. Tam giác nào sau đây là tam giác cân?",
+      "options": {
+        "A": "Chỉ có $\\Delta ABD$ cân.",
+        "B": "Chỉ có $\\Delta BCD$ cân.",
+        "C": "Cả $\\Delta ABD$ và $\\Delta BCD$.",
+        "D": "Không có tam giác nào cân."
+      },
+      "answer": "C",
+      "explanation": "$\\widehat{B} = \\widehat{C} = \\frac{180^\\circ - 36^\\circ}{2} = 72^\\circ$. Tia phân giác $BD$ chia $\\widehat{ABD} = \\widehat{DBC} = 36^\\circ = \\widehat{A}$ nên $\\Delta ABD$ cân tại $D$. Ngoài ra $\\widehat{BDC} = 36^\\circ + 36^\\circ = 72^\\circ = \\widehat{C}$ nên $\\Delta BCD$ cân tại $B$."
+    },
+    {
+      "no": 10,
+      "type": "mcq",
+      "points": 0.25,
+      "question": "Cho $\\Delta ABC$ vuông tại $A$ có cạnh $AB = \\frac{1}{2}BC$. Số đo của góc $\\widehat{B}$ là giá trị nào sau đây?",
+      "options": {
+        "A": "$30^\\circ$",
+        "B": "$45^\\circ$",
+        "C": "$60^\\circ$",
+        "D": "$90^\\circ$"
+      },
+      "answer": "C",
+      "explanation": "Gọi $M$ là trung điểm của cạnh huyền $BC$, ta có $MA = MB = \\frac{1}{2}BC = AB$. Suy ra $\\Delta ABM$ đều, nên $\\widehat{B} = 60^\\circ$."
+    },
+    {
+      "no": 11,
+      "type": "mcq",
+      "points": 0.25,
+      "question": "Cho $\\Delta ABC$ có $\\widehat{A} = 80^\\circ$ và tỉ số $\\widehat{B} : \\widehat{C} = 1 : 4$. Phát biểu nào sau đây là đúng?",
+      "options": {
+        "A": "$\\Delta ABC$ cân tại $A$.",
+        "B": "$\\Delta ABC$ cân tại $B$.",
+        "C": "$\\Delta ABC$ cân tại $C$.",
+        "D": "$\\Delta ABC$ là tam giác đều."
+      },
+      "answer": "B",
+      "explanation": "Ta có $\\widehat{B} + \\widehat{C} = 180^\\circ - 80^\\circ = 100^\\circ$. Vì $\\widehat{B} : \\widehat{C} = 1 : 4$ nên $\\widehat{B} = 20^\\circ$ và $\\widehat{C} = 80^\\circ = \\widehat{A}$, suy ra $\\Delta ABC$ cân tại $B$."
+    },
+    {
+      "no": 12,
+      "type": "mcq",
+      "points": 0.25,
+      "question": "Cho $\\Delta ABC$ cân tại $A$, gọi $M$ là trung điểm của $BC$. Qua điểm $D$ trên cạnh $AB$, kẻ đường thẳng vuông góc với $AM$ cắt $AC$ tại $E$. Nhận xét nào sau đây là đúng?",
+      "options": {
+        "A": "$AD = AE$",
+        "B": "$AD = BD$",
+        "C": "$DE = BC$",
+        "D": "$AE = EC$"
+      },
+      "answer": "A",
+      "explanation": "Trong $\\Delta ABC$ cân tại $A$, đường trung tuyến $AM$ cũng là tia phân giác của $\\widehat{A}$. Trong $\\Delta ADE$, $AM$ vừa là đường phân giác vừa là đường cao nên $\\Delta ADE$ cân tại $A$, suy ra $AD = AE$."
+    },
+    {
+      "no": 13,
+      "type": "true_false",
+      "points": 0.4,
+      "question": "Xét tính đúng/sai của khẳng định sau:",
+      "sub_items": [
+        {
+          "key": "a",
+          "text": "Nếu một tam giác có hai góc bằng nhau thì tam giác đó là tam giác cân.",
+          "answer": true,
+          "explanation": "Đây là dấu hiệu nhận biết tam giác cân."
+        }
+      ]
+    },
+    {
+      "no": 14,
+      "type": "true_false",
+      "points": 0.4,
+      "question": "Xét tính đúng/sai của khẳng định sau:",
+      "sub_items": [
+        {
+          "key": "a",
+          "text": "Trong một tam giác cân, góc ở đáy có thể là góc tù (lớn hơn $90^\\circ$).",
+          "answer": false,
+          "explanation": "Hai góc ở đáy bằng nhau nên nếu góc ở đáy lớn hơn $90^\\circ$ thì tổng hai góc ở đáy đã lớn hơn $180^\\circ$, vô lý."
+        }
+      ]
+    },
+    {
+      "no": 15,
+      "type": "true_false",
+      "points": 0.4,
+      "question": "Xét tính đúng/sai của khẳng định sau:",
+      "sub_items": [
+        {
+          "key": "a",
+          "text": "Nếu một tam giác có ba góc bằng nhau thì tam giác đó là tam giác đều.",
+          "answer": true,
+          "explanation": "Nếu ba góc bằng nhau thì mỗi góc bằng $180^\\circ : 3 = 60^\\circ$, suy ra tam giác đều."
+        }
+      ]
+    },
+    {
+      "no": 16,
+      "type": "true_false",
+      "points": 0.4,
+      "question": "Xét tính đúng/sai của khẳng định sau:",
+      "sub_items": [
+        {
+          "key": "a",
+          "text": "Cho $\\Delta ABC$ vuông tại $A$ và $M$ là trung điểm của cạnh huyền $BC$. Khi đó độ dài đoạn thẳng $MA$ bằng $\\frac{1}{2}BC$.",
+          "answer": true,
+          "explanation": "Trong tam giác vuông, đường trung tuyến ứng với cạnh huyền bằng một nửa cạnh huyền."
+        }
+      ]
+    },
+    {
+      "no": 17,
+      "type": "true_false",
+      "points": 0.4,
+      "question": "Xét tính đúng/sai của khẳng định sau:",
+      "sub_items": [
+        {
+          "key": "a",
+          "text": "Nếu $\\Delta ABC$ cân tại $A$ và $\\Delta DEF$ cân tại $D$ có $\\widehat{A} = \\widehat{D}$ thì hai tam giác đó luôn bằng nhau.",
+          "answer": false,
+          "explanation": "Hai tam giác đó chỉ có ba cặp góc tương ứng bằng nhau, còn độ dài cạnh có thể khác nhau nên không nhất thiết bằng nhau."
+        }
+      ]
+    },
+    {
+      "no": 18,
+      "type": "essay",
+      "points": 1.5,
+      "question": "Cho $\\Delta ABC$ cân tại $A$. Gọi $BD$ và $CE$ lần lượt là các đường phân giác trong của góc $B$ và góc $C$ ($D \\in AC, E \\in AB$).<br>a) Chứng minh rằng $\\Delta ADB = \\Delta AEC$.<br>b) Chứng minh rằng $\\Delta ADE$ là tam giác cân và $DE \\parallel BC$.",
+      "final_answer_hint": "Trình bày đầy đủ chứng minh hai câu a, b và chụp ảnh bài làm trong vở.",
+      "solution": "<b>a) Chứng minh $\\Delta ADB = \\Delta AEC$:</b><br>Vì $\\Delta ABC$ cân tại $A$ nên $AB = AC$ và $\\widehat{ABC} = \\widehat{ACB}$.<br>Vì $BD, CE$ lần lượt là phân giác của $\\widehat{ABC}, \\widehat{ACB}$ nên:<br>$$\\widehat{ABD} = \\frac{1}{2}\\widehat{ABC} = \\frac{1}{2}\\widehat{ACB} = \\widehat{ACE}$$<br>Xét $\\Delta ADB$ và $\\Delta AEC$ có:<br>- $\\widehat{A}$ chung;<br>- $AB = AC$ (chứng minh trên);<br>- $\\widehat{ABD} = \\widehat{ACE}$ (chứng minh trên).<br>Suy ra $\\Delta ADB = \\Delta AEC$ (g.c.g).<br><br><b>b) Chứng minh $\\Delta ADE$ cân và $DE \\parallel BC$:</b><br>Từ $\\Delta ADB = \\Delta AEC$ suy ra $AD = AE$ (hai cạnh tương ứng). Vậy $\\Delta ADE$ cân tại $A$.<br>Khi đó $\\widehat{ADE} = \\frac{180^\\circ - \\widehat{A}}{2}$. Mặt khác $\\Delta ABC$ cân tại $A$ nên $\\widehat{ACB} = \\frac{180^\\circ - \\widehat{A}}{2}$.<br>Suy ra $\\widehat{ADE} = \\widehat{ACB}$. Mà hai góc này ở vị trí đồng vị nên $DE \\parallel BC$."
+    },
+    {
+      "no": 19,
+      "type": "essay",
+      "points": 1.5,
+      "question": "Cho $\\Delta ABC$ cân tại $A$ có $\\widehat{A} < 90^\\circ$. Kẻ $BD \\perp AC$ tại $D$. Trên cạnh $AB$ lấy điểm $E$ sao cho $AE = AD$.<br>a) Chứng minh rằng $DE \\parallel BC$.<br>b) Chứng minh rằng $CE \\perp AB$.",
+      "final_answer_hint": "Trình bày đầy đủ chứng minh hai câu a, b và chụp ảnh bài làm trong vở.",
+      "solution": "<b>a) Chứng minh $DE \\parallel BC$:</b><br>Vì $\\Delta ABC$ cân tại $A$ nên $\\widehat{ABC} = \\frac{180^\\circ - \\widehat{A}}{2}$.<br>Trên cạnh $AB$ có $AE = AD$ nên $\\Delta ADE$ cân tại $A$, suy ra $\\widehat{AED} = \\frac{180^\\circ - \\widehat{A}}{2}$.<br>Do đó $\\widehat{AED} = \\widehat{ABC}$. Mà hai góc này ở vị trí đồng vị nên $DE \\parallel BC$.<br><br><b>b) Chứng minh $CE \\perp AB$:</b><br>Xét $\\Delta ADB$ và $\\Delta AEC$ có:<br>- $AD = AE$ (giả thiết);<br>- $\\widehat{A}$ chung;<br>- $AB = AC$ (vì $\\Delta ABC$ cân tại $A$).<br>Suy ra $\\Delta ADB = \\Delta AEC$ (c.g.c), nên $\\widehat{AEC} = \\widehat{ADB}$ (hai góc tương ứng).<br>Vì $BD \\perp AC$ tại $D$ nên $\\widehat{ADB} = 90^\\circ$, suy ra $\\widehat{AEC} = 90^\\circ$, tức là $CE \\perp AB$."
+    },
+    {
+      "no": 20,
+      "type": "essay",
+      "points": 2.0,
+      "question": "Cho $\\Delta ABC$ có $\\widehat{A} = 120^\\circ$. Trên tia phân giác của góc $A$, lấy điểm $D$ sao cho $AD = AB + AC$. Chứng minh rằng $\\Delta BCD$ là tam giác đều.",
+      "final_answer_hint": "Gợi ý: Lấy điểm $E$ trên tia $AD$ sao cho $AE = AB$, chứng minh $\\Delta ABE$ đều và $\\Delta BED = \\Delta BAC$.",
+      "solution": "Trên tia phân giác $AD$ của $\\widehat{BAC}$, lấy điểm $E$ sao cho $AE = AB$. Vì $AD = AB + AC > AB = AE$ nên $E$ nằm giữa $A$ và $D$, và $ED = AD - AE = (AB + AC) - AB = AC$.<br><br>Vì $AD$ là tia phân giác của $\\widehat{BAC} = 120^\\circ$ nên $\\widehat{BAE} = \\widehat{CAE} = 60^\\circ$.<br>Xét $\\Delta ABE$ có $AB = AE$ và $\\widehat{BAE} = 60^\\circ$ nên $\\Delta ABE$ là tam giác đều, suy ra $BE = AB$, $\\widehat{ABE} = 60^\\circ$ và $\\widehat{AEB} = 60^\\circ$.<br>Do đó $\\widehat{BED} = 180^\\circ - \\widehat{AEB} = 180^\\circ - 60^\\circ = 120^\\circ$.<br><br>Xét $\\Delta BED$ và $\\Delta BAC$ có:<br>- $BE = BA$ (chứng minh trên);<br>- $\\widehat{BED} = \\widehat{BAC} = 120^\\circ$;<br>- $ED = AC$ (chứng minh trên).<br>Suy ra $\\Delta BED = \\Delta BAC$ (c.g.c), nên $BD = BC$ và $\\widehat{EBD} = \\widehat{ABC}$.<br><br>Vì $E$ nằm giữa $A$ và $D$ nên tia $BE$ nằm giữa $BA$ và $BD$, suy ra $\\widehat{ABD} = \\widehat{ABE} + \\widehat{EBD} = 60^\\circ + \\widehat{ABC} > \\widehat{ABC}$.<br>Lại vì $AD$ là tia phân giác của $\\widehat{BAC}$ nên hai điểm $C$ và $D$ nằm cùng phía đối với đường thẳng $AB$, do đó tia $BC$ nằm giữa $BA$ và $BD$.<br>Từ đó $\\widehat{CBD} = \\widehat{ABD} - \\widehat{ABC} = (60^\\circ + \\widehat{ABC}) - \\widehat{ABC} = 60^\\circ$.<br><br>Tam giác $\\Delta BCD$ có $BD = BC$ và $\\widehat{CBD} = 60^\\circ$ nên $\\Delta BCD$ là tam giác đều."
+    }
+  ]
+}
