@@ -20,7 +20,7 @@ const CONFIG = {
   // Các ngưỡng kỹ thuật nội bộ
   MAX_RAW_IMAGE_MB: 15,
   MAX_TOTAL_PAYLOAD_BYTES: 6 * 1024 * 1024,
-  FETCH_TIMEOUT_MS: 45000,
+  FETCH_TIMEOUT_MS: 60000,
   RETRY_DELAYS_MS: [2000, 5000, 10000],
   DRAFT_DEBOUNCE_MS: 500,
   TIMER_TICK_MS: 300,
@@ -890,7 +890,7 @@ const Api = {
     const timeoutPromise = new Promise((_, reject) => {
       timeoutId = setTimeout(() => {
         if (controller) controller.abort();
-        reject(new Error("Hết thời gian chờ máy chủ (45 giây)."));
+        reject(new Error("Hết thời gian chờ máy chủ (60 giây)."));
       }, CONFIG.FETCH_TIMEOUT_MS);
     });
 
@@ -2216,10 +2216,30 @@ const UI = {
     return result;
   },
 
+  collectEssayQuestions() {
+    const list = [];
+    if (!this.state.currentExam) return list;
+
+    this.state.currentExam.questions.forEach((q) => {
+      if (q.type === "essay") {
+        const ans = this.state.answers[q.no];
+        list.push({
+          no: q.no,
+          points: q.points,
+          question: q.question,
+          solution: q.solution || "",
+          studentText: ans && ans.text ? String(ans.text).trim() : "",
+        });
+      }
+    });
+    return list;
+  },
+
   async submitExam(isAutoSubmit) {
     if (this.state.isSubmitting || !this.state.currentExam) return;
 
     const images = this.collectAllImages();
+    const essayQuestions = this.collectEssayQuestions();
     const durationUsedMin = Timer.getElapsedMinutes();
     const graded = Grader.grade(this.state.currentExam, this.state.answers);
 
@@ -2237,6 +2257,7 @@ const UI = {
       essayMaxScore: graded.essayMaxScore,
       mcqDetails: graded.mcqDetails,
       essayText: graded.essayText,
+      essayQuestions,
       images,
     };
 
@@ -2270,6 +2291,7 @@ const UI = {
       },
     );
     this.state.lastSubmittedPayload = payload;
+    this.state.lastGradedResult = graded;
 
     this.renderResultScreen(
       this.state.currentExam,
@@ -2295,7 +2317,7 @@ const UI = {
       this.els["result-score"].textContent =
         `${Utils.formatPoints(graded.autoScore)} / ${Utils.formatPoints(graded.autoMaxScore)} đ`;
       this.els["score-note"].textContent =
-        `Phần Tự luận (${Utils.formatPoints(graded.essayMaxScore)} điểm) sẽ được thầy/cô chấm và cộng vào bảng điểm.`;
+        `Phần Tự luận (${Utils.formatPoints(graded.essayMaxScore)} điểm) đang được gửi lên hệ thống để AI chấm gợi ý và thầy/cô duyệt lại.`;
       this.els["score-note"].classList.remove("hidden");
     } else {
       this.els["score-label"].textContent = "Tổng Điểm Đạt Được";
@@ -2313,6 +2335,7 @@ const UI = {
       const q = item.question;
       const card = document.createElement("article");
       card.className = "question-card";
+      card.id = `review-card-${q.no}`;
 
       const header = document.createElement("div");
       header.className = "question-header";
@@ -2322,6 +2345,7 @@ const UI = {
       badge.textContent = `Câu ${q.no}`;
 
       const status = document.createElement("span");
+      status.id = `review-status-${q.no}`;
       if (q.type === "mcq" || q.type === "short_answer") {
         status.className = `review-status ${item.isCorrect ? "review-correct" : "review-wrong"}`;
         status.textContent = item.isCorrect
@@ -2333,7 +2357,7 @@ const UI = {
         status.textContent = `${fullCorrect ? "✅" : "📝"} Đạt ${Utils.formatPoints(item.earned)} / ${Utils.formatPoints(q.points)} đ`;
       } else {
         status.className = "review-status review-essay";
-        status.textContent = `✍️ Tự luận (${Utils.formatPoints(q.points)} đ - GV chấm)`;
+        status.textContent = `✍️ Tự luận (${Utils.formatPoints(q.points)} đ - Đang chấm...)`;
       }
 
       header.appendChild(badge);
@@ -2419,6 +2443,11 @@ const UI = {
         }
         card.appendChild(studentAns);
 
+        const aiBox = document.createElement("div");
+        aiBox.id = `ai-essay-review-${q.no}`;
+        aiBox.className = "ai-essay-box hidden";
+        card.appendChild(aiBox);
+
         const sol = document.createElement("div");
         sol.className = "solution-box";
         sol.innerHTML = `<strong>Hướng dẫn giải chi tiết:</strong><br>${Utils.sanitize(q.solution)}`;
@@ -2431,25 +2460,104 @@ const UI = {
     Utils.renderMath(reviewContainer);
   },
 
+  applyAiGradingResult(aiGrading, payload) {
+    if (!payload || !payload.essayMaxScore || payload.essayMaxScore <= 0) return;
+
+    const graded = this.state.lastGradedResult;
+    const autoScore = graded ? graded.autoScore : Number(payload.autoScore) || 0;
+    const autoMaxScore = graded ? graded.autoMaxScore : Number(payload.autoMaxScore) || 0;
+
+    if (aiGrading && aiGrading.status === "ok") {
+      this.els["score-label"].textContent =
+        "Tổng Điểm Dự Kiến (Tự động + AI chấm tự luận)";
+      this.els["result-score"].textContent =
+        `${Utils.formatPoints(aiGrading.totalScore)} / ${Utils.formatPoints(aiGrading.totalMaxScore)} đ`;
+      this.els["score-note"].textContent =
+        `Trắc nghiệm & Điền số: ${Utils.formatPoints(autoScore)}/${Utils.formatPoints(autoMaxScore)} đ • Tự luận (AI gợi ý): ${Utils.formatPoints(aiGrading.essayScore)}/${Utils.formatPoints(aiGrading.essayMaxScore)} đ (Thầy/cô sẽ kiểm tra lại trên bảng điểm).`;
+      this.els["score-note"].classList.remove("hidden");
+
+      if (Array.isArray(aiGrading.questions)) {
+        aiGrading.questions.forEach((qRes) => {
+          const statusEl = document.getElementById(`review-status-${qRes.no}`);
+          if (statusEl) {
+            statusEl.textContent = `🤖 AI gợi ý: ${Utils.formatPoints(qRes.score)} / ${Utils.formatPoints(qRes.maxScore)} đ`;
+          }
+
+          const aiBox = document.getElementById(`ai-essay-review-${qRes.no}`);
+          if (aiBox) {
+            aiBox.innerHTML = "";
+            const head = document.createElement("div");
+            head.className = "ai-essay-box-head";
+
+            const title = document.createElement("strong");
+            title.textContent = "🤖 Nhận xét chấm tự luận (AI gợi ý):";
+            const pill = document.createElement("span");
+            pill.className = "ai-essay-score-pill";
+            pill.textContent = `${Utils.formatPoints(qRes.score)} / ${Utils.formatPoints(qRes.maxScore)} đ`;
+
+            head.appendChild(title);
+            head.appendChild(pill);
+
+            const body = document.createElement("div");
+            body.textContent = qRes.comment || "";
+
+            aiBox.appendChild(head);
+            aiBox.appendChild(body);
+            aiBox.classList.remove("hidden");
+          }
+        });
+      }
+      return;
+    }
+
+    // Nếu chưa cấu hình AI hoặc AI lỗi tạm thời: giữ nguyên điểm tự động và cập nhật trạng thái rõ ràng
+    if (Array.isArray(payload.essayQuestions)) {
+      payload.essayQuestions.forEach((q) => {
+        const statusEl = document.getElementById(`review-status-${q.no}`);
+        if (statusEl) {
+          statusEl.textContent = `✍️ Tự luận (${Utils.formatPoints(q.points)} đ - GV chấm)`;
+        }
+      });
+    }
+
+    if (aiGrading && aiGrading.status === "error") {
+      this.els["score-note"].textContent =
+        `Phần Tự luận (${Utils.formatPoints(payload.essayMaxScore)} điểm) đã được lưu trên hệ thống để thầy/cô chấm (AI tạm thời chưa chấm được: ${aiGrading.error || "lỗi kết nối"}).`;
+    } else {
+      this.els["score-note"].textContent =
+        `Phần Tự luận (${Utils.formatPoints(payload.essayMaxScore)} điểm) đã được lưu để thầy/cô chấm và cộng vào bảng điểm.`;
+    }
+  },
+
   async sendPayloadToServer(payload) {
     const box = this.els["sync-status-box"];
     const textEl = this.els["sync-status-text"];
     const resendBtn = this.els["btn-resend-current"];
 
     box.className = "sync-status sync-loading";
-    textEl.textContent = "⏳ Đang lưu kết quả lên hệ thống...";
+    textEl.textContent =
+      payload.essayMaxScore > 0
+        ? "⏳ Đang lưu bài làm & chấm tự luận bằng AI..."
+        : "⏳ Đang lưu kết quả lên hệ thống...";
     resendBtn.classList.add("hidden");
 
     try {
-      await Api.submitWithRetry(payload, (attempt, maxRetries) => {
+      const result = await Api.submitWithRetry(payload, (attempt, maxRetries) => {
         box.className = "sync-status sync-warn";
         textEl.textContent = `⚠️ Mạng yếu, đang thử gửi lại lần ${attempt}/${maxRetries}...`;
       });
 
       Storage.removePendingSubmission(payload.submissionId);
       this.refreshPendingBanner();
+      this.applyAiGradingResult(result && result.aiGrading, payload);
+
       box.className = "sync-status sync-ok";
-      textEl.textContent = "✅ Đã lưu kết quả thành công!";
+      if (result && result.aiGrading && result.aiGrading.status === "ok") {
+        textEl.textContent =
+          "✅ Đã lưu kết quả và chấm gợi ý phần tự luận thành công!";
+      } else {
+        textEl.textContent = "✅ Đã lưu kết quả thành công!";
+      }
       resendBtn.classList.add("hidden");
     } catch (err) {
       const saveInfo = Storage.savePendingSubmission(payload);

@@ -80,3 +80,15 @@ Mọi dạng câu hỏi đều hỗ trợ công thức **KaTeX** (`$...$`, `$$..
 2. Trong Google Sheet chọn **Extensions → Apps Script**, dán nội dung từ `gas/Code.gs`.
 3. Điền `SPREADSHEET_ID`, `DRIVE_FOLDER_ID` và `SECRET_TOKEN` (khớp với `CONFIG.SECRET_TOKEN` trong `app.js`).
 4. Chọn **Deploy → New deployment → Web app** (Execute as: *Me*, Who has access: *Anyone*), copy URL `/exec` dán vào `CONFIG.GAS_URL` trong `app.js`.
+
+---
+
+## 6. Bật AI chấm tự luận (Gemini API) an toàn, không lộ Key
+
+1. Tạo API key tại Google AI Studio (`https://aistudio.google.com/apikey`).
+2. **Tuyệt đối không** dán key này vào `app.js` hay `gas/Code.gs` trên GitHub.
+3. Trong trình soạn thảo **Google Apps Script**, vào **Project Settings (⚙️) → Script properties → Add script property**:
+   - **Property**: `GEMINI_API_KEY`
+   - **Value**: dán API key của bạn vào rồi bấm **Save script properties**.
+4. Mở lại link `/exec` của Web App trên trình duyệt: thấy `"aiConfigured": true` là AI đã sẵn sàng chấm tự luận (hỗ trợ cả chữ gõ lẫn ảnh chụp vở). Nếu chưa cấu hình `GEMINI_API_KEY`, bài nộp vẫn lưu vào Sheet & Drive bình thường để giáo viên chấm tay.
+
