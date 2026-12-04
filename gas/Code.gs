@@ -2,10 +2,24 @@ const SPREADSHEET_ID = "DÁN_SPREADSHEET_ID_VÀO_ĐÂY";
 const DRIVE_FOLDER_ID = "DÁN_DRIVE_FOLDER_ID_VÀO_ĐÂY";
 const SECRET_TOKEN = "TOAN5_HANOI_2026";
 
+function extractGoogleId(raw) {
+  const val = String(raw || "").trim();
+  if (!val || val.indexOf("DÁN_") === 0) return "";
+  const sheetMatch = val.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+  if (sheetMatch) return sheetMatch[1];
+  const folderMatch = val.match(/\/folders\/([a-zA-Z0-9-_]+)/);
+  if (folderMatch) return folderMatch[1];
+  const idParamMatch = val.match(/[?&]id=([a-zA-Z0-9-_]+)/);
+  if (idParamMatch) return idParamMatch[1];
+  return val;
+}
+
 function doGet() {
   return jsonResponse({
     ok: true,
     service: "OnTapToanK12_GAS",
+    spreadsheetConfigured: Boolean(extractGoogleId(SPREADSHEET_ID)),
+    driveConfigured: Boolean(extractGoogleId(DRIVE_FOLDER_ID)),
     timestamp: new Date().toISOString(),
   });
 }
@@ -21,12 +35,17 @@ function doPost(e) {
 
     const payload = JSON.parse(rawBody);
     if (!payload || payload.token !== SECRET_TOKEN) {
-      return jsonResponse({ ok: false, error: "Invalid token" });
+      return jsonResponse({ ok: false, error: "Mã xác thực (SECRET_TOKEN) không khớp giữa app.js và Code.gs." });
     }
 
-    const gradeNum = Number(payload.grade) || 6;
+    const sheetId = extractGoogleId(SPREADSHEET_ID);
+    if (!sheetId) {
+      return jsonResponse({ ok: false, error: "Chưa cấu hình SPREADSHEET_ID trong Code.gs." });
+    }
+
+    const gradeNum = Number(payload.grade) || 5;
     const sheetName = "Lop_" + gradeNum;
-    const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+    const ss = SpreadsheetApp.openById(sheetId);
     const sheet = getOrCreateGradeSheet(ss, sheetName);
 
     // Chống trùng lặp nếu client retry do mạng yếu
@@ -120,11 +139,12 @@ function saveSubmissionImages(payload, gradeNum) {
   if (!Array.isArray(payload.images) || payload.images.length === 0) {
     return links;
   }
-  if (!DRIVE_FOLDER_ID || DRIVE_FOLDER_ID.indexOf("DÁN_") === 0) {
-    return links;
+  const driveFolderId = extractGoogleId(DRIVE_FOLDER_ID);
+  if (!driveFolderId) {
+    throw new Error("Chưa cấu hình DRIVE_FOLDER_ID trong Code.gs để lưu ảnh bài làm.");
   }
 
-  const rootFolder = DriveApp.getFolderById(DRIVE_FOLDER_ID);
+  const rootFolder = DriveApp.getFolderById(driveFolderId);
   const gradeFolder = getOrCreateSubFolder(rootFolder, "Lop_" + gradeNum);
   const examFolder = getOrCreateSubFolder(
     gradeFolder,

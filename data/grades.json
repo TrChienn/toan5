@@ -58,7 +58,7 @@
       "level": "tieu-hoc",
       "name": "Lớp 5",
       "subtitle": "Số thập phân & ôn thi lớp 6",
-      "enabled": false,
+      "enabled": true,
       "examListPath": "data/lop-5/danh-sach.json",
       "studentsPath": "data/lop-5/hoc-sinh.json"
     },

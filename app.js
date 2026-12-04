@@ -896,14 +896,28 @@ const Api = {
 
     try {
       const response = await Promise.race([fetchPromise, timeoutPromise]);
+      const rawText = await response.text();
       if (!response.ok) {
         throw new Error(`Máy chủ phản hồi lỗi HTTP ${response.status}.`);
       }
-      const result = await response.json();
+
+      let result = null;
+      try {
+        result = JSON.parse(rawText);
+      } catch {
+        const err = new Error(
+          "Google Apps Script trả về trang HTML thay vì JSON (kiểm tra quyền truy cập Anyone hoặc bản Deploy).",
+        );
+        err.noRetry = true;
+        throw err;
+      }
+
       if (!result || result.ok !== true) {
-        throw new Error(
+        const err = new Error(
           (result && result.error) || "Máy chủ không xác nhận đã lưu.",
         );
+        err.noRetry = true;
+        throw err;
       }
       return result;
     } finally {
@@ -924,6 +938,9 @@ const Api = {
         return await this.postOnce(payload);
       } catch (err) {
         lastError = err;
+        if (err && err.noRetry) {
+          throw err;
+        }
         if (attempt < totalAttempts) {
           const waitMs = CONFIG.RETRY_DELAYS_MS[attempt - 1];
           if (typeof onRetryStatus === "function") {
