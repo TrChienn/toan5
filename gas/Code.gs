@@ -21,10 +21,11 @@ const TIMEZONE = 'Asia/Ho_Chi_Minh';
 
 // Cấu hình AI chấm tự luận (Gemini) - thử lần lượt nếu model trả về 404
 const GEMINI_MODELS = [
-  'gemini-2.5-flash',
-  'gemini-2.5-flash-lite',
   'gemini-flash-latest',
-  'gemini-2.0-flash'
+  'gemini-3.8-flash',
+  'gemini-3.5-flash-lite',
+  'gemini-3.6-flash',
+  'gemini-2.5-flash'
 ];
 const MAX_AI_IMAGES = 6;
 
@@ -355,7 +356,7 @@ function gradeEssaysWithGemini(
     '- Nếu học sinh trình bày cách giải khác nhưng hợp lý và đúng kết quả vẫn cho đủ điểm.',
     '- Nếu học sinh không làm câu nào hoặc ảnh mờ không đọc được thì ghi rõ lý do và cho 0 điểm câu đó.',
     '- Điểm mỗi câu phải nằm trong khoảng [0, maxScore].',
-    '- Nhận xét ngắn gọn, khích lệ, chỉ ra chỗ đúng và chỗ sai/thiếu bằng tiếng Việt rõ ràng.',
+    '- Nhận xét ngắn gọn (tối đa 2 câu, dưới 45 từ mỗi câu), khích lệ, chỉ ra chỗ đúng và chỗ sai/thiếu bằng tiếng Việt rõ ràng.',
     '',
     'DANH SÁCH CÂU TỰ LUẬN CẦN CHẤM:'
   ];
@@ -404,7 +405,7 @@ function gradeEssaysWithGemini(
     contents: [{ role: 'user', parts: parts }],
     generationConfig: {
       temperature: 0.1,
-      maxOutputTokens: 1024,
+      maxOutputTokens: 8192,
       responseMimeType: 'application/json',
       responseSchema: {
         type: 'OBJECT',
@@ -475,22 +476,32 @@ function gradeEssaysWithGemini(
 
     try {
       const parsed = JSON.parse(rawResp);
-      const textOut =
-        parsed &&
-        parsed.candidates &&
-        parsed.candidates[0] &&
-        parsed.candidates[0].content &&
-        parsed.candidates[0].content.parts &&
-        parsed.candidates[0].content.parts[0] &&
-        parsed.candidates[0].content.parts[0].text;
+      const candidate = parsed && parsed.candidates && parsed.candidates[0];
+      const finishReason = candidate && candidate.finishReason ? candidate.finishReason : '';
+      const outParts =
+        candidate && candidate.content && Array.isArray(candidate.content.parts)
+          ? candidate.content.parts
+          : [];
+      const textParts = outParts.filter(function (p) {
+        return p && !p.thought && p.text;
+      });
+      const rawTextOut = textParts.length > 0
+        ? textParts.map(function (p) { return p.text; }).join('')
+        : (outParts[0] && outParts[0].text ? outParts[0].text : '');
 
-      if (!textOut) {
-        attemptErrors.push(`${modelName}: HTTP ${statusCode} nhưng thiếu nội dung (${snippet})`);
+      if (!rawTextOut) {
+        attemptErrors.push(`${modelName}: HTTP ${statusCode} thiếu nội dung (${finishReason || snippet})`);
         continue;
       }
 
-      JSON.parse(textOut);
-      candidateText = textOut;
+      const cleanedText = String(rawTextOut)
+        .replace(/^```json\s*/i, '')
+        .replace(/^```\s*/i, '')
+        .replace(/```\s*$/i, '')
+        .trim();
+
+      JSON.parse(cleanedText);
+      candidateText = cleanedText;
       usedModel = modelName;
       break;
     } catch (parseModelErr) {
