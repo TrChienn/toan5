@@ -19,8 +19,13 @@ const SHEET_LOG = 'NhatKy_LamBai';
 const SHEET_PROGRESS = 'TienDo_HocSinh';
 const TIMEZONE = 'Asia/Ho_Chi_Minh';
 
-// Cấu hình AI chấm tự luận (Gemini)
-const GEMINI_MODEL = 'gemini-2.5-flash';
+// Cấu hình AI chấm tự luận (Gemini) - thử lần lượt nếu model trả về 404
+const GEMINI_MODELS = [
+  'gemini-2.5-flash',
+  'gemini-2.5-flash-lite',
+  'gemini-flash-latest',
+  'gemini-2.0-flash'
+];
 const MAX_AI_IMAGES = 6;
 
 function extractGoogleId(raw) {
@@ -54,7 +59,7 @@ function doGet() {
     spreadsheetConfigured: Boolean(extractGoogleId(SPREADSHEET_ID)),
     driveConfigured: Boolean(extractGoogleId(DRIVE_FOLDER_ID)),
     aiConfigured: Boolean(getGeminiApiKey()),
-    aiModel: GEMINI_MODEL,
+    aiModels: GEMINI_MODELS,
     timestamp: new Date().toISOString()
   });
 }
@@ -161,7 +166,7 @@ function doPost(e) {
     const safeExamId = sanitizeForSheet(examId);
     const imageLinksText = imageLinks.join('\n');
 
-    const totalFormula = `=IF($A${nextRow}="","",E${nextRow}+IF(I${nextRow}="",0,I${nextRow}))`;
+    const totalFormula = `=IF($A${nextRow}="";"";E${nextRow}+IF(I${nextRow}="";0;I${nextRow}))`;
 
     const rowValues = [
       timestampStr,       // A: Thời gian nộp
@@ -225,13 +230,51 @@ function doPost(e) {
 /**
  * Chấm tự luận an toàn bằng Gemini API (đọc key từ Script Properties)
  */
+function collectAllSubmittedImages(payload, essayQuestions) {
+  const merged = [];
+  const seen = {};
+
+  function pushImg(imgObj, fallbackQuestionNo, fallbackIndex) {
+    if (!imgObj || !imgObj.dataUrl) return;
+    const qNo = Number(imgObj.questionNo !== undefined ? imgObj.questionNo : fallbackQuestionNo) || 0;
+    const idx = Number(imgObj.index !== undefined ? imgObj.index : fallbackIndex) || (merged.length + 1);
+    const dataUrl = String(imgObj.dataUrl);
+    const sig = qNo + '|' + idx + '|' + dataUrl.slice(0, 64) + '|' + dataUrl.length;
+    if (seen[sig]) return;
+    seen[sig] = true;
+    merged.push({
+      questionNo: qNo,
+      index: idx,
+      dataUrl: dataUrl
+    });
+  }
+
+  if (Array.isArray(payload.images)) {
+    payload.images.forEach(function (img, i) {
+      pushImg(img, 0, i + 1);
+    });
+  }
+
+  if (Array.isArray(essayQuestions)) {
+    essayQuestions.forEach(function (q) {
+      if (q && Array.isArray(q.images)) {
+        q.images.forEach(function (img, i) {
+          pushImg(img, q.no, i + 1);
+        });
+      }
+    });
+  }
+
+  return merged;
+}
+
 function runAiEssayGradingSafe(payload, autoScore, autoMaxScore, essayMaxScore) {
   const essayQuestions = Array.isArray(payload.essayQuestions) ? payload.essayQuestions : [];
   if (essayQuestions.length === 0 || essayMaxScore <= 0) {
     return { enabled: false, status: 'no_essay' };
   }
 
-  const images = Array.isArray(payload.images) ? payload.images : [];
+  const images = collectAllSubmittedImages(payload, essayQuestions);
   const hasAnyAnswer = essayQuestions.some(function (q) {
     const hasText = q && q.studentText && String(q.studentText).trim().length > 0;
     const hasImg = images.some(function (img) {
@@ -357,11 +400,6 @@ function gradeEssaysWithGemini(
     });
   });
 
-  const url =
-    'https://generativelanguage.googleapis.com/v1beta/models/' +
-    encodeURIComponent(GEMINI_MODEL) +
-    ':generateContent';
-
   const requestBody = {
     contents: [{ role: 'user', parts: parts }],
     generationConfig: {
@@ -390,40 +428,82 @@ function gradeEssaysWithGemini(
     }
   };
 
-  const response = UrlFetchApp.fetch(url, {
-    method: 'post',
-    contentType: 'application/json',
-    headers: {
-      'x-goog-api-key': apiKey
-    },
-    payload: JSON.stringify(requestBody),
-    muteHttpExceptions: true
-  });
+  const payloadJson = JSON.stringify(requestBody);
+  let usedModel = '';
+  let candidateText = '';
+  let lastStatusCode = 0;
+  let lastRawResp = '';
+  const attemptErrors = [];
 
-  const statusCode = response.getResponseCode();
-  const rawResp = response.getContentText();
-  if (statusCode < 200 || statusCode >= 300) {
-    if (statusCode === 400 || statusCode === 401 || statusCode === 403) {
-      throw new Error('GEMINI_API_KEY không hợp lệ hoặc chưa bật quyền Gemini API.');
+  for (let m = 0; m < GEMINI_MODELS.length; m++) {
+    const modelName = GEMINI_MODELS[m];
+    const url =
+      'https://generativelanguage.googleapis.com/v1beta/models/' +
+      encodeURIComponent(modelName) +
+      ':generateContent';
+
+    const response = UrlFetchApp.fetch(url, {
+      method: 'post',
+      contentType: 'application/json',
+      headers: {
+        'x-goog-api-key': apiKey
+      },
+      payload: payloadJson,
+      muteHttpExceptions: true
+    });
+
+    const statusCode = response.getResponseCode();
+    const rawResp = response.getContentText() || '';
+    lastStatusCode = statusCode;
+    lastRawResp = rawResp;
+    const snippet = rawResp.replace(/\s+/g, ' ').trim().slice(0, 150);
+
+    if (statusCode === 404) {
+      attemptErrors.push(`${modelName}: HTTP 404 (${snippet})`);
+      continue;
     }
-    if (statusCode === 429) {
-      throw new Error('Đã hết hạn mức gọi Gemini API tạm thời (429).');
+
+    if (statusCode < 200 || statusCode >= 300) {
+      attemptErrors.push(`${modelName}: HTTP ${statusCode} (${snippet})`);
+      if (statusCode === 400 || statusCode === 401 || statusCode === 403) {
+        throw new Error(
+          `GEMINI_API_KEY không hợp lệ hoặc chưa bật quyền Gemini API (HTTP ${statusCode}): ${snippet}`
+        );
+      }
+      continue;
     }
-    throw new Error('Gemini API phản hồi mã ' + statusCode + '.');
+
+    try {
+      const parsed = JSON.parse(rawResp);
+      const textOut =
+        parsed &&
+        parsed.candidates &&
+        parsed.candidates[0] &&
+        parsed.candidates[0].content &&
+        parsed.candidates[0].content.parts &&
+        parsed.candidates[0].content.parts[0] &&
+        parsed.candidates[0].content.parts[0].text;
+
+      if (!textOut) {
+        attemptErrors.push(`${modelName}: HTTP ${statusCode} nhưng thiếu nội dung (${snippet})`);
+        continue;
+      }
+
+      JSON.parse(textOut);
+      candidateText = textOut;
+      usedModel = modelName;
+      break;
+    } catch (parseModelErr) {
+      attemptErrors.push(`${modelName}: HTTP ${statusCode} JSON lỗi (${snippet})`);
+    }
   }
 
-  const parsed = JSON.parse(rawResp);
-  const candidateText =
-    parsed &&
-    parsed.candidates &&
-    parsed.candidates[0] &&
-    parsed.candidates[0].content &&
-    parsed.candidates[0].content.parts &&
-    parsed.candidates[0].content.parts[0] &&
-    parsed.candidates[0].content.parts[0].text;
-
   if (!candidateText) {
-    throw new Error('AI không trả về nội dung chấm.');
+    const lastSnippet = String(lastRawResp || '').replace(/\s+/g, ' ').trim().slice(0, 150);
+    throw new Error(
+      `Không gọi được model Gemini nào (HTTP ${lastStatusCode}): ${lastSnippet}` +
+      (attemptErrors.length > 1 ? ` | Chi tiết: ${attemptErrors.join(' ; ')}` : '')
+    );
   }
 
   const aiJson = JSON.parse(candidateText);
@@ -463,6 +543,7 @@ function gradeEssaysWithGemini(
   return {
     enabled: true,
     status: 'ok',
+    model: usedModel,
     essayScore: essayScoreRounded,
     essayMaxScore: roundScore(essayMaxScore),
     totalScore: totalScoreRounded,
@@ -742,19 +823,19 @@ function updateProgressSheet(progressSheet, studentName, examId) {
 }
 
 function buildCompletedCountFormula(row) {
-  return `=IF($A${row}="","",IFERROR(COUNTA(UNIQUE(FILTER(${SHEET_LOG}!$C$2:$C, ${SHEET_LOG}!$B$2:$B=$A${row}))), 0))`;
+  return `=IF($A${row}="";"";IFERROR(COUNTA(UNIQUE(FILTER(${SHEET_LOG}!$C$2:$C; ${SHEET_LOG}!$B$2:$B=$A${row}))); 0))`;
 }
 
 function buildAvgMcqFormula(row) {
-  return `=IF($A${row}="","",IFERROR(AVERAGEIFS(${SHEET_LOG}!$E$2:$E, ${SHEET_LOG}!$B$2:$B, $A${row}), ""))`;
+  return `=IF($A${row}="";"";IFERROR(AVERAGEIFS(${SHEET_LOG}!$E$2:$E; ${SHEET_LOG}!$B$2:$B; $A${row}); ""))`;
 }
 
 function buildAvgTotalFormula(row) {
-  return `=IF($A${row}="","",IFERROR(AVERAGEIFS(${SHEET_LOG}!$J$2:$J, ${SHEET_LOG}!$B$2:$B, $A${row}), ""))`;
+  return `=IF($A${row}="";"";IFERROR(AVERAGEIFS(${SHEET_LOG}!$J$2:$J; ${SHEET_LOG}!$B$2:$B; $A${row}); ""))`;
 }
 
 function buildExamScoreFormula(row, colLetter) {
-  return `=IF($A${row}="","",IFERROR(MAXIFS(${SHEET_LOG}!$J:$J, ${SHEET_LOG}!$B:$B, $A${row}, ${SHEET_LOG}!$C:$C, ${colLetter}$1), ""))`;
+  return `=IF($A${row}="";"";IFERROR(MAXIFS(${SHEET_LOG}!$J:$J; ${SHEET_LOG}!$B:$B; $A${row}; ${SHEET_LOG}!$C:$C; ${colLetter}$1); ""))`;
 }
 
 /**
