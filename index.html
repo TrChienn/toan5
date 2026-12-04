@@ -4,7 +4,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light" />
-    <title>Ôn Tập Toán Lớp 5 - Luyện Đề Hằng Ngày</title>
+    <meta
+      name="description"
+      content="Hệ thống ôn tập và luyện đề Toán THCS (Lớp 6, 7, 8, 9) theo chương trình GDPT 2018, sẵn sàng mở rộng từ Lớp 1 đến Lớp 12."
+    />
+    <title>Ôn Tập Toán THCS (Lớp 6 – 9) • Luyện Đề Hằng Ngày</title>
+
+    <!-- Font chữ tiếng Việt rõ nét -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+    />
 
     <!-- KaTeX CDN (phiên bản cố định 0.16.11) -->
     <link
@@ -26,16 +38,19 @@
     <link rel="stylesheet" href="style.css" />
     <script defer src="app.js"></script>
   </head>
-  <body>
+  <body data-level="thcs">
     <header class="site-header">
       <div class="container header-inner">
         <div class="brand">
           <span class="brand-icon" aria-hidden="true">📐</span>
           <div>
-            <h1 class="brand-title">Ôn Tập Toán Lớp 5</h1>
-            <p class="brand-subtitle">Kết nối tri thức • Luyện đề hằng ngày</p>
+            <h1 id="header-title" class="brand-title">Ôn Tập Toán THCS</h1>
+            <p id="header-subtitle" class="brand-subtitle">
+              Chương trình GDPT 2018 • Luyện đề hằng ngày
+            </p>
           </div>
         </div>
+        <div id="header-grade-badge" class="header-grade-badge hidden"></div>
       </div>
     </header>
 
@@ -59,15 +74,40 @@
     </div>
 
     <main class="container main-content">
-      <!-- ==================== MÀN HÌNH 1: CHỌN ĐỀ & TÊN ==================== -->
+      <!-- ==================== MÀN HÌNH 1: CHỌN LỚP, TÊN & ĐỀ ==================== -->
       <section id="screen-home" class="screen" aria-labelledby="home-heading">
         <h2 id="home-heading" class="visually-hidden">
-          Chọn học sinh và đề ôn tập
+          Chọn khối lớp, học sinh và đề ôn tập
         </h2>
 
+        <!-- Bước 1: Chọn khối lớp -->
+        <div class="card grade-card">
+          <div class="card-header-row">
+            <h3 class="card-title">1. Chọn khối lớp</h3>
+            <span id="active-level-label" class="level-pill">THCS (Lớp 6–9)</span>
+          </div>
+
+          <div
+            id="level-tabs"
+            class="level-tabs hidden"
+            role="tablist"
+            aria-label="Chọn cấp học"
+          ></div>
+
+          <div
+            id="grade-grid"
+            class="grade-grid"
+            role="radiogroup"
+            aria-label="Danh sách khối lớp"
+          >
+            <div class="status-box">Đang tải danh sách lớp...</div>
+          </div>
+        </div>
+
+        <!-- Bước 2: Chọn tên học sinh -->
         <div class="card student-card">
-          <h3 class="card-title">1. Chọn tên học sinh</h3>
-          <div class="form-group">
+          <h3 class="card-title">2. Chọn tên học sinh</h3>
+          <div id="student-select-wrap" class="form-group">
             <label for="student-select" class="form-label">Danh sách lớp</label>
             <select id="student-select" class="form-control">
               <option value="">-- Đang tải danh sách... --</option>
@@ -76,7 +116,7 @@
 
           <div id="new-student-wrap" class="form-group hidden">
             <label for="student-input" class="form-label"
-              >Nhập họ và tên của con</label
+              >Nhập họ và tên của bạn</label
             >
             <input
               type="text"
@@ -95,9 +135,10 @@
           <p id="student-error" class="field-error hidden" role="alert"></p>
         </div>
 
+        <!-- Bước 3: Chọn đề luyện tập -->
         <div class="card exam-list-card">
           <div class="card-header-row">
-            <h3 class="card-title">2. Chọn đề luyện tập</h3>
+            <h3 id="exam-list-heading" class="card-title">3. Chọn đề luyện tập</h3>
             <button
               type="button"
               id="btn-reload-exams"
@@ -105,6 +146,30 @@
             >
               Tải lại đề
             </button>
+          </div>
+
+          <div id="exam-filters" class="exam-filters hidden">
+            <input
+              type="search"
+              id="exam-search-input"
+              class="form-control form-control-sm"
+              placeholder="Tìm tên đề hoặc chuyên đề..."
+              aria-label="Tìm tên đề hoặc chuyên đề"
+            />
+            <select
+              id="filter-book"
+              class="form-control form-control-sm"
+              aria-label="Lọc theo bộ sách"
+            >
+              <option value="">Tất cả bộ sách</option>
+            </select>
+            <select
+              id="filter-term"
+              class="form-control form-control-sm"
+              aria-label="Lọc theo học kỳ hoặc mục tiêu"
+            >
+              <option value="">Tất cả học kỳ</option>
+            </select>
           </div>
 
           <div id="exam-list-status" class="status-box" aria-live="polite">
@@ -150,7 +215,7 @@
               aria-label="Thời gian còn lại"
             >
               <span class="timer-icon" aria-hidden="true">⏱</span>
-              <span id="timer-display">40:00</span>
+              <span id="timer-display">45:00</span>
             </div>
           </div>
           <div
@@ -171,7 +236,7 @@
           role="status"
         >
           Bài làm trước đó đã được khôi phục. Lưu ý: ảnh bài tự luận không lưu
-          trên máy, nếu con đã chụp trước đó hãy chụp lại nhé!
+          trên máy, nếu bạn đã chụp trước đó hãy chụp lại nhé!
         </div>
 
         <div id="questions-container" class="questions-container"></div>
@@ -198,11 +263,9 @@
           <p id="result-meta" class="result-meta"></p>
 
           <div class="score-highlight">
-            <div class="score-label">Điểm Trắc nghiệm</div>
-            <div id="result-score" class="score-value">0 / 5 đ</div>
-            <p class="score-note">
-              Phần Tự luận (5 điểm) sẽ được thầy/cô chấm và cộng vào bảng điểm.
-            </p>
+            <div id="score-label" class="score-label">Điểm Chấm Tự Động</div>
+            <div id="result-score" class="score-value">0 / 10 đ</div>
+            <p id="score-note" class="score-note"></p>
           </div>
 
           <!-- Trạng thái gửi về Google Sheets -->

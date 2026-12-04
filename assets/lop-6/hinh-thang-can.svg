@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 190" width="360" height="190" role="img" aria-label="Hình thang cân ABCD">
+  <rect width="360" height="190" fill="#ffffff" rx="8"/>
+  <!-- Hình thang cân ABCD -->
+  <polygon points="110,45 250,45 300,145 60,145" fill="#ccfbf1" fill-opacity="0.55" stroke="#0f766e" stroke-width="2.5"/>
+  <!-- Đường cao AH -->
+  <line x1="110" y1="45" x2="110" y2="145" stroke="#b91c1c" stroke-width="2" stroke-dasharray="5,4"/>
+  <!-- Góc vuông tại H -->
+  <polyline points="110,133 122,133 122,145" fill="none" stroke="#b91c1c" stroke-width="1.8"/>
+  <!-- Điểm -->
+  <text x="98" y="38" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0f172a">A</text>
+  <text x="253" y="38" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0f172a">B</text>
+  <text x="304" y="152" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0f172a">C</text>
+  <text x="44" y="152" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0f172a">D</text>
+  <text x="104" y="164" font-family="sans-serif" font-size="14" font-weight="bold" fill="#b91c1c">H</text>
+  <!-- Kích thước -->
+  <text x="180" y="35" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0f766e">6 cm</text>
+  <text x="180" y="168" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0f766e">10 cm</text>
+  <text x="118" y="100" font-family="sans-serif" font-size="13" font-weight="bold" fill="#b91c1c">4 cm</text>
+</svg>

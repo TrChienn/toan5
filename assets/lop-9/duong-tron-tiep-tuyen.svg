@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" width="360" height="200" role="img" aria-label="Đường tròn tâm O và tiếp tuyến MA">
+  <rect width="360" height="200" fill="#ffffff" rx="8"/>
+  <!-- Đường tròn (O; R) -->
+  <circle cx="115" cy="115" r="58" fill="#ccfbf1" fill-opacity="0.35" stroke="#0f766e" stroke-width="2.5"/>
+  <!-- Tâm O(115, 115), Tiếp điểm A(115, 57), M(280, 57) -> OA vuông góc MA -->
+  <line x1="115" y1="115" x2="115" y2="57" stroke="#0f766e" stroke-width="2"/>
+  <line x1="115" y1="57" x2="280" y2="57" stroke="#1d4ed8" stroke-width="2.5"/>
+  <line x1="115" y1="115" x2="280" y2="57" stroke="#b91c1c" stroke-width="2" stroke-dasharray="5,4"/>
+  <!-- Ký hiệu vuông góc tại A -->
+  <polyline points="115,71 129,71 129,57" fill="none" stroke="#0f766e" stroke-width="1.8"/>
+  <!-- Các điểm -->
+  <circle cx="115" cy="115" r="3.5" fill="#0f172a"/>
+  <circle cx="115" cy="57" r="3.5" fill="#0f172a"/>
+  <circle cx="280" cy="57" r="3.5" fill="#0f172a"/>
+  <!-- Nhãn -->
+  <text x="98" y="128" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0f172a">O</text>
+  <text x="108" y="46" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0f172a">A</text>
+  <text x="286" y="61" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0f172a">M</text>
+  <text x="80" y="90" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0f766e">5 cm</text>
+  <text x="202" y="102" font-family="sans-serif" font-size="13" font-weight="bold" fill="#b91c1c">13 cm</text>
+  <text x="198" y="46" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1d4ed8">MA = ?</text>
+</svg>

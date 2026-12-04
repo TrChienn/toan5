@@ -1,0 +1,136 @@
+{
+  "id": "lop7-de-1",
+  "grade": 7,
+  "title": "Đề ôn tập Toán 7 - Số hữu tỉ, Tỉ lệ thức & Đường thẳng song song",
+  "duration": 45,
+  "total_points": 10,
+  "questions": [
+    {
+      "no": 1,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Kết quả của phép tính $\\left(-\\frac{2}{3}\\right)^2$ là:",
+      "options": {
+        "A": "$-\\frac{4}{9}$",
+        "B": "$\\frac{4}{9}$",
+        "C": "$\\frac{4}{6}$",
+        "D": "$-\\frac{4}{6}$"
+      },
+      "answer": "B",
+      "explanation": "Lũy thừa bậc chẵn của số hữu tỉ âm là số dương: $\\left(-\\frac{2}{3}\\right)^2 = \\frac{(-2)^2}{3^2} = \\frac{4}{9}$."
+    },
+    {
+      "no": 2,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Từ tỉ lệ thức $\\frac{x}{6} = \\frac{-5}{2}$, giá trị của $x$ bằng:",
+      "options": {
+        "A": "$-15$",
+        "B": "$15$",
+        "C": "$-30$",
+        "D": "$-10$"
+      },
+      "answer": "A",
+      "explanation": "Ta có $x = \\frac{6 \\cdot (-5)}{2} = -15$."
+    },
+    {
+      "no": 3,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Trong các số sau, số nào là số vô tỉ?",
+      "options": {
+        "A": "$0{,}25$",
+        "B": "$-\\frac{3}{7}$",
+        "C": "$\\sqrt{7}$",
+        "D": "$\\sqrt{9}$"
+      },
+      "answer": "C",
+      "explanation": "Vì $7$ không phải số chính phương nên $\\sqrt{7}$ là số thập phân vô hạn không tuần hoàn (số vô tỉ). Còn $\\sqrt{9} = 3$ là số hữu tỉ."
+    },
+    {
+      "no": 4,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Cho $\\triangle ABC$ có $\\widehat{A} = 50^\\circ$ và $\\widehat{B} = 65^\\circ$. Số đo góc $\\widehat{C}$ là:",
+      "options": {
+        "A": "$55^\\circ$",
+        "B": "$75^\\circ$",
+        "C": "$60^\\circ$",
+        "D": "$65^\\circ$"
+      },
+      "answer": "D",
+      "explanation": "Tổng ba góc trong tam giác bằng $180^\\circ$, nên $\\widehat{C} = 180^\\circ - 50^\\circ - 65^\\circ = 65^\\circ$."
+    },
+    {
+      "no": 5,
+      "type": "true_false",
+      "points": 1,
+      "question": "Cho hai đại lượng $x$ và $y$ tỉ lệ thuận với nhau. Biết rằng khi $x = 3$ thì $y = -12$. Chọn Đúng hoặc Sai cho mỗi khẳng định:",
+      "sub_items": [
+        {
+          "key": "a",
+          "text": "Hệ số tỉ lệ của $y$ đối với $x$ là $k = -4$.",
+          "answer": true,
+          "explanation": "Vì $y = kx$ nên $k = \\frac{y}{x} = \\frac{-12}{3} = -4$."
+        },
+        {
+          "key": "b",
+          "text": "Công thức biểu diễn $y$ theo $x$ là $y = 4x$.",
+          "answer": false,
+          "explanation": "Công thức đúng là $y = -4x$."
+        },
+        {
+          "key": "c",
+          "text": "Khi $x = -5$ thì $y = 20$.",
+          "answer": true,
+          "explanation": "Thay $x = -5$ vào $y = -4x$ ta được $y = (-4) \\cdot (-5) = 20$."
+        },
+        {
+          "key": "d",
+          "text": "Khi $y = -32$ thì $x = 8$.",
+          "answer": true,
+          "explanation": "Ta có $-32 = -4x \\Rightarrow x = 8$."
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "type": "short_answer",
+      "points": 1,
+      "question": "Làm tròn số $12{,}376$ với độ chính xác $0{,}05$ (tức là làm tròn đến hàng phần mười).",
+      "hint": "Nhập số thập phân dùng dấu phẩy hoặc dấu chấm (ví dụ: 12,4)",
+      "display_answer": "12,4",
+      "accepted_answers": ["12,4", "12.4"],
+      "explanation": "Chữ số ở hàng phần trăm là $7 \\ge 5$ nên khi làm tròn đến hàng phần mười ta được $12{,}4$."
+    },
+    {
+      "no": 7,
+      "type": "short_answer",
+      "points": 1,
+      "question": "Cho hai đường thẳng song song $a \\parallel b$, đường thẳng $c$ cắt $a$ tại $A$ và cắt $b$ tại $B$ như hình vẽ. Biết góc nhọn tạo bởi $a$ và $c$ có số đo $65^\\circ$. Tính số đo góc $x$ (đơn vị độ).",
+      "image": "assets/lop-7/hai-duong-song-song.svg",
+      "image_alt": "Hai đường thẳng song song a và b bị đường thẳng c cắt",
+      "unit": "độ",
+      "hint": "Chỉ nhập số đo góc (ví dụ: 115)",
+      "answer": "115",
+      "accepted_answers": ["115"],
+      "explanation": "Góc đồng vị với góc $65^\\circ$ tại đỉnh $B$ có số đo $65^\\circ$. Vì góc $x$ kề bù với góc đó nên $x = 180^\\circ - 65^\\circ = 115^\\circ$."
+    },
+    {
+      "no": 8,
+      "type": "essay",
+      "points": 2.5,
+      "question": "Ba lớp 7A, 7B, 7C tham gia quyên góp sách cũ cho thư viện. Biết số sách quyên góp được của ba lớp lần lượt tỉ lệ với $4; 5; 6$ và tổng số sách của cả ba lớp là $180$ quyển. Tính số quyển sách mỗi lớp đã quyên góp.",
+      "final_answer_hint": "Ghi đáp số của cả 3 lớp và chụp ảnh bài giải trong vở.",
+      "solution": "Gọi số sách quyên góp của ba lớp 7A, 7B, 7C lần lượt là $a, b, c$ (quyển, $a, b, c \\in \\mathbb{N}^*$).\nTheo đề bài ta có $\\frac{a}{4} = \\frac{b}{5} = \\frac{c}{6}$ và $a + b + c = 180$.\nÁp dụng tính chất dãy tỉ số bằng nhau:\n$$\\frac{a}{4} = \\frac{b}{5} = \\frac{c}{6} = \\frac{a + b + c}{4 + 5 + 6} = \\frac{180}{15} = 12$$\nSuy ra:\n$$a = 4 \\cdot 12 = 48; \\quad b = 5 \\cdot 12 = 60; \\quad c = 6 \\cdot 12 = 72$$\n<b>Đáp số:</b> Lớp 7A: $48$ quyển; 7B: $60$ quyển; 7C: $72$ quyển."
+    },
+    {
+      "no": 9,
+      "type": "essay",
+      "points": 2.5,
+      "question": "Cho $\\triangle ABC$ cân tại $A$ ($AB = AC$). Gọi $M$ là trung điểm của cạnh $BC$.<br>a) Chứng minh $\\triangle ABM = \\triangle ACM$.<br>b) Chứng minh $AM \\perp BC$.",
+      "final_answer_hint": "Vẽ hình vào vở, viết chứng minh đầy đủ và chụp ảnh bài làm.",
+      "solution": "<b>a) Chứng minh $\\triangle ABM = \\triangle ACM$:</b>\nXét $\\triangle ABM$ và $\\triangle ACM$ có:\n- $AB = AC$ (giả thiết $\\triangle ABC$ cân tại $A$)\n- $BM = CM$ ($M$ là trung điểm của $BC$)\n- $AM$ là cạnh chung\nDo đó $\\triangle ABM = \\triangle ACM$ (c.c.c).\n<b>b) Chứng minh $AM \\perp BC$:</b>\nTừ $\\triangle ABM = \\triangle ACM$ suy ra $\\widehat{AMB} = \\widehat{AMC}$ (hai góc tương ứng).\nMà $\\widehat{AMB} + \\widehat{AMC} = 180^\\circ$ (hai góc kề bù).\nNên $\\widehat{AMB} = \\widehat{AMC} = 90^\\circ$, hay $AM \\perp BC$."
+    }
+  ]
+}

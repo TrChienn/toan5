@@ -1,0 +1,136 @@
+{
+  "id": "lop9-de-1",
+  "grade": 9,
+  "title": "Đề ôn tập Toán 9 - Căn bậc hai, Hệ phương trình & Đường tròn",
+  "duration": 60,
+  "total_points": 10,
+  "questions": [
+    {
+      "no": 1,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Căn bậc hai số học của $49$ là:",
+      "options": {
+        "A": "$-7$",
+        "B": "$7$",
+        "C": "$\\pm 7$",
+        "D": "$24{,}5$"
+      },
+      "answer": "B",
+      "explanation": "Căn bậc hai số học của số dương $49$ là số không âm $7$ (vì $7 \\ge 0$ và $7^2 = 49$)."
+    },
+    {
+      "no": 2,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Điều kiện xác định của biểu thức $\\sqrt{2x - 6}$ là:",
+      "options": {
+        "A": "$x > 3$",
+        "B": "$x \\le 3$",
+        "C": "$x \\ge 3$",
+        "D": "$x \\ne 3$"
+      },
+      "answer": "C",
+      "explanation": "Biểu thức $\\sqrt{2x - 6}$ xác định khi $2x - 6 \\ge 0 \\Leftrightarrow x \\ge 3$."
+    },
+    {
+      "no": 3,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Nghiệm $(x; y)$ của hệ phương trình $\\begin{cases} x + y = 5 \\\\ x - y = 1 \\end{cases}$ là:",
+      "options": {
+        "A": "$(3; 2)$",
+        "B": "$(2; 3)$",
+        "C": "$(4; 1)$",
+        "D": "$(-3; -2)$"
+      },
+      "answer": "A",
+      "explanation": "Cộng hai phương trình theo vế ta được $2x = 6 \\Rightarrow x = 3$, suy ra $y = 5 - 3 = 2$."
+    },
+    {
+      "no": 4,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Cho $\\triangle ABC$ vuông tại $A$ có $AB = 3\\text{ cm}$, $BC = 5\\text{ cm}$. Giá trị của $\\sin C$ bằng:",
+      "options": {
+        "A": "$\\frac{4}{5}$",
+        "B": "$\\frac{3}{4}$",
+        "C": "$\\frac{4}{3}$",
+        "D": "$\\frac{3}{5}$"
+      },
+      "answer": "D",
+      "explanation": "Trong tam giác vuông tại $A$, cạnh đối của góc $C$ là $AB$ và cạnh huyền là $BC$, nên $\\sin C = \\frac{AB}{BC} = \\frac{3}{5}$."
+    },
+    {
+      "no": 5,
+      "type": "true_false",
+      "points": 1,
+      "question": "Cho phương trình bậc hai $x^2 - 5x + 6 = 0$. Chọn Đúng hoặc Sai cho mỗi khẳng định sau:",
+      "sub_items": [
+        {
+          "key": "a",
+          "text": "Biệt thức của phương trình là $\\Delta = 1 > 0$.",
+          "answer": true,
+          "explanation": "Ta có $\\Delta = (-5)^2 - 4 \\cdot 1 \\cdot 6 = 25 - 24 = 1 > 0$."
+        },
+        {
+          "key": "b",
+          "text": "Phương trình có hai nghiệm phân biệt $x_1 = 2$ và $x_2 = 3$.",
+          "answer": true,
+          "explanation": "$x_1 = \\frac{5 - 1}{2} = 2$ và $x_2 = \\frac{5 + 1}{2} = 3$."
+        },
+        {
+          "key": "c",
+          "text": "Tổng hai nghiệm của phương trình bằng $-5$.",
+          "answer": false,
+          "explanation": "Theo định lí Vi-ét, $x_1 + x_2 = -\\frac{b}{a} = 5$."
+        },
+        {
+          "key": "d",
+          "text": "Tích hai nghiệm của phương trình bằng $6$.",
+          "answer": true,
+          "explanation": "Theo định lí Vi-ét, $x_1 x_2 = \\frac{c}{a} = 6$."
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "type": "short_answer",
+      "points": 1,
+      "question": "Rút gọn biểu thức $M = \\sqrt{18} + \\sqrt{50} - 4\\sqrt{2}$ về dạng $k\\sqrt{2}$. Tìm giá trị của $k$.",
+      "hint": "Chỉ nhập giá trị số nguyên của k",
+      "answer": "4",
+      "accepted_answers": ["4"],
+      "explanation": "Ta có $M = 3\\sqrt{2} + 5\\sqrt{2} - 4\\sqrt{2} = 4\\sqrt{2}$, vậy $k = 4$."
+    },
+    {
+      "no": 7,
+      "type": "short_answer",
+      "points": 1,
+      "question": "Từ điểm $M$ nằm ngoài đường tròn $(O; 5\\text{ cm})$, kẻ tiếp tuyến $MA$ với đường tròn ($A$ là tiếp điểm). Biết $OM = 13\\text{ cm}$ (như hình vẽ). Tính độ dài đoạn thẳng $MA$.",
+      "image": "assets/lop-9/duong-tron-tiep-tuyen.svg",
+      "image_alt": "Đường tròn tâm O bán kính 5 cm và tiếp tuyến MA với OM = 13 cm",
+      "unit": "cm",
+      "hint": "Chỉ nhập số (không gõ đơn vị)",
+      "answer": "12",
+      "accepted_answers": ["12"],
+      "explanation": "Vì $MA$ là tiếp tuyến tại $A$ nên $OA \\perp MA$. Áp dụng định lí Pythagore trong $\\triangle OAM$ vuông tại $A$: $MA = \\sqrt{OM^2 - OA^2} = \\sqrt{13^2 - 5^2} = \\sqrt{144} = 12\\text{ (cm)}$."
+    },
+    {
+      "no": 8,
+      "type": "essay",
+      "points": 2.5,
+      "question": "Hai tổ sản xuất cùng làm chung một công việc thì sau $12$ giờ xong. Nếu tổ I làm một mình trong $4$ giờ rồi nghỉ và tổ II làm tiếp một mình trong $6$ giờ thì cả hai tổ hoàn thành được $\\frac{2}{5}$ công việc. Hỏi nếu làm riêng thì mỗi tổ hoàn thành công việc đó trong bao lâu?",
+      "final_answer_hint": "Ghi đáp số thời gian của mỗi tổ (giờ) và chụp ảnh bài giải trong vở.",
+      "solution": "Gọi thời gian tổ I và tổ II làm riêng để xong công việc lần lượt là $x$ giờ và $y$ giờ ($x > 12, y > 12$).\nTrong $1$ giờ, tổ I làm được $\\frac{1}{x}$ công việc, tổ II làm được $\\frac{1}{y}$ công việc.\nTheo đề bài ta có hệ phương trình:\n$$\\begin{cases} \\frac{1}{x} + \\frac{1}{y} = \\frac{1}{12} \\\\ \\frac{4}{x} + \\frac{6}{y} = \\frac{2}{5} \\end{cases}$$\nĐặt $u = \\frac{1}{x}, v = \\frac{1}{y}$ ($u, v > 0$), ta có:\n$$\\begin{cases} u + v = \\frac{1}{12} \\\\ 4u + 6v = \\frac{2}{5} \\end{cases} \\Rightarrow 2v = \\frac{2}{5} - \\frac{4}{12} = \\frac{1}{15} \\Rightarrow v = \\frac{1}{30}$$\nSuy ra $u = \\frac{1}{12} - \\frac{1}{30} = \\frac{1}{20}$.\nDo đó $x = 20$ và $y = 30$ (thỏa mãn).\n<b>Đáp số:</b> Tổ I: $20$ giờ; Tổ II: $30$ giờ."
+    },
+    {
+      "no": 9,
+      "type": "essay",
+      "points": 2.5,
+      "question": "Cho phương trình bậc hai: $x^2 - 2(m + 1)x + m^2 + 2 = 0$ ($m$ là tham số).<br>a) Giải phương trình khi $m = 1$.<br>b) Tìm tất cả các giá trị của $m$ để phương trình có hai nghiệm phân biệt $x_1, x_2$ thỏa mãn $x_1^2 + x_2^2 = 10$.",
+      "final_answer_hint": "Ghi đáp số cả hai phần a, b và chụp ảnh bài giải chi tiết.",
+      "solution": "<b>a) Khi $m = 1$:</b>\nPhương trình trở thành $x^2 - 4x + 3 = 0$.\nTa có $a + b + c = 1 - 4 + 3 = 0$ nên phương trình có hai nghiệm $x_1 = 1; x_2 = 3$.\n<b>b) Tìm $m$:</b>\nTa có $\\Delta' = (m + 1)^2 - (m^2 + 2) = 2m - 1$.\nĐể phương trình có hai nghiệm phân biệt thì $\\Delta' > 0 \\Leftrightarrow m > \\frac{1}{2}$.\nTheo định lí Vi-ét: $x_1 + x_2 = 2(m + 1)$ và $x_1 x_2 = m^2 + 2$.\nTa có:\n$$x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1 x_2 = 4(m + 1)^2 - 2(m^2 + 2) = 2m^2 + 8m$$\nTheo đề bài: $2m^2 + 8m = 10 \\Leftrightarrow m^2 + 4m - 5 = 0 \\Leftrightarrow (m - 1)(m + 5) = 0$.\nGiải ra $m = 1$ (nhận) hoặc $m = -5$ (loại vì $m > \\frac{1}{2}$).\n<b>Đáp số:</b> a) $x \\in \\{1; 3\\}$; b) $m = 1$."
+    }
+  ]
+}

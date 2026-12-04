@@ -2,19 +2,22 @@
 
 /**
  * === CẤU HÌNH TẬP TRUNG DUY NHẤT ===
- * Giáo viên chỉ cần cập nhật GAS_URL và SECRET_TOKEN khớp với file gas/Code.gs.
+ * Giáo viên cập nhật GAS_URL và SECRET_TOKEN khớp với file gas/Code.gs.
  */
 const CONFIG = {
   GAS_URL:
-    "https://script.google.com/macros/s/https://script.google.com/macros/s/AKfycbxWkAjI5YksRBPYXYaLMb_3-wMHstojwOhp413M_eDnGtJqYb2VvnCj0q7tefbym9R3hQ/exec/exec",
+    "https://script.google.com/macros/s/AKfycbxWkAjI5YksRBPYXYaLMb_3-wMHstojwOhp413M_eDnGtJqYb2VvnCj0q7tefbym9R3hQ/exec",
   SECRET_TOKEN: "TOAN5_HANOI_2026",
-  DEFAULT_DURATION_MIN: 40,
+  DATA_GRADES_PATH: "data/grades.json",
+  SHOW_DISABLED_GRADES: false,
+
+  DEFAULT_DURATION_MIN: 45,
   IMAGE_MAX_SIDE: 1280,
   IMAGE_QUALITY: 0.7,
   MAX_IMAGES_PER_QUESTION: 2,
   MAX_IMAGE_KB_AFTER_COMPRESS: 400,
 
-  // Các ngưỡng kỹ thuật nội bộ (tập trung tại CONFIG, không rải trong code)
+  // Các ngưỡng kỹ thuật nội bộ
   MAX_RAW_IMAGE_MB: 15,
   MAX_TOTAL_PAYLOAD_BYTES: 6 * 1024 * 1024,
   FETCH_TIMEOUT_MS: 45000,
@@ -25,8 +28,6 @@ const CONFIG = {
   MIN_IMAGE_QUALITY: 0.4,
   IMAGE_QUALITY_STEP: 0.1,
   MAX_COMPRESS_PASSES: 6,
-  DATA_EXAM_LIST_PATH: "data/danh-sach.json",
-  DATA_STUDENTS_PATH: "data/hoc-sinh.json",
 };
 
 /**
@@ -60,6 +61,22 @@ const Utils = {
       .trim();
   },
 
+  normalizeShortAnswer(raw) {
+    let val = String(raw || "")
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, "");
+    // Chuyển dấu phẩy thập phân thành dấu chấm để so khớp 2,5 và 2.5
+    if (/^-?\d+,\d+$/.test(val)) {
+      val = val.replace(",", ".");
+    }
+    // Chuẩn hóa số thập phân kết thúc bằng .0 hoặc số 0 thừa (vd 2.50 -> 2.5)
+    if (/^-?\d+\.\d+$/.test(val)) {
+      val = String(Number(val));
+    }
+    return val;
+  },
+
   generateUUID() {
     if (
       typeof crypto !== "undefined" &&
@@ -67,7 +84,6 @@ const Utils = {
     ) {
       return crypto.randomUUID();
     }
-    // Fallback cho trình duyệt cũ (Zalo in-app browser, iOS Safari cũ)
     return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
       const r = (Math.random() * 16) | 0;
       const v = c === "x" ? r : (r & 0x3) | 0x8;
@@ -75,12 +91,40 @@ const Utils = {
     });
   },
 
+  isSafeImagePath(path) {
+    const str = String(path || "").trim();
+    if (!str) return false;
+    if (/^(javascript|vbscript|data):/i.test(str)) return false;
+    return /^(assets|data)\/[^\s"'<>]+$/i.test(str) || /^https:\/\/[^\s"'<>]+$/i.test(str);
+  },
+
   /**
-   * Làm sạch HTML từ JSON đề (chỉ cho phép các thẻ định dạng cơ bản: b, i, br, sub, sup, strong, em).
-   * Mọi thẻ khác hoặc thuộc tính (onclick, onerror...) đều bị loại bỏ.
+   * Làm sạch HTML từ JSON đề.
+   * Cho phép định dạng văn bản, danh sách, bảng số liệu; loại bỏ script/event/thuộc tính lạ.
    */
   sanitize(htmlStr) {
-    const allowedTags = new Set(["B", "I", "BR", "SUB", "SUP", "STRONG", "EM"]);
+    const allowedTags = new Set([
+      "B",
+      "I",
+      "BR",
+      "SUB",
+      "SUP",
+      "STRONG",
+      "EM",
+      "P",
+      "UL",
+      "OL",
+      "LI",
+      "TABLE",
+      "THEAD",
+      "TBODY",
+      "TR",
+      "TH",
+      "TD",
+      "DIV",
+      "SPAN",
+      "CODE",
+    ]);
     const template = document.createElement("template");
     template.innerHTML = String(htmlStr || "").replace(/\n/g, "<br>");
 
@@ -89,13 +133,19 @@ const Utils = {
       for (const child of children) {
         if (child.nodeType === Node.ELEMENT_NODE) {
           if (!allowedTags.has(child.tagName)) {
-            // Thay thẻ không hợp lệ bằng text thuần để không mất nội dung công thức
             const textNode = document.createTextNode(child.textContent || "");
             node.replaceChild(textNode, child);
           } else {
-            // Xóa toàn bộ thuộc tính khỏi thẻ được phép
-            while (child.attributes.length > 0) {
-              child.removeAttribute(child.attributes[0].name);
+            const attrs = Array.from(child.attributes);
+            for (const attr of attrs) {
+              const name = attr.name.toLowerCase();
+              const isTableSpan =
+                (child.tagName === "TD" || child.tagName === "TH") &&
+                (name === "colspan" || name === "rowspan") &&
+                /^\d+$/.test(attr.value);
+              if (!isTableSpan) {
+                child.removeAttribute(attr.name);
+              }
             }
             walk(child);
           }
@@ -124,7 +174,9 @@ const Utils = {
   },
 
   formatPoints(num) {
-    return Number(num.toFixed(2)).toString().replace(".", ",");
+    return Number(Number(num || 0).toFixed(2))
+      .toString()
+      .replace(".", ",");
   },
 
   formatDateVN(isoDate) {
@@ -148,12 +200,31 @@ const Utils = {
 };
 
 /**
- * === QUẢN LÝ LOCALSTORAGE (NHÁP, TÊN GẦN NHẤT, HÀNG ĐỢI GỬI LẠI) ===
+ * === QUẢN LÝ LOCALSTORAGE (KHỐI LỚP, NHÁP, LỊCH SỬ, HÀNG ĐỢI GỬI LẠI) ===
  */
 const Storage = {
-  KEY_LAST_STUDENT: "toan5_last_student",
-  KEY_DRAFT_PREFIX: "toan5_draft_",
-  KEY_PENDING: "toan5_pending_submissions",
+  KEY_LAST_GRADE: "toan_k12_last_grade",
+  KEY_LAST_STUDENT: "toan_k12_last_student",
+  KEY_DRAFT_PREFIX: "toan_k12_draft_",
+  KEY_PENDING: "toan_k12_pending_submissions",
+  KEY_HISTORY: "toan_k12_history",
+
+  getLastGrade() {
+    try {
+      const val = Number(localStorage.getItem(this.KEY_LAST_GRADE));
+      return Number.isInteger(val) && val >= 1 && val <= 12 ? val : null;
+    } catch {
+      return null;
+    }
+  },
+
+  saveLastGrade(grade) {
+    try {
+      localStorage.setItem(this.KEY_LAST_GRADE, String(grade));
+    } catch {
+      // Bỏ qua
+    }
+  },
 
   getLastStudent() {
     try {
@@ -167,27 +238,29 @@ const Storage = {
     try {
       localStorage.setItem(this.KEY_LAST_STUDENT, name);
     } catch {
-      // Bỏ qua nếu trình duyệt chặn storage (chế độ ẩn danh cũ)
+      // Bỏ qua
     }
   },
 
-  getDraftKey(examId, studentName) {
-    return `${this.KEY_DRAFT_PREFIX}${examId}__${Utils.removeDiacritics(studentName)}`;
+  getDraftKey(grade, examId, studentName) {
+    return `${this.KEY_DRAFT_PREFIX}lop${grade}_${examId}__${Utils.removeDiacritics(studentName)}`;
   },
 
-  loadDraft(examId, studentName) {
+  loadDraft(grade, examId, studentName) {
     try {
-      const raw = localStorage.getItem(this.getDraftKey(examId, studentName));
+      const raw = localStorage.getItem(
+        this.getDraftKey(grade, examId, studentName),
+      );
       return raw ? JSON.parse(raw) : null;
     } catch {
       return null;
     }
   },
 
-  saveDraft(examId, studentName, draftData) {
+  saveDraft(grade, examId, studentName, draftData) {
     try {
       localStorage.setItem(
-        this.getDraftKey(examId, studentName),
+        this.getDraftKey(grade, examId, studentName),
         JSON.stringify(draftData),
       );
     } catch (err) {
@@ -195,9 +268,44 @@ const Storage = {
     }
   },
 
-  clearDraft(examId, studentName) {
+  clearDraft(grade, examId, studentName) {
     try {
-      localStorage.removeItem(this.getDraftKey(examId, studentName));
+      localStorage.removeItem(this.getDraftKey(grade, examId, studentName));
+    } catch {
+      // Bỏ qua
+    }
+  },
+
+  getHistoryMap() {
+    try {
+      const raw = localStorage.getItem(this.KEY_HISTORY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch {
+      return {};
+    }
+  },
+
+  getExamHistory(grade, examId) {
+    const map = this.getHistoryMap();
+    return map[`lop${grade}__${examId}`] || null;
+  },
+
+  saveExamHistory(grade, examId, record) {
+    try {
+      const map = this.getHistoryMap();
+      const key = `lop${grade}__${examId}`;
+      const prev = map[key];
+      const bestAutoScore = prev
+        ? Math.max(Number(prev.bestAutoScore || 0), Number(record.autoScore || 0))
+        : Number(record.autoScore || 0);
+      map[key] = {
+        ...record,
+        bestAutoScore,
+        attempts: (prev && Number(prev.attempts)) ? prev.attempts + 1 : 1,
+        updatedAt: Date.now(),
+      };
+      localStorage.setItem(this.KEY_HISTORY, JSON.stringify(map));
     } catch {
       // Bỏ qua
     }
@@ -223,7 +331,6 @@ const Storage = {
       localStorage.setItem(this.KEY_PENDING, JSON.stringify(list));
       return { savedWithImages: true };
     } catch {
-      // Nếu ảnh vượt quá quota localStorage (~5MB), lưu bản không kèm ảnh và bật cờ imagesMissing
       const lightPayload = {
         ...payload,
         images: [],
@@ -279,10 +386,20 @@ const ExamLoader = {
     }
   },
 
-  async loadExamList() {
-    const data = await this.fetchJson(CONFIG.DATA_EXAM_LIST_PATH);
+  async loadGradesConfig() {
+    const data = await this.fetchJson(CONFIG.DATA_GRADES_PATH);
+    if (!data || !Array.isArray(data.levels) || !Array.isArray(data.grades)) {
+      throw new Error('Tệp grades.json phải có mảng "levels" và "grades".');
+    }
+    return data;
+  },
+
+  async loadExamList(gradeConfig) {
+    const data = await this.fetchJson(gradeConfig.examListPath);
     if (!data || !Array.isArray(data.exams)) {
-      throw new Error('Tệp danh-sach.json phải có mảng "exams".');
+      throw new Error(
+        `Tệp "${gradeConfig.examListPath}" phải có mảng "exams".`,
+      );
     }
     return data.exams
       .map((item) => ({
@@ -295,15 +412,15 @@ const ExamLoader = {
       .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
   },
 
-  async loadStudentList() {
+  async loadStudentList(gradeConfig) {
+    if (!gradeConfig || !gradeConfig.studentsPath) return [];
     try {
-      const list = await this.fetchJson(CONFIG.DATA_STUDENTS_PATH);
+      const list = await this.fetchJson(gradeConfig.studentsPath);
       if (!Array.isArray(list)) return [];
       return list
         .map((name) => Utils.normalizeStudentName(name))
         .filter(Boolean);
     } catch {
-      // Cho phép chạy kể cả khi danh sách học sinh rỗng hoặc chưa tạo
       return [];
     }
   },
@@ -318,7 +435,7 @@ const ExamLoader = {
   },
 
   /**
-   * Kiểm tra schema file đề ngay-X.json, trả về mảng thông báo lỗi dễ hiểu cho giáo viên
+   * Kiểm tra schema file đề, hỗ trợ mcq, true_false, short_answer và essay
    */
   validateExam(exam) {
     const errors = [];
@@ -336,8 +453,7 @@ const ExamLoader = {
     }
 
     let sumPoints = 0;
-    const validTypes = ["mcq", "true_false", "essay"];
-    const validMcqKeys = ["A", "B", "C", "D"];
+    const validTypes = ["mcq", "true_false", "short_answer", "essay"];
 
     exam.questions.forEach((q, idx) => {
       const label = `Câu ${q && q.no ? q.no : idx + 1}`;
@@ -346,7 +462,9 @@ const ExamLoader = {
         return;
       }
       if (!validTypes.includes(q.type)) {
-        errors.push(`${label}: "type" phải là mcq, true_false hoặc essay.`);
+        errors.push(
+          `${label}: "type" phải là mcq, true_false, short_answer hoặc essay.`,
+        );
       }
       if (typeof q.points !== "number" || q.points <= 0) {
         errors.push(`${label}: "points" phải là số dương.`);
@@ -357,27 +475,40 @@ const ExamLoader = {
         errors.push(`${label}: thiếu nội dung "question".`);
       }
 
+      if (q.image && !Utils.isSafeImagePath(q.image)) {
+        errors.push(`${label}: đường dẫn "image" không hợp lệ.`);
+      }
+
       if (q.type === "mcq") {
         if (!q.options || typeof q.options !== "object") {
           errors.push(`${label}: thiếu "options".`);
         } else {
-          validMcqKeys.forEach((k) => {
+          const keys = Object.keys(q.options);
+          if (keys.length < 2 || keys.length > 4) {
+            errors.push(`${label}: câu trắc nghiệm cần từ 2 đến 4 đáp án.`);
+          }
+          keys.forEach((k) => {
             if (typeof q.options[k] !== "string" || !q.options[k].trim()) {
-              errors.push(`${label}: thiếu đáp án ${k}.`);
+              errors.push(`${label}: thiếu nội dung đáp án ${k}.`);
             }
           });
-        }
-        if (!validMcqKeys.includes(q.answer)) {
-          errors.push(`${label}: "answer" phải là A, B, C hoặc D.`);
+          if (!keys.includes(q.answer)) {
+            errors.push(
+              `${label}: "answer" phải khớp một trong các đáp án (${keys.join(", ")}).`,
+            );
+          }
         }
       }
 
       if (q.type === "true_false") {
-        if (!Array.isArray(q.sub_items) || q.sub_items.length !== 4) {
-          errors.push(
-            `${label}: câu Đúng/Sai phải có đúng 4 ý a, b, c, d trong "sub_items".`,
-          );
+        if (!Array.isArray(q.sub_items) || q.sub_items.length === 0) {
+          errors.push(`${label}: câu Đúng/Sai phải có mảng "sub_items".`);
         } else {
+          if (q.scoring_mode === "thpt_2025" && q.sub_items.length !== 4) {
+            errors.push(
+              `${label}: chế độ chấm thpt_2025 yêu cầu đúng 4 ý a, b, c, d.`,
+            );
+          }
           q.sub_items.forEach((sub, sIdx) => {
             if (!sub || !sub.key || !sub.text) {
               errors.push(`${label} ý ${sIdx + 1}: thiếu key hoặc text.`);
@@ -388,6 +519,20 @@ const ExamLoader = {
               );
             }
           });
+        }
+      }
+
+      if (q.type === "short_answer") {
+        const hasAccepted =
+          Array.isArray(q.accepted_answers) && q.accepted_answers.length > 0;
+        const hasSingle =
+          q.answer !== undefined &&
+          q.answer !== null &&
+          String(q.answer).trim() !== "";
+        if (!hasAccepted && !hasSingle) {
+          errors.push(
+            `${label}: câu điền đáp án cần có "answer" hoặc "accepted_answers".`,
+          );
         }
       }
 
@@ -473,7 +618,7 @@ const Timer = {
 };
 
 /**
- * === NÉN ẢNH CANVAS (XỬ LÝ EXIF, FALLBACK TRÌNH DUYỆT CŨ) ===
+ * === NÉN ẢNH CANVAS ===
  */
 const ImageCompressor = {
   async compress(file) {
@@ -526,7 +671,6 @@ const ImageCompressor = {
   },
 
   async decodeImage(file) {
-    // Ưu tiên createImageBitmap kèm imageOrientation: 'from-image' để tự xoay đúng ảnh EXIF điện thoại
     if (typeof createImageBitmap === "function") {
       try {
         const bitmap = await createImageBitmap(file, {
@@ -541,7 +685,7 @@ const ImageCompressor = {
           },
         };
       } catch {
-        // Fallback xuống Image nếu trình duyệt không hỗ trợ options hoặc định dạng
+        // Fallback xuống Image
       }
     }
 
@@ -582,7 +726,6 @@ const ImageCompressor = {
     canvas.height = targetH;
 
     const ctx = canvas.getContext("2d");
-    // Tô nền trắng để ảnh PNG trong suốt không bị đen khi chuyển sang JPEG
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, targetW, targetH);
     ctx.drawImage(source, 0, 0, targetW, targetH);
@@ -601,8 +744,9 @@ const ImageCompressor = {
  */
 const Grader = {
   grade(exam, answers) {
-    let mcqScore = 0;
-    let mcqMaxScore = 0;
+    let autoScore = 0;
+    let autoMaxScore = 0;
+    let essayMaxScore = 0;
     const detailParts = [];
     const essayParts = [];
     const perQuestion = [];
@@ -611,10 +755,10 @@ const Grader = {
       const ans = answers[q.no];
 
       if (q.type === "mcq") {
-        mcqMaxScore += q.points;
+        autoMaxScore += q.points;
         const chosen = ans || "";
         const isCorrect = chosen === q.answer;
-        if (isCorrect) mcqScore += q.points;
+        if (isCorrect) autoScore += q.points;
 
         detailParts.push(`C${q.no}:${chosen || "-"}`);
         perQuestion.push({
@@ -624,30 +768,68 @@ const Grader = {
           earned: isCorrect ? q.points : 0,
         });
       } else if (q.type === "true_false") {
-        mcqMaxScore += q.points;
+        autoMaxScore += q.points;
         const subAnswers = ans && typeof ans === "object" ? ans : {};
-        const pointPerSub = q.points / q.sub_items.length; // 0.25 điểm/ý
-        let earned = 0;
+        let correctCount = 0;
         const subSummary = [];
+
         const subResults = q.sub_items.map((sub) => {
           const chosen = subAnswers[sub.key];
           const isCorrect =
             typeof chosen === "boolean" && chosen === sub.answer;
-          if (isCorrect) earned += pointPerSub;
+          if (isCorrect) correctCount += 1;
 
           const label = chosen === true ? "Đ" : chosen === false ? "S" : "-";
           subSummary.push(`${sub.key}=${label}`);
           return { sub, chosen, isCorrect };
         });
 
-        mcqScore += earned;
+        let earned = 0;
+        if (q.scoring_mode === "thpt_2025") {
+          const thptRatios = [0, 0.1, 0.25, 0.5, 1.0];
+          earned = q.points * (thptRatios[correctCount] || 0);
+        } else {
+          earned = (q.points / q.sub_items.length) * correctCount;
+        }
+
+        autoScore += earned;
         detailParts.push(`C${q.no}:${subSummary.join(",")}`);
         perQuestion.push({
           question: q,
           subResults,
+          correctCount,
           earned: Number(earned.toFixed(2)),
         });
+      } else if (q.type === "short_answer") {
+        autoMaxScore += q.points;
+        const rawInput = typeof ans === "string" ? ans.trim() : "";
+        const normalizedInput = Utils.normalizeShortAnswer(rawInput);
+
+        const acceptedRaw =
+          Array.isArray(q.accepted_answers) && q.accepted_answers.length > 0
+            ? q.accepted_answers
+            : [q.answer];
+        const acceptedNormalized = acceptedRaw.map((item) =>
+          Utils.normalizeShortAnswer(item),
+        );
+
+        const isCorrect =
+          Boolean(normalizedInput) &&
+          acceptedNormalized.includes(normalizedInput);
+        if (isCorrect) autoScore += q.points;
+
+        detailParts.push(`C${q.no}:${rawInput || "-"}`);
+        perQuestion.push({
+          question: q,
+          rawInput,
+          acceptedDisplay: String(
+            q.display_answer !== undefined ? q.display_answer : acceptedRaw[0],
+          ),
+          isCorrect,
+          earned: isCorrect ? q.points : 0,
+        });
       } else if (q.type === "essay") {
+        essayMaxScore += q.points;
         const text = (ans && ans.text ? ans.text : "").trim();
         essayParts.push(`Câu ${q.no}: ${text || "(Không nhập chữ)"}`);
         perQuestion.push({
@@ -659,8 +841,9 @@ const Grader = {
     });
 
     return {
-      mcqScore: Number(mcqScore.toFixed(2)),
-      mcqMaxScore: Number(mcqMaxScore.toFixed(2)),
+      autoScore: Number(autoScore.toFixed(2)),
+      autoMaxScore: Number(autoMaxScore.toFixed(2)),
+      essayMaxScore: Number(essayMaxScore.toFixed(2)),
       mcqDetails: detailParts.join("; "),
       essayText: essayParts.join("\n"),
       perQuestion,
@@ -669,11 +852,15 @@ const Grader = {
 };
 
 /**
- * === GỬI DỮ LIỆU VỀ GOOGLE APPS SCRIPT (CORS, TIMEOUT, RETRY, OFFLINE QUEUE) ===
+ * === GỬI DỮ LIỆU VỀ GOOGLE APPS SCRIPT ===
  */
 const Api = {
   isConfigured() {
-    return CONFIG.GAS_URL && !CONFIG.GAS_URL.includes("THAY_BANG_");
+    return (
+      CONFIG.GAS_URL &&
+      !CONFIG.GAS_URL.includes("THAY_BANG_") &&
+      CONFIG.GAS_URL.startsWith("https://script.google.com/")
+    );
   },
 
   calculatePayloadBytes(payload) {
@@ -684,11 +871,6 @@ const Api = {
     }
   },
 
-  /**
-   * Gửi POST tới Google Apps Script Web App.
-   * Dùng Content-Type: text/plain;charset=utf-8 (không dùng application/json và không thêm header lạ)
-   * để trình duyệt xếp vào "simple request", tránh bị chặn bởi CORS preflight OPTIONS trên GAS.
-   */
   async postOnce(payload) {
     const bodyStr = JSON.stringify(payload);
     const hasAbort = typeof AbortController === "function";
@@ -731,7 +913,7 @@ const Api = {
 
   async submitWithRetry(payload, onRetryStatus) {
     if (!this.isConfigured()) {
-      throw new Error("Chưa cấu hình GAS_URL trong app.js.");
+      throw new Error("Chưa cấu hình GAS_URL hợp lệ trong app.js.");
     }
 
     let lastError = null;
@@ -761,7 +943,11 @@ const Api = {
  */
 const UI = {
   state: {
+    gradesConfig: null,
+    activeLevelId: "thcs",
+    selectedGradeConfig: null,
     exams: [],
+    filteredExams: [],
     students: [],
     selectedExamMeta: null,
     currentExam: null,
@@ -792,18 +978,30 @@ const UI = {
 
   cacheElements() {
     const ids = [
+      "header-title",
+      "header-subtitle",
+      "header-grade-badge",
       "screen-home",
       "screen-exam",
       "screen-result",
       "pending-banner",
       "pending-text",
       "btn-retry-pending",
+      "active-level-label",
+      "level-tabs",
+      "grade-grid",
+      "student-select-wrap",
       "student-select",
       "new-student-wrap",
       "student-input",
       "name-suggestion",
       "student-error",
+      "exam-list-heading",
       "btn-reload-exams",
+      "exam-filters",
+      "exam-search-input",
+      "filter-book",
+      "filter-term",
       "exam-list-status",
       "exam-list",
       "btn-start-exam",
@@ -818,7 +1016,9 @@ const UI = {
       "btn-open-submit",
       "result-heading",
       "result-meta",
+      "score-label",
       "result-score",
+      "score-note",
       "sync-status-box",
       "sync-status-text",
       "btn-resend-current",
@@ -843,9 +1043,20 @@ const UI = {
     this.els["student-input"].addEventListener("input", () =>
       this.onStudentInputChange(),
     );
-    this.els["btn-reload-exams"].addEventListener("click", () =>
-      this.loadExams(),
+    this.els["exam-search-input"].addEventListener("input", () =>
+      this.applyExamFilters(),
     );
+    this.els["filter-book"].addEventListener("change", () =>
+      this.applyExamFilters(),
+    );
+    this.els["filter-term"].addEventListener("change", () =>
+      this.applyExamFilters(),
+    );
+    this.els["btn-reload-exams"].addEventListener("click", () => {
+      if (this.state.selectedGradeConfig) {
+        this.loadExamsForGrade(this.state.selectedGradeConfig);
+      }
+    });
     this.els["btn-start-exam"].addEventListener("click", () =>
       this.handleStartClick(),
     );
@@ -863,7 +1074,6 @@ const UI = {
       this.tryFlushPendingQueue(true),
     );
 
-    // Modal
     this.els["modal-btn-cancel"].addEventListener("click", () =>
       this.closeModal(false),
     );
@@ -871,7 +1081,6 @@ const UI = {
       this.closeModal(true),
     );
 
-    // Cảnh báo rời trang khi đang làm bài
     window.addEventListener("beforeunload", (e) => {
       if (this.state.isExamActive && !this.state.isSubmitting) {
         e.preventDefault();
@@ -879,34 +1088,215 @@ const UI = {
       }
     });
 
-    // Tự gửi lại hàng đợi khi có mạng trở lại
     window.addEventListener("online", () => {
       this.tryFlushPendingQueue();
     });
 
-    // Render lại KaTeX nếu CDN nạp chậm hơn DOM
     window.addEventListener("load", () => {
       Utils.renderMath(document.body);
     });
   },
 
   async loadInitialData() {
-    await Promise.all([this.loadStudents(), this.loadExams()]);
+    try {
+      const config = await ExamLoader.loadGradesConfig();
+      this.state.gradesConfig = config;
+
+      const enabledGrades = config.grades.filter((g) => g.enabled);
+      if (enabledGrades.length === 0) {
+        this.els["grade-grid"].innerHTML =
+          '<div class="status-box error">Chưa có khối lớp nào được kích hoạt trong data/grades.json.</div>';
+        return;
+      }
+
+      // Ưu tiên ?lop=X trên URL -> lớp gần nhất trong localStorage -> lớp đầu tiên đang bật
+      const urlParams = new URLSearchParams(window.location.search);
+      const urlGradeNum = Number(urlParams.get("lop"));
+      const lastGradeNum = Storage.getLastGrade();
+
+      const targetGrade =
+        enabledGrades.find((g) => g.grade === urlGradeNum) ||
+        enabledGrades.find((g) => g.grade === lastGradeNum) ||
+        enabledGrades[0];
+
+      this.state.activeLevelId = targetGrade.level;
+      this.renderLevelTabs();
+      this.renderGradeButtons();
+      await this.selectGrade(targetGrade);
+    } catch (err) {
+      this.els["grade-grid"].innerHTML = "";
+      const box = document.createElement("div");
+      box.className = "status-box error";
+      box.textContent = err.message || "Không tải được cấu hình khối lớp.";
+      this.els["grade-grid"].appendChild(box);
+    }
   },
 
-  async loadStudents() {
-    const students = await ExamLoader.loadStudentList();
+  getVisibleLevels() {
+    const { levels, grades } = this.state.gradesConfig;
+    if (CONFIG.SHOW_DISABLED_GRADES) return levels;
+    return levels.filter((lvl) =>
+      grades.some((g) => g.level === lvl.id && g.enabled),
+    );
+  },
+
+  renderLevelTabs() {
+    const visibleLevels = this.getVisibleLevels();
+    const tabsEl = this.els["level-tabs"];
+    tabsEl.innerHTML = "";
+
+    // Chỉ hiện tab chuyển cấp khi có >= 2 cấp học được bật
+    if (visibleLevels.length <= 1) {
+      tabsEl.classList.add("hidden");
+      return;
+    }
+
+    tabsEl.classList.remove("hidden");
+    visibleLevels.forEach((lvl) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `level-tab${lvl.id === this.state.activeLevelId ? " active" : ""}`;
+      btn.setAttribute("role", "tab");
+      btn.setAttribute(
+        "aria-selected",
+        String(lvl.id === this.state.activeLevelId),
+      );
+      btn.textContent = lvl.name;
+      btn.addEventListener("click", () => {
+        this.state.activeLevelId = lvl.id;
+        this.renderLevelTabs();
+        this.renderGradeButtons();
+        const firstEnabled = this.state.gradesConfig.grades.find(
+          (g) => g.level === lvl.id && g.enabled,
+        );
+        if (firstEnabled) {
+          this.selectGrade(firstEnabled);
+        }
+      });
+      tabsEl.appendChild(btn);
+    });
+  },
+
+  renderGradeButtons() {
+    const { grades, levels } = this.state.gradesConfig;
+    const activeLevel = levels.find((l) => l.id === this.state.activeLevelId);
+    if (activeLevel) {
+      this.els["active-level-label"].textContent = activeLevel.shortLabel;
+    }
+
+    const gradeGrid = this.els["grade-grid"];
+    gradeGrid.innerHTML = "";
+
+    const levelGrades = grades.filter((g) => {
+      if (g.level !== this.state.activeLevelId) return false;
+      return CONFIG.SHOW_DISABLED_GRADES ? true : g.enabled;
+    });
+
+    levelGrades.forEach((gradeCfg) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "grade-btn";
+      btn.dataset.grade = String(gradeCfg.grade);
+      btn.setAttribute("role", "radio");
+      btn.disabled = !gradeCfg.enabled;
+
+      const isSelected =
+        this.state.selectedGradeConfig &&
+        this.state.selectedGradeConfig.grade === gradeCfg.grade;
+      btn.classList.toggle("selected", Boolean(isSelected));
+      btn.setAttribute("aria-checked", String(Boolean(isSelected)));
+
+      const title = document.createElement("span");
+      title.className = "grade-btn-title";
+      title.textContent = gradeCfg.name;
+
+      const sub = document.createElement("span");
+      sub.className = "grade-btn-sub";
+      sub.textContent = gradeCfg.enabled
+        ? gradeCfg.subtitle || "Đang mở luyện đề"
+        : "Sắp ra mắt";
+
+      btn.appendChild(title);
+      btn.appendChild(sub);
+
+      if (gradeCfg.enabled) {
+        btn.addEventListener("click", () => this.selectGrade(gradeCfg));
+      }
+      gradeGrid.appendChild(btn);
+    });
+  },
+
+  async selectGrade(gradeCfg) {
+    this.state.selectedGradeConfig = gradeCfg;
+    this.state.activeLevelId = gradeCfg.level;
+    Storage.saveLastGrade(gradeCfg.grade);
+
+    // Cập nhật URL (?lop=X) không reload trang để tiện chia sẻ link đúng lớp
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set("lop", String(gradeCfg.grade));
+      window.history.replaceState({}, "", url.toString());
+    } catch {
+      // Bỏ qua nếu trình duyệt không hỗ trợ
+    }
+
+    // Cập nhật giao diện theo cấp học & lớp đang chọn
+    document.body.setAttribute("data-level", gradeCfg.level);
+    const levelObj = this.state.gradesConfig.levels.find(
+      (l) => l.id === gradeCfg.level,
+    );
+    const levelTitle = levelObj ? levelObj.name : "Phổ thông";
+
+    document.title = `Ôn Tập Toán ${gradeCfg.name} • Luyện Đề Hằng Ngày`;
+    this.els["header-title"].textContent = `Ôn Tập Toán ${gradeCfg.name}`;
+    this.els["header-subtitle"].textContent =
+      `${levelTitle} • Chương trình GDPT 2018 • Luyện đề hằng ngày`;
+    this.els["header-grade-badge"].textContent = gradeCfg.name;
+    this.els["header-grade-badge"].classList.remove("hidden");
+    this.els["exam-list-heading"].textContent =
+      `3. Chọn đề luyện tập (${gradeCfg.name})`;
+
+    this.renderGradeButtons();
+
+    await Promise.all([
+      this.loadStudentsForGrade(gradeCfg),
+      this.loadExamsForGrade(gradeCfg),
+    ]);
+  },
+
+  async loadStudentsForGrade(gradeCfg) {
+    const students = await ExamLoader.loadStudentList(gradeCfg);
     this.state.students = students;
 
+    const selectWrap = this.els["student-select-wrap"];
     const select = this.els["student-select"];
+    const newWrap = this.els["new-student-wrap"];
+    const input = this.els["student-input"];
+    const lastStudent = Storage.getLastStudent();
+
     select.innerHTML = "";
 
+    if (students.length === 0) {
+      // Nếu lớp không dùng danh sách lớp cố định, hiển thị thẳng ô nhập tên
+      selectWrap.classList.add("hidden");
+      newWrap.classList.remove("hidden");
+      const newOpt = document.createElement("option");
+      newOpt.value = "__NEW__";
+      newOpt.textContent = "Nhập tên";
+      select.appendChild(newOpt);
+      select.value = "__NEW__";
+      if (lastStudent && !input.value) {
+        input.value = lastStudent;
+      }
+      this.els["name-suggestion"].classList.add("hidden");
+      this.updateStartButtonState();
+      return;
+    }
+
+    selectWrap.classList.remove("hidden");
     const defaultOpt = document.createElement("option");
     defaultOpt.value = "";
-    defaultOpt.textContent =
-      students.length > 0
-        ? "-- Chọn tên học sinh --"
-        : "-- Nhập tên học sinh --";
+    defaultOpt.textContent = `-- Chọn học sinh (${gradeCfg.name}) --`;
     select.appendChild(defaultOpt);
 
     students.forEach((name) => {
@@ -921,15 +1311,16 @@ const UI = {
     newOpt.textContent = "+ Nhập tên mới...";
     select.appendChild(newOpt);
 
-    // Khôi phục tên học sinh lần trước
-    const lastStudent = Storage.getLastStudent();
     if (lastStudent && students.includes(lastStudent)) {
       select.value = lastStudent;
-      this.els["new-student-wrap"].classList.add("hidden");
-    } else if (lastStudent || students.length === 0) {
+      newWrap.classList.add("hidden");
+    } else if (lastStudent) {
       select.value = "__NEW__";
-      this.els["new-student-wrap"].classList.remove("hidden");
-      this.els["student-input"].value = lastStudent;
+      newWrap.classList.remove("hidden");
+      input.value = lastStudent;
+    } else {
+      select.value = "";
+      newWrap.classList.add("hidden");
     }
 
     this.updateStartButtonState();
@@ -953,7 +1344,6 @@ const UI = {
     const key = Utils.removeDiacritics(raw);
     const box = this.els["name-suggestion"];
 
-    // Gợi ý tên gần giống trong danh sách lớp để hạn chế gõ sai chính tả
     if (key.length >= 2 && this.state.students.length > 0) {
       const matches = this.state.students
         .filter((s) => Utils.removeDiacritics(s).includes(key))
@@ -962,7 +1352,7 @@ const UI = {
       if (matches.length > 0) {
         box.innerHTML = "";
         const label = document.createElement("span");
-        label.textContent = "Có phải con là:";
+        label.textContent = "Có phải bạn là:";
         box.appendChild(label);
 
         matches.forEach((name) => {
@@ -1001,56 +1391,170 @@ const UI = {
     return "";
   },
 
-  async loadExams() {
+  async loadExamsForGrade(gradeCfg) {
     const statusEl = this.els["exam-list-status"];
     const listEl = this.els["exam-list"];
+    const filtersEl = this.els["exam-filters"];
+
     statusEl.className = "status-box";
-    statusEl.textContent = "Đang tải danh sách đề...";
+    statusEl.textContent = `Đang tải danh sách đề ${gradeCfg.name}...`;
     statusEl.classList.remove("hidden");
     listEl.innerHTML = "";
+    filtersEl.classList.add("hidden");
     this.state.selectedExamMeta = null;
     this.updateStartButtonState();
 
     try {
-      const exams = await ExamLoader.loadExamList();
+      const exams = await ExamLoader.loadExamList(gradeCfg);
       this.state.exams = exams;
 
       if (exams.length === 0) {
-        statusEl.textContent = "Chưa có đề ôn tập nào trong danh sách.";
+        statusEl.textContent = `Chưa có đề ôn tập nào cho ${gradeCfg.name}.`;
         return;
       }
 
-      statusEl.classList.add("hidden");
-      exams.forEach((exam, index) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "exam-card";
-        btn.setAttribute("role", "radio");
-        btn.setAttribute("aria-checked", "false");
-
-        const titleEl = document.createElement("div");
-        titleEl.className = "exam-card-title";
-        titleEl.textContent = exam.title;
-
-        const metaEl = document.createElement("div");
-        metaEl.className = "exam-card-meta";
-        metaEl.textContent = `📅 ${Utils.formatDateVN(exam.date)}  •  ⏱ ${exam.duration} phút  •  Mã: ${exam.id}`;
-
-        btn.appendChild(titleEl);
-        btn.appendChild(metaEl);
-
-        btn.addEventListener("click", () => this.selectExam(exam, btn));
-        listEl.appendChild(btn);
-
-        // Tự động chọn đề mới nhất ở đầu danh sách để học sinh bấm nhanh
-        if (index === 0) {
-          this.selectExam(exam, btn);
-        }
-      });
+      this.populateFilterOptions(exams);
+      filtersEl.classList.toggle("hidden", exams.length <= 1);
+      this.applyExamFilters();
     } catch (err) {
       statusEl.className = "status-box error";
       statusEl.textContent = err.message || "Không tải được danh sách đề.";
     }
+  },
+
+  populateFilterOptions(exams) {
+    const bookSelect = this.els["filter-book"];
+    const termSelect = this.els["filter-term"];
+    this.els["exam-search-input"].value = "";
+
+    const books = Array.from(
+      new Set(exams.map((e) => e.book).filter(Boolean)),
+    );
+    const terms = Array.from(
+      new Set(exams.map((e) => e.term).filter(Boolean)),
+    );
+
+    bookSelect.innerHTML = '<option value="">Tất cả bộ sách</option>';
+    books.forEach((b) => {
+      const opt = document.createElement("option");
+      opt.value = b;
+      opt.textContent = b;
+      bookSelect.appendChild(opt);
+    });
+
+    termSelect.innerHTML = '<option value="">Tất cả học kỳ</option>';
+    terms.forEach((t) => {
+      const opt = document.createElement("option");
+      opt.value = t;
+      opt.textContent = t;
+      termSelect.appendChild(opt);
+    });
+  },
+
+  applyExamFilters() {
+    const query = Utils.removeDiacritics(this.els["exam-search-input"].value);
+    const book = this.els["filter-book"].value;
+    const term = this.els["filter-term"].value;
+
+    const filtered = this.state.exams.filter((exam) => {
+      if (book && exam.book !== book) return false;
+      if (term && exam.term !== term) return false;
+      if (query) {
+        const haystack = Utils.removeDiacritics(
+          `${exam.title || ""} ${exam.topic || ""} ${exam.id || ""}`,
+        );
+        if (!haystack.includes(query)) return false;
+      }
+      return true;
+    });
+
+    this.state.filteredExams = filtered;
+    this.renderExamList(filtered);
+  },
+
+  renderExamList(exams) {
+    const statusEl = this.els["exam-list-status"];
+    const listEl = this.els["exam-list"];
+    listEl.innerHTML = "";
+    this.state.selectedExamMeta = null;
+
+    if (exams.length === 0) {
+      statusEl.className = "status-box";
+      statusEl.textContent = "Không tìm thấy đề phù hợp với bộ lọc.";
+      statusEl.classList.remove("hidden");
+      this.updateStartButtonState();
+      return;
+    }
+
+    statusEl.classList.add("hidden");
+    const gradeNum = this.state.selectedGradeConfig
+      ? this.state.selectedGradeConfig.grade
+      : 6;
+
+    exams.forEach((exam, index) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "exam-card";
+      btn.setAttribute("role", "radio");
+      btn.setAttribute("aria-checked", "false");
+
+      const topRow = document.createElement("div");
+      topRow.className = "exam-card-top";
+
+      const tagsWrap = document.createElement("div");
+      tagsWrap.className = "exam-card-tags";
+
+      if (exam.book) {
+        const tag = document.createElement("span");
+        tag.className = "exam-tag";
+        tag.textContent = exam.book;
+        tagsWrap.appendChild(tag);
+      }
+      if (exam.term) {
+        const tag = document.createElement("span");
+        tag.className = "exam-tag";
+        tag.textContent = exam.term;
+        tagsWrap.appendChild(tag);
+      }
+
+      const history = Storage.getExamHistory(gradeNum, exam.id);
+      if (history) {
+        const doneTag = document.createElement("span");
+        doneTag.className = "exam-tag exam-tag-done";
+        doneTag.textContent = `✓ Đã làm (${Utils.formatPoints(history.bestAutoScore)}/${Utils.formatPoints(history.autoMaxScore)} đ)`;
+        tagsWrap.appendChild(doneTag);
+      }
+
+      topRow.appendChild(tagsWrap);
+      if (tagsWrap.childElementCount > 0) {
+        btn.appendChild(topRow);
+      }
+
+      const titleEl = document.createElement("div");
+      titleEl.className = "exam-card-title";
+      titleEl.textContent = exam.title;
+
+      const metaEl = document.createElement("div");
+      metaEl.className = "exam-card-meta";
+      const metaParts = [
+        exam.date ? `📅 ${Utils.formatDateVN(exam.date)}` : "",
+        `⏱ ${exam.duration} phút`,
+        exam.topic ? `📘 ${exam.topic}` : "",
+      ].filter(Boolean);
+      metaEl.textContent = metaParts.join("  •  ");
+
+      btn.appendChild(titleEl);
+      btn.appendChild(metaEl);
+
+      btn.addEventListener("click", () => this.selectExam(exam, btn));
+      listEl.appendChild(btn);
+
+      if (index === 0) {
+        this.selectExam(exam, btn);
+      }
+    });
+
+    this.updateStartButtonState();
   },
 
   selectExam(examMeta, cardEl) {
@@ -1067,7 +1571,9 @@ const UI = {
 
   updateStartButtonState() {
     const name = this.getSelectedStudentName();
-    const ready = Boolean(name && this.state.selectedExamMeta);
+    const ready = Boolean(
+      name && this.state.selectedExamMeta && this.state.selectedGradeConfig,
+    );
     this.els["btn-start-exam"].disabled = !ready;
   },
 
@@ -1080,15 +1586,15 @@ const UI = {
       return;
     }
 
+    const gradeCfg = this.state.selectedGradeConfig;
     const examMeta = this.state.selectedExamMeta;
-    if (!examMeta) return;
+    if (!gradeCfg || !examMeta) return;
 
     this.els["btn-start-exam"].disabled = true;
     this.els["btn-start-exam"].textContent = "Đang tải đề...";
 
     try {
       const exam = await ExamLoader.loadExam(examMeta.file);
-      // Ưu tiên duration của file đề, fallback sang danh-sach.json và CONFIG
       exam.duration =
         Number(exam.duration) > 0
           ? Number(exam.duration)
@@ -1096,11 +1602,15 @@ const UI = {
             ? Number(examMeta.duration)
             : CONFIG.DEFAULT_DURATION_MIN;
       exam.id = exam.id || examMeta.id;
+      exam.grade = Number(exam.grade || gradeCfg.grade);
 
       Storage.saveLastStudent(studentName);
 
-      // Kiểm tra bài làm dở trong localStorage
-      const existingDraft = Storage.loadDraft(exam.id, studentName);
+      const existingDraft = Storage.loadDraft(
+        exam.grade,
+        exam.id,
+        studentName,
+      );
       let startTime = Date.now();
       let initialAnswers = {};
       let resumedFromDraft = false;
@@ -1108,7 +1618,7 @@ const UI = {
       if (existingDraft && existingDraft.startTime) {
         const wantResume = await this.openModal(
           "Tiếp tục bài đang làm?",
-          `Tìm thấy bài làm dở của ${studentName} cho đề "${exam.title}".\nCon muốn tiếp tục làm tiếp hay làm lại từ đầu?`,
+          `Tìm thấy bài làm dở của ${studentName} cho đề "${exam.title}".\nBạn muốn tiếp tục làm tiếp hay làm lại từ đầu?`,
           "Tiếp tục làm",
           "Làm lại từ đầu",
         );
@@ -1118,12 +1628,13 @@ const UI = {
           initialAnswers = existingDraft.answers || {};
           resumedFromDraft = true;
         } else {
-          Storage.clearDraft(exam.id, studentName);
+          Storage.clearDraft(exam.grade, exam.id, studentName);
         }
       }
 
       this.startExamSession(
         exam,
+        gradeCfg,
         studentName,
         startTime,
         initialAnswers,
@@ -1142,6 +1653,7 @@ const UI = {
 
   startExamSession(
     exam,
+    gradeCfg,
     studentName,
     startTime,
     initialAnswers,
@@ -1156,10 +1668,13 @@ const UI = {
     this.state.currentQuestionNo = exam.questions[0].no;
 
     this.els["exam-title-heading"].textContent = exam.title;
-    this.els["exam-student-label"].textContent = `Học sinh: ${studentName}`;
+    this.els["exam-student-label"].textContent =
+      `${gradeCfg.name} • Học sinh: ${studentName}`;
+
+    const hasEssay = exam.questions.some((q) => q.type === "essay");
     this.els["draft-photo-notice"].classList.toggle(
       "hidden",
-      !resumedFromDraft,
+      !(resumedFromDraft && hasEssay),
     );
 
     this.renderExamQuestions(exam);
@@ -1167,7 +1682,6 @@ const UI = {
     this.showScreen("screen-exam");
     this.persistDraft();
 
-    // Khởi động đồng hồ theo mốc tuyệt đối; nếu khôi phục mà đã hết giờ thì tự nộp ngay
     Timer.start(
       startTime,
       exam.duration,
@@ -1186,19 +1700,45 @@ const UI = {
     );
   },
 
+  appendQuestionFigure(parentEl, q) {
+    if (!q.image || !Utils.isSafeImagePath(q.image)) return;
+    const figure = document.createElement("figure");
+    figure.className = "question-figure";
+
+    const img = document.createElement("img");
+    img.src = q.image;
+    img.alt = q.image_alt || `Hình minh họa câu ${q.no}`;
+    img.loading = "lazy";
+    figure.appendChild(img);
+
+    if (q.image_caption) {
+      const caption = document.createElement("figcaption");
+      caption.textContent = q.image_caption;
+      figure.appendChild(caption);
+    }
+
+    parentEl.appendChild(figure);
+  },
+
   /**
    * Render danh sách câu hỏi làm bài.
-   * QUAN TRỌNG: Tuyệt đối KHÔNG render answer, explanation hay solution vào DOM trước khi nộp.
+   * Tuyệt đối KHÔNG render đáp án, explanation hay solution vào DOM trước khi nộp.
    */
   renderExamQuestions(exam) {
     const container = this.els["questions-container"];
     container.innerHTML = "";
 
+    const typeLabels = {
+      mcq: "Trắc nghiệm",
+      true_false: "Đúng / Sai",
+      short_answer: "Điền đáp án",
+      essay: "Tự luận",
+    };
+
     exam.questions.forEach((q) => {
       const card = document.createElement("article");
       card.className = "question-card";
       card.id = `question-card-${q.no}`;
-
       card.addEventListener("click", () => this.setCurrentQuestion(q.no));
 
       const header = document.createElement("div");
@@ -1210,13 +1750,7 @@ const UI = {
 
       const pts = document.createElement("span");
       pts.className = "question-points";
-      const typeLabel =
-        q.type === "mcq"
-          ? "Trắc nghiệm"
-          : q.type === "true_false"
-            ? "Đúng / Sai"
-            : "Tự luận";
-      pts.textContent = `${typeLabel} • ${Utils.formatPoints(q.points)} điểm`;
+      pts.textContent = `${typeLabels[q.type] || q.type} • ${Utils.formatPoints(q.points)} điểm`;
 
       header.appendChild(badge);
       header.appendChild(pts);
@@ -1227,10 +1761,14 @@ const UI = {
       qText.innerHTML = Utils.sanitize(q.question);
       card.appendChild(qText);
 
+      this.appendQuestionFigure(card, q);
+
       if (q.type === "mcq") {
         card.appendChild(this.buildMcqInput(q));
       } else if (q.type === "true_false") {
         card.appendChild(this.buildTrueFalseInput(q));
+      } else if (q.type === "short_answer") {
+        card.appendChild(this.buildShortAnswerInput(q));
       } else if (q.type === "essay") {
         card.appendChild(this.buildEssayInput(q));
       }
@@ -1246,7 +1784,7 @@ const UI = {
     wrap.className = "mcq-options";
     const currentVal = this.state.answers[q.no] || "";
 
-    ["A", "B", "C", "D"].forEach((key) => {
+    Object.keys(q.options).forEach((key) => {
       const label = document.createElement("label");
       label.className = "mcq-option";
 
@@ -1345,6 +1883,52 @@ const UI = {
     return wrap;
   },
 
+  buildShortAnswerInput(q) {
+    const wrap = document.createElement("div");
+    wrap.className = "short-answer-wrap";
+
+    if (q.hint) {
+      const hint = document.createElement("p");
+      hint.className = "essay-hint";
+      hint.textContent = `Gợi ý định dạng: ${q.hint}`;
+      wrap.appendChild(hint);
+    }
+
+    const row = document.createElement("div");
+    row.className = "short-answer-row";
+
+    const input = document.createElement("input");
+    input.type = "text";
+    input.className = "short-answer-input";
+    input.maxLength = 40;
+    input.autocomplete = "off";
+    input.placeholder = q.placeholder || "Nhập kết quả (ví dụ: 12 hoặc -3/4)";
+    input.value =
+      typeof this.state.answers[q.no] === "string"
+        ? this.state.answers[q.no]
+        : "";
+    input.setAttribute("aria-label", `Đáp án câu ${q.no}`);
+
+    input.addEventListener("input", () => {
+      this.state.answers[q.no] = input.value;
+      this.setCurrentQuestion(q.no);
+      this.updateNavItemState(q.no);
+      this.debouncedSaveDraft();
+    });
+
+    row.appendChild(input);
+
+    if (q.unit) {
+      const unit = document.createElement("span");
+      unit.className = "short-answer-unit";
+      unit.textContent = q.unit;
+      row.appendChild(unit);
+    }
+
+    wrap.appendChild(row);
+    return wrap;
+  },
+
   buildEssayInput(q) {
     if (
       !this.state.answers[q.no] ||
@@ -1377,7 +1961,6 @@ const UI = {
     });
     wrap.appendChild(textarea);
 
-    // Khu vực chụp / tải ảnh bài làm
     const uploadArea = document.createElement("div");
     uploadArea.className = "photo-upload-area";
 
@@ -1501,6 +2084,9 @@ const UI = {
   isQuestionAnswered(q) {
     const ans = this.state.answers[q.no];
     if (q.type === "mcq") return Boolean(ans);
+    if (q.type === "short_answer") {
+      return typeof ans === "string" && ans.trim().length > 0;
+    }
     if (q.type === "true_false") {
       return (
         ans &&
@@ -1539,9 +2125,6 @@ const UI = {
     this.updateNavItemState(questionNo);
   },
 
-  /**
-   * Lưu nháp vào localStorage (KHÔNG lưu ảnh Base64 để tránh vượt quota trình duyệt)
-   */
   persistDraft() {
     if (!this.state.isExamActive || !this.state.currentExam) return;
 
@@ -1558,13 +2141,19 @@ const UI = {
       }
     });
 
-    Storage.saveDraft(this.state.currentExam.id, this.state.studentName, {
-      examId: this.state.currentExam.id,
-      studentName: this.state.studentName,
-      startTime: this.state.startTime,
-      answers: answersWithoutImages,
-      updatedAt: Date.now(),
-    });
+    Storage.saveDraft(
+      this.state.currentExam.grade,
+      this.state.currentExam.id,
+      this.state.studentName,
+      {
+        grade: this.state.currentExam.grade,
+        examId: this.state.currentExam.id,
+        studentName: this.state.studentName,
+        startTime: this.state.startTime,
+        answers: answersWithoutImages,
+        updatedAt: Date.now(),
+      },
+    );
   },
 
   async handleManualSubmitClick() {
@@ -1575,8 +2164,8 @@ const UI = {
     );
     const msg =
       unanswered.length > 0
-        ? `Con còn ${unanswered.length} câu chưa làm (Câu ${unanswered.map((q) => q.no).join(", ")}).\nCon có chắc chắn muốn nộp bài không?`
-        : "Con đã làm đủ các câu. Con muốn nộp bài ngay bây giờ chứ?";
+        ? `Bạn còn ${unanswered.length} câu chưa làm (Câu ${unanswered.map((q) => q.no).join(", ")}).\nBạn có chắc chắn muốn nộp bài không?`
+        : "Bạn đã làm đủ các câu. Bạn muốn nộp bài ngay bây giờ chứ?";
 
     const confirmed = await this.openModal(
       "Xác nhận nộp bài",
@@ -1613,7 +2202,6 @@ const UI = {
   async submitExam(isAutoSubmit) {
     if (this.state.isSubmitting || !this.state.currentExam) return;
 
-    // Kiểm tra tổng dung lượng ảnh trước khi nộp thủ công
     const images = this.collectAllImages();
     const durationUsedMin = Timer.getElapsedMinutes();
     const graded = Grader.grade(this.state.currentExam, this.state.answers);
@@ -1621,11 +2209,15 @@ const UI = {
     const payload = {
       token: CONFIG.SECRET_TOKEN,
       submissionId: Utils.generateUUID(),
+      grade: this.state.currentExam.grade,
       studentName: this.state.studentName,
       examId: this.state.currentExam.id,
       examTitle: this.state.currentExam.title,
       durationUsedMin,
-      mcqScore: graded.mcqScore,
+      mcqScore: graded.autoScore,
+      autoScore: graded.autoScore,
+      autoMaxScore: graded.autoMaxScore,
+      essayMaxScore: graded.essayMaxScore,
       mcqDetails: graded.mcqDetails,
       essayText: graded.essayText,
       images,
@@ -1635,21 +2227,33 @@ const UI = {
     if (!isAutoSubmit && payloadBytes > CONFIG.MAX_TOTAL_PAYLOAD_BYTES) {
       await this.openModal(
         "Tổng dung lượng ảnh hơi lớn",
-        "Tổng dung lượng các ảnh vượt quá 6MB. Con hãy xóa bớt ảnh không cần thiết hoặc chụp lại ảnh rõ hơn rồi nộp lại nhé!",
+        "Tổng dung lượng các ảnh vượt quá 6MB. Bạn hãy xóa bớt ảnh không cần thiết hoặc chụp lại ảnh rõ hơn rồi nộp lại nhé!",
         "Đã hiểu",
         "Đóng",
       );
       return;
     }
 
-    // Chốt nộp bài: khóa trạng thái, dừng đồng hồ, xóa nháp
     this.state.isSubmitting = true;
     this.state.isExamActive = false;
     Timer.stop();
-    Storage.clearDraft(this.state.currentExam.id, this.state.studentName);
+    Storage.clearDraft(
+      this.state.currentExam.grade,
+      this.state.currentExam.id,
+      this.state.studentName,
+    );
+    Storage.saveExamHistory(
+      this.state.currentExam.grade,
+      this.state.currentExam.id,
+      {
+        autoScore: graded.autoScore,
+        autoMaxScore: graded.autoMaxScore,
+        essayMaxScore: graded.essayMaxScore,
+        studentName: this.state.studentName,
+      },
+    );
     this.state.lastSubmittedPayload = payload;
 
-    // Hiển thị điểm và lời giải NGAY LẬP TỨC (không phụ thuộc kết quả mạng)
     this.renderResultScreen(
       this.state.currentExam,
       graded,
@@ -1658,7 +2262,6 @@ const UI = {
     );
     this.showScreen("screen-result");
 
-    // Gửi nền về Google Sheets
     this.sendPayloadToServer(payload);
   },
 
@@ -1667,9 +2270,24 @@ const UI = {
       ? "Hết giờ! Bài làm đã được tự động nộp"
       : "Hoàn thành bài làm!";
     this.els["result-meta"].textContent =
-      `${this.state.studentName} • ${exam.title} • Thời gian làm: ${durationUsedMin} phút`;
-    this.els["result-score"].textContent =
-      `${Utils.formatPoints(graded.mcqScore)} / ${Utils.formatPoints(graded.mcqMaxScore)} đ`;
+      `Lớp ${exam.grade} • ${this.state.studentName} • ${exam.title} • Thời gian làm: ${durationUsedMin} phút`;
+
+    if (graded.essayMaxScore > 0) {
+      this.els["score-label"].textContent =
+        "Điểm Chấm Tự Động (Trắc nghiệm & Điền số)";
+      this.els["result-score"].textContent =
+        `${Utils.formatPoints(graded.autoScore)} / ${Utils.formatPoints(graded.autoMaxScore)} đ`;
+      this.els["score-note"].textContent =
+        `Phần Tự luận (${Utils.formatPoints(graded.essayMaxScore)} điểm) sẽ được thầy/cô chấm và cộng vào bảng điểm.`;
+      this.els["score-note"].classList.remove("hidden");
+    } else {
+      this.els["score-label"].textContent = "Tổng Điểm Đạt Được";
+      this.els["result-score"].textContent =
+        `${Utils.formatPoints(graded.autoScore)} / ${Utils.formatPoints(graded.autoMaxScore)} đ`;
+      this.els["score-note"].textContent =
+        "Đề thi được chấm tự động 100%. Xem lời giải chi tiết ở bên dưới.";
+      this.els["score-note"].classList.remove("hidden");
+    }
 
     const reviewContainer = this.els["review-container"];
     reviewContainer.innerHTML = "";
@@ -1687,7 +2305,7 @@ const UI = {
       badge.textContent = `Câu ${q.no}`;
 
       const status = document.createElement("span");
-      if (q.type === "mcq") {
+      if (q.type === "mcq" || q.type === "short_answer") {
         status.className = `review-status ${item.isCorrect ? "review-correct" : "review-wrong"}`;
         status.textContent = item.isCorrect
           ? `✅ Đúng (+${Utils.formatPoints(item.earned)} đ)`
@@ -1710,9 +2328,11 @@ const UI = {
       qText.innerHTML = Utils.sanitize(q.question);
       card.appendChild(qText);
 
+      this.appendQuestionFigure(card, q);
+
       if (q.type === "mcq") {
         const detail = document.createElement("div");
-        detail.innerHTML = `<p><strong>Con chọn:</strong> ${item.chosen ? `${item.chosen}. ${Utils.sanitize(q.options[item.chosen])}` : "<em>Chưa chọn</em>"}</p>
+        detail.innerHTML = `<p><strong>Bạn chọn:</strong> ${item.chosen ? `${item.chosen}. ${Utils.sanitize(q.options[item.chosen])}` : "<em>Chưa chọn</em>"}</p>
           <p><strong>Đáp án đúng:</strong> ${q.answer}. ${Utils.sanitize(q.options[q.answer])}</p>`;
         card.appendChild(detail);
 
@@ -1731,16 +2351,44 @@ const UI = {
           const correctLabel = sub.answer ? "Đúng" : "Sai";
           row.innerHTML = `<div><strong>${Utils.sanitize(sub.key)})</strong> ${Utils.sanitize(sub.text)}</div>
             <div style="margin-top:6px;">
-              <strong>${isCorrect ? "✅ Đúng" : "❌ Sai"}</strong> — Con chọn: <strong>${chosenLabel}</strong> | Đáp án: <strong>${correctLabel}</strong>
+              <strong>${isCorrect ? "✅ Đúng" : "❌ Sai"}</strong> — Bạn chọn: <strong>${chosenLabel}</strong> | Đáp án: <strong>${correctLabel}</strong>
             </div>
             ${sub.explanation ? `<div style="margin-top:4px;font-size:0.92rem;"><em>Giải thích:</em> ${Utils.sanitize(sub.explanation)}</div>` : ""}`;
           card.appendChild(row);
         });
+      } else if (q.type === "short_answer") {
+        const detail = document.createElement("div");
+        const p1 = document.createElement("p");
+        const b1 = document.createElement("strong");
+        b1.textContent = "Bạn điền: ";
+        p1.appendChild(b1);
+        const s1 = document.createElement("span");
+        s1.textContent = item.rawInput || "(Chưa nhập)";
+        p1.appendChild(s1);
+
+        const p2 = document.createElement("p");
+        const b2 = document.createElement("strong");
+        b2.textContent = "Đáp án đúng: ";
+        p2.appendChild(b2);
+        const s2 = document.createElement("span");
+        s2.textContent = `${item.acceptedDisplay}${q.unit ? ` ${q.unit}` : ""}`;
+        p2.appendChild(s2);
+
+        detail.appendChild(p1);
+        detail.appendChild(p2);
+        card.appendChild(detail);
+
+        if (q.explanation || q.solution) {
+          const exp = document.createElement("div");
+          exp.className = "explanation-box";
+          exp.innerHTML = `<strong>Hướng dẫn:</strong> ${Utils.sanitize(q.explanation || q.solution)}`;
+          card.appendChild(exp);
+        }
       } else if (q.type === "essay") {
         const studentAns = document.createElement("div");
         const pTitle = document.createElement("p");
         const strong = document.createElement("strong");
-        strong.textContent = "Bài làm của con: ";
+        strong.textContent = "Bài làm của bạn: ";
         pTitle.appendChild(strong);
         const ansSpan = document.createElement("span");
         ansSpan.textContent = item.text || "(Không nhập nội dung chữ)";
@@ -1754,7 +2402,6 @@ const UI = {
         }
         card.appendChild(studentAns);
 
-        // Mở khóa Hướng dẫn giải chi tiết sau khi nộp
         const sol = document.createElement("div");
         sol.className = "solution-box";
         sol.innerHTML = `<strong>Hướng dẫn giải chi tiết:</strong><br>${Utils.sanitize(q.solution)}`;
@@ -1793,7 +2440,7 @@ const UI = {
       box.className = "sync-status sync-warn";
       textEl.textContent = saveInfo.savedWithImages
         ? `⚠️ Chưa lưu được (${err.message}). Bài đã được lưu tạm trên máy và sẽ tự gửi khi có mạng.`
-        : `⚠️ Chưa lưu được (${err.message}). Phần trắc nghiệm & chữ đã lưu tạm; ảnh không lưu tạm được do bộ nhớ đầy.`;
+        : `⚠️ Chưa lưu được (${err.message}). Phần điểm & chữ đã lưu tạm; ảnh không lưu tạm được do bộ nhớ đầy.`;
       resendBtn.classList.remove("hidden");
     }
   },
@@ -1829,7 +2476,7 @@ const UI = {
         await Api.postOnce(payload);
         Storage.removePendingSubmission(payload.submissionId);
       } catch {
-        // Giữ lại trong hàng đợi để thử lại sau
+        // Giữ lại trong hàng đợi
       }
     }
 
@@ -1849,6 +2496,8 @@ const UI = {
     this.state.isSubmitting = false;
     this.showScreen("screen-home");
     this.refreshPendingBanner();
+    // Cập nhật lại badge "Đã làm" trên danh sách đề
+    this.applyExamFilters();
   },
 
   showScreen(screenId) {

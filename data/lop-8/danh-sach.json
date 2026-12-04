@@ -1,0 +1,14 @@
+{
+  "exams": [
+    {
+      "id": "lop8-de-1",
+      "title": "Đề ôn tập Toán 8 - Hằng đẳng thức, Phân thức & Pythagore",
+      "date": "2026-12-04",
+      "duration": 45,
+      "book": "Kết nối tri thức",
+      "term": "Học kỳ 1",
+      "topic": "Hằng đẳng thức & Định lí Pythagore",
+      "file": "data/lop-8/de-1.json"
+    }
+  ]
+}

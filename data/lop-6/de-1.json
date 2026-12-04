@@ -1,0 +1,136 @@
+{
+  "id": "lop6-de-1",
+  "grade": 6,
+  "title": "Đề ôn tập Toán 6 - Số nguyên, ƯCLN & Hình phẳng",
+  "duration": 45,
+  "total_points": 10,
+  "questions": [
+    {
+      "no": 1,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Tập hợp $A = \\{x \\in \\mathbb{N} \\mid 3 < x \\le 7\\}$ viết bằng cách liệt kê các phần tử là:",
+      "options": {
+        "A": "$A = \\{3; 4; 5; 6\\}$",
+        "B": "$A = \\{4; 5; 6; 7\\}$",
+        "C": "$A = \\{4; 5; 6\\}$",
+        "D": "$A = \\{3; 4; 5; 6; 7\\}$"
+      },
+      "answer": "B",
+      "explanation": "Các số tự nhiên lớn hơn $3$ và nhỏ hơn hoặc bằng $7$ là $4; 5; 6; 7$."
+    },
+    {
+      "no": 2,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Kết quả của phép tính $(-15) + 27 - (-8)$ là:",
+      "options": {
+        "A": "$4$",
+        "B": "$12$",
+        "C": "$20$",
+        "D": "$-20$"
+      },
+      "answer": "C",
+      "explanation": "Ta có $(-15) + 27 - (-8) = (-15) + 27 + 8 = 12 + 8 = 20$."
+    },
+    {
+      "no": 3,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Số nào sau đây chia hết cho cả $2; 3; 5$ và $9$?",
+      "options": {
+        "A": "$1350$",
+        "B": "$1340$",
+        "C": "$1355$",
+        "D": "$2022$"
+      },
+      "answer": "A",
+      "explanation": "Số chia hết cho cả $2$ và $5$ có chữ số tận cùng là $0$. Trong các số tận cùng là $0$, số $1350$ có tổng các chữ số $1 + 3 + 5 + 0 = 9$ chia hết cho $3$ và $9$."
+    },
+    {
+      "no": 4,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Ước chung lớn nhất của $24$ và $36$ là:",
+      "options": {
+        "A": "$4$",
+        "B": "$6$",
+        "C": "$8$",
+        "D": "$12$"
+      },
+      "answer": "D",
+      "explanation": "Ta có $24 = 2^3 \\cdot 3$ và $36 = 2^2 \\cdot 3^2$, suy ra $\\text{ƯCLN}(24, 36) = 2^2 \\cdot 3 = 12$."
+    },
+    {
+      "no": 5,
+      "type": "true_false",
+      "points": 1,
+      "question": "Xét các khẳng định sau về số nguyên và hình học phẳng. Chọn Đúng hoặc Sai cho mỗi ý:",
+      "sub_items": [
+        {
+          "key": "a",
+          "text": "Số đối của số nguyên $-12$ là $12$.",
+          "answer": true,
+          "explanation": "Hai số $-12$ và $12$ đối nhau vì $(-12) + 12 = 0$."
+        },
+        {
+          "key": "b",
+          "text": "Mọi số nguyên tố đều là số lẻ.",
+          "answer": false,
+          "explanation": "Sai vì số $2$ là số nguyên tố chẵn duy nhất."
+        },
+        {
+          "key": "c",
+          "text": "Hình thoi có hai đường chéo vuông góc với nhau.",
+          "answer": true,
+          "explanation": "Đây là tính chất cơ bản của hình thoi."
+        },
+        {
+          "key": "d",
+          "text": "Nếu $a \\vdots 3$ và $b \\vdots 3$ thì $(a + b)$ không chia hết cho $3$.",
+          "answer": false,
+          "explanation": "Theo tính chất chia hết của một tổng, nếu $a \\vdots 3$ và $b \\vdots 3$ thì $(a + b) \\vdots 3$."
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "type": "short_answer",
+      "points": 1,
+      "question": "Tìm số nguyên $x$ biết: $2x - 5 = -13$.",
+      "hint": "Chỉ nhập giá trị của x (ví dụ: -4)",
+      "answer": "-4",
+      "accepted_answers": ["-4"],
+      "explanation": "Ta có $2x = -13 + 5 = -8$, suy ra $x = (-8) : 2 = -4$."
+    },
+    {
+      "no": 7,
+      "type": "short_answer",
+      "points": 1,
+      "question": "Cho hình thang cân $ABCD$ có đáy nhỏ $AB = 6\\text{ cm}$, đáy lớn $CD = 10\\text{ cm}$ và chiều cao $AH = 4\\text{ cm}$ (như hình vẽ). Tính diện tích hình thang cân $ABCD$.",
+      "image": "assets/lop-6/hinh-thang-can.svg",
+      "image_alt": "Hình thang cân ABCD có đáy nhỏ 6 cm, đáy lớn 10 cm, chiều cao 4 cm",
+      "unit": "cm²",
+      "hint": "Chỉ nhập số (không cần gõ đơn vị)",
+      "answer": "32",
+      "accepted_answers": ["32"],
+      "explanation": "Diện tích hình thang cân $ABCD$ là $S = \\frac{(6 + 10) \\cdot 4}{2} = 32\\text{ (cm}^2)$."
+    },
+    {
+      "no": 8,
+      "type": "essay",
+      "points": 2.5,
+      "question": "Thực hiện các yêu cầu sau:<br>a) Tính hợp lý: $A = 25 \\cdot (-17) + 25 \\cdot (-83) + 150$<br>b) Tìm số tự nhiên $x$ biết: $(x + 1)^2 = 16$",
+      "final_answer_hint": "Ghi đáp số hai phần a, b và chụp ảnh bài giải trong vở.",
+      "solution": "<b>a) Tính hợp lý:</b>\n$$A = 25 \\cdot [(-17) + (-83)] + 150 = 25 \\cdot (-100) + 150 = -2500 + 150 = -2350$$\n<b>b) Tìm $x \\in \\mathbb{N}$:</b>\nTa có $(x + 1)^2 = 16 = 4^2$. Vì $x \\in \\mathbb{N}$ nên $x + 1 > 0$, suy ra:\n$$x + 1 = 4 \\Rightarrow x = 3$$\n<b>Đáp số:</b> a) $-2350$; b) $x = 3$."
+    },
+    {
+      "no": 9,
+      "type": "essay",
+      "points": 2.5,
+      "question": "Số học sinh khối 6 của một trường THCS khi xếp hàng $10$, hàng $12$, hàng $15$ đều vừa đủ hàng. Biết số học sinh khối 6 của trường đó trong khoảng từ $150$ đến $200$ em. Tính số học sinh khối 6 của trường đó.",
+      "final_answer_hint": "Ghi đáp số (học sinh) và chụp ảnh bài giải chi tiết.",
+      "solution": "Gọi số học sinh khối 6 của trường là $x$ (học sinh, $x \\in \\mathbb{N}^*$, $150 \\le x \\le 200$).\nVì xếp hàng $10$, hàng $12$, hàng $15$ đều vừa đủ nên $x \\vdots 10$, $x \\vdots 12$, $x \\vdots 15$.\nSuy ra $x \\in \\text{BC}(10, 12, 15)$.\nPhân tích ra thừa số nguyên tố:\n$$10 = 2 \\cdot 5; \\quad 12 = 2^2 \\cdot 3; \\quad 15 = 3 \\cdot 5$$\n$$\\text{BCNN}(10, 12, 15) = 2^2 \\cdot 3 \\cdot 5 = 60$$\nSuy ra $\\text{BC}(10, 12, 15) = \\{0; 60; 120; 180; 240; \\dots\\}$.\nVì $150 \\le x \\le 200$ nên $x = 180$.\n<b>Đáp số:</b> $180$ học sinh."
+    }
+  ]
+}

@@ -1,1 +1,82 @@
-# toan5
+# Hệ thống Ôn Tập Toán THCS (Lớp 6 – 9) & Sẵn sàng mở rộng Lớp 1 – 12
+
+Ứng dụng web tĩnh (HTML + CSS + Vanilla JS + KaTeX), miễn phí 100%, chạy tốt trên điện thoại/máy tính bảng qua **GitHub Pages + Google Apps Script + Google Sheets**.
+
+Hiện tại dự án **kích hoạt sẵn khối THCS (Lớp 6, 7, 8, 9)** và đã thiết kế sẵn cấu trúc để mở rộng thêm **Tiểu học (Lớp 1–5)** và **THPT (Lớp 10–12)** mà không cần sửa code lõi.
+
+---
+
+## 1. Cấu trúc thư mục
+
+```text
+on-tap-toan/
+├── index.html                  # Giao diện chính (Chọn lớp/tên/đề -> Làm bài -> Kết quả)
+├── style.css                   # Giao diện mobile-first, chủ đề màu theo cấp học
+├── app.js                      # Logic tải đề, đồng hồ, chấm điểm, lưu nháp, gửi GAS
+├── gas/
+│   └── Code.gs                 # Backend Google Apps Script (tự tách sheet Lop_6..Lop_9)
+├── assets/
+│   └── lop-6..9/*.svg          # Hình vẽ minh họa hình học
+├── scripts/
+│   └── validate-data.mjs       # Script kiểm tra toàn bộ JSON trước khi push
+└── data/
+    ├── grades.json             # Bật/tắt các khối lớp 1-12
+    ├── lop-6/
+    │   ├── danh-sach.json      # Danh sách đề lớp 6 (có bộ sách, học kỳ, chuyên đề)
+    │   ├── hoc-sinh.json       # Danh sách học sinh (tùy chọn)
+    │   └── de-1.json           # Đề mẫu lớp 6
+    ├── lop-7/ ...
+    ├── lop-8/ ...
+    └── lop-9/ ...
+```
+
+---
+
+## 2. Các dạng câu hỏi được hỗ trợ
+
+1. `mcq`: Trắc nghiệm 2–4 đáp án (`A, B, C, D`).
+2. `true_false`: Câu Đúng/Sai nhiều ý (hỗ trợ cả chấm chia đều và `"scoring_mode": "thpt_2025"`).
+3. `short_answer`: Điền đáp án ngắn / số (tự chuẩn hóa dấu phẩy `,` và dấu chấm `.`).
+4. `essay`: Tự luận (nhập tóm tắt + chụp/tải ảnh bài làm trong vở).
+
+Mọi dạng câu hỏi đều hỗ trợ công thức **KaTeX** (`$...$`, `$$...$$`), bảng biểu `<table>` và hình vẽ minh họa qua trường `"image": "assets/lop-X/ten-hinh.svg"`.
+
+---
+
+## 3. Cách thêm đề mới cho Lớp 6 – 9
+
+1. Tạo file đề mới trong thư mục lớp tương ứng, ví dụ `data/lop-8/de-2.json`.
+2. Khai báo đề mới vào mảng `"exams"` trong `data/lop-8/danh-sach.json`:
+   ```json
+   {
+     "id": "lop8-de-2",
+     "title": "Đề ôn tập Toán 8 - Giữa học kỳ 1",
+     "date": "2026-12-10",
+     "duration": 45,
+     "book": "Kết nối tri thức",
+     "term": "Học kỳ 1",
+     "topic": "Tứ giác & Hằng đẳng thức",
+     "file": "data/lop-8/de-2.json"
+   }
+   ```
+3. Chạy kiểm tra nhanh JSON trước khi đẩy lên GitHub:
+   ```bash
+   node scripts/validate-data.mjs
+   ```
+
+---
+
+## 4. Cách mở rộng thêm Tiểu học (1–5) hoặc THPT (10–12) sau này
+
+1. Tạo thư mục dữ liệu `data/lop-X/` gồm `danh-sach.json`, `hoc-sinh.json` (nếu có) và các file đề `.json`.
+2. Mở `data/grades.json`, tìm khối lớp tương ứng và đổi `"enabled": false` thành `"enabled": true`.
+3. Giao diện tự động hiển thị thêm tab chuyển cấp (**Tiểu học / THCS / THPT**) và tách riêng tab điểm `Lop_X` trong Google Sheets mà không cần sửa `index.html` hay `app.js`.
+
+---
+
+## 5. Cài đặt Google Apps Script (nhận bài nộp)
+
+1. Tạo một Google Sheet mới và một thư mục Google Drive mới.
+2. Trong Google Sheet chọn **Extensions → Apps Script**, dán nội dung từ `gas/Code.gs`.
+3. Điền `SPREADSHEET_ID`, `DRIVE_FOLDER_ID` và `SECRET_TOKEN` (khớp với `CONFIG.SECRET_TOKEN` trong `app.js`).
+4. Chọn **Deploy → New deployment → Web app** (Execute as: *Me*, Who has access: *Anyone*), copy URL `/exec` dán vào `CONFIG.GAS_URL` trong `app.js`.
