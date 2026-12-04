@@ -1,22 +1,31 @@
 /**
- * === CẤU HÌNH GOOGLE APPS SCRIPT ===
- * 1. Điền SPREADSHEET_ID và DRIVE_FOLDER_ID (hoặc dán nguyên link Sheet/Folder).
- * 2. KHÔNG dán GEMINI_API_KEY trực tiếp vào file này để tránh lộ key trên GitHub.
- *    Hãy lưu GEMINI_API_KEY trong Apps Script:
- *    Project Settings (Cài đặt dự án) -> Script properties -> Add script property:
- *      Property: GEMINI_API_KEY
- *      Value:    <API key từ https://aistudio.google.com/apikey>
+ * Google Apps Script Backend - Ứng dụng Ôn tập Toán (Lớp 5–9)
+ * Triển khai: Execute as Me | Who has access: Anyone
+ *
+ * Bảo mật Gemini API Key:
+ * - KHÔNG dán GEMINI_API_KEY trực tiếp vào file này.
+ * - Vào Project Settings (Cài đặt dự án) -> Script properties -> Add script property:
+ *     Property: GEMINI_API_KEY
+ *     Value:    <API key từ https://aistudio.google.com/apikey>
  */
-const SPREADSHEET_ID = "DÁN_SPREADSHEET_ID_VÀO_ĐÂY";
-const DRIVE_FOLDER_ID = "DÁN_DRIVE_FOLDER_ID_VÀO_ĐÂY";
-const SECRET_TOKEN = "TOAN5_HANOI_2026";
 
-const GEMINI_MODEL = "gemini-2.5-flash";
+// === CẤU HÌNH BẮT BUỘC (Giáo viên điền 3 giá trị này trước khi Deploy) ===
+const SPREADSHEET_ID = 'DÁN_SPREADSHEET_ID_VÀO_ĐÂY';
+const DRIVE_FOLDER_ID = 'DÁN_DRIVE_FOLDER_ID_VÀO_ĐÂY';
+const SECRET_TOKEN = 'TOAN5_HANOI_2026';
+
+// Tên 2 sheet chuẩn của hệ thống
+const SHEET_LOG = 'NhatKy_LamBai';
+const SHEET_PROGRESS = 'TienDo_HocSinh';
+const TIMEZONE = 'Asia/Ho_Chi_Minh';
+
+// Cấu hình AI chấm tự luận (Gemini)
+const GEMINI_MODEL = 'gemini-2.5-flash';
 const MAX_AI_IMAGES = 6;
 
 function extractGoogleId(raw) {
-  const val = String(raw || "").trim();
-  if (!val || val.indexOf("DÁN_") === 0) return "";
+  const val = String(raw || '').trim();
+  if (!val || val.indexOf('DÁN_') === 0) return '';
   const sheetMatch = val.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
   if (sheetMatch) return sheetMatch[1];
   const folderMatch = val.match(/\/folders\/([a-zA-Z0-9-_]+)/);
@@ -28,124 +37,198 @@ function extractGoogleId(raw) {
 
 function getGeminiApiKey() {
   try {
-    const key = PropertiesService.getScriptProperties().getProperty("GEMINI_API_KEY");
-    return key ? String(key).trim() : "";
+    const key = PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY');
+    return key ? String(key).trim() : '';
   } catch (e) {
-    return "";
+    return '';
   }
 }
 
+/**
+ * Kiểm tra nhanh API qua trình duyệt (mở URL /exec sẽ thấy kết quả)
+ */
 function doGet() {
-  return jsonResponse({
+  return createJsonResponse({
     ok: true,
-    service: "OnTapToanK12_GAS",
+    message: 'API hoạt động',
     spreadsheetConfigured: Boolean(extractGoogleId(SPREADSHEET_ID)),
     driveConfigured: Boolean(extractGoogleId(DRIVE_FOLDER_ID)),
     aiConfigured: Boolean(getGeminiApiKey()),
     aiModel: GEMINI_MODEL,
-    timestamp: new Date().toISOString(),
+    timestamp: new Date().toISOString()
   });
 }
 
+/**
+ * Nhận bài nộp từ ứng dụng web tĩnh (client gửi Content-Type: text/plain;charset=utf-8 để tránh CORS preflight)
+ */
 function doPost(e) {
   const lock = LockService.getScriptLock();
+  let lockAcquired = false;
+
   try {
-    lock.waitLock(25000);
-    const rawBody = e && e.postData && e.postData.contents ? e.postData.contents : "";
-    if (!rawBody) {
-      return jsonResponse({ ok: false, error: "Empty request body" });
+    if (!e || !e.postData || !e.postData.contents) {
+      return createJsonResponse({ ok: false, error: 'Thiếu dữ liệu gửi lên.' });
     }
 
-    const payload = JSON.parse(rawBody);
-    if (!payload || payload.token !== SECRET_TOKEN) {
-      return jsonResponse({
-        ok: false,
-        error: "Mã xác thực (SECRET_TOKEN) không khớp giữa app.js và Code.gs.",
-      });
+    let payload;
+    try {
+      payload = JSON.parse(e.postData.contents);
+    } catch (parseErr) {
+      console.error('Lỗi parse JSON:', parseErr);
+      return createJsonResponse({ ok: false, error: 'Dữ liệu JSON không hợp lệ.' });
+    }
+
+    // 1. Kiểm tra mã bảo mật cơ bản
+    if (!payload.token || payload.token !== SECRET_TOKEN) {
+      return createJsonResponse({ ok: false, error: 'Mã xác thực (token) không đúng.' });
     }
 
     const sheetId = extractGoogleId(SPREADSHEET_ID);
     if (!sheetId) {
-      return jsonResponse({
+      return createJsonResponse({ ok: false, error: 'Chưa cấu hình SPREADSHEET_ID trong Code.gs.' });
+    }
+
+    // 2. Kiểm tra các trường bắt buộc
+    const submissionId = String(payload.submissionId || '').trim();
+    const studentName = normalizeName(payload.studentName || '');
+    const examId = String(payload.examId || '').trim();
+
+    if (!submissionId || !studentName || !examId) {
+      return createJsonResponse({
         ok: false,
-        error: "Chưa cấu hình SPREADSHEET_ID trong Code.gs.",
+        error: 'Thiếu thông tin bắt buộc (submissionId, studentName hoặc examId).'
       });
     }
 
-    const gradeNum = Number(payload.grade) || 5;
-    const sheetName = "Lop_" + gradeNum;
-    const ss = SpreadsheetApp.openById(sheetId);
-    const sheet = getOrCreateGradeSheet(ss, sheetName);
+    const durationUsedMin = Number(payload.durationUsedMin);
+    const rawAutoScore = payload.autoScore !== undefined ? payload.autoScore : payload.mcqScore;
+    const mcqScore = Number(rawAutoScore);
+    if (isNaN(durationUsedMin) || isNaN(mcqScore)) {
+      return createJsonResponse({
+        ok: false,
+        error: 'Giá trị thời gian làm bài hoặc điểm tự động không hợp lệ.'
+      });
+    }
 
-    // Chống trùng lặp trước khi lưu ảnh hoặc gọi AI
-    if (payload.submissionId && isDuplicateSubmission(sheet, payload.submissionId)) {
-      return jsonResponse({
+    const autoMaxScore = payload.autoMaxScore !== undefined ? Number(payload.autoMaxScore) || 0 : 0;
+    const essayMaxScore = payload.essayMaxScore !== undefined ? Number(payload.essayMaxScore) || 0 : 0;
+    const gradeNum = Number(payload.grade) || 5;
+    const gradeLabel = 'Lớp ' + gradeNum;
+
+    // 3. Khóa đồng bộ tránh ghi đè khi nhiều học sinh nộp cùng lúc
+    lock.waitLock(30000);
+    lockAcquired = true;
+
+    const ss = SpreadsheetApp.openById(sheetId);
+    let logSheet = ss.getSheetByName(SHEET_LOG);
+    let progressSheet = ss.getSheetByName(SHEET_PROGRESS);
+
+    // Tự động khởi tạo nếu chưa chạy setupSheets()
+    if (!logSheet || !progressSheet) {
+      setupSheets();
+      logSheet = ss.getSheetByName(SHEET_LOG);
+      progressSheet = ss.getSheetByName(SHEET_PROGRESS);
+    } else {
+      ensureExtraLogColumns(logSheet);
+    }
+
+    // 4. Chống ghi trùng dựa trên cột K (Submission ID) trước khi lưu ảnh hoặc gọi AI
+    if (isDuplicateSubmission(logSheet, submissionId)) {
+      return createJsonResponse({
         ok: true,
         duplicate: true,
-        submissionId: payload.submissionId,
+        message: 'Bài nộp đã được ghi nhận trước đó.'
       });
     }
 
-    const imageLinks = saveSubmissionImages(payload, gradeNum);
-    const autoScore =
-      payload.autoScore !== undefined ? Number(payload.autoScore) || 0 : Number(payload.mcqScore) || 0;
-    const autoMaxScore =
-      payload.autoMaxScore !== undefined ? Number(payload.autoMaxScore) || 0 : 0;
-    const essayMaxScore =
-      payload.essayMaxScore !== undefined ? Number(payload.essayMaxScore) || 0 : 0;
+    // 5. Lưu ảnh bài làm tự luận lên Google Drive (nếu có)
+    const now = new Date();
+    const timestampStr = Utilities.formatDate(now, TIMEZONE, 'dd/MM/yyyy HH:mm:ss');
+    const fileTimeStamp = Utilities.formatDate(now, TIMEZONE, 'yyyyMMdd-HHmmss');
+    const imageLinks = saveEssayImagesToDrive(
+      payload.images || [],
+      examId,
+      studentName,
+      fileTimeStamp
+    );
 
-    // Lưu dòng bài nộp ngay để đảm bảo không bao giờ mất dữ liệu nếu AI lỗi/chậm
-    sheet.appendRow([
-      new Date(),
-      payload.submissionId || "",
-      "Lớp " + gradeNum,
-      payload.examId || "",
-      payload.examTitle || "",
-      payload.studentName || "",
-      payload.durationUsedMin || 0,
-      autoScore,
-      payload.autoMaxScore !== undefined ? payload.autoMaxScore : "",
-      payload.essayMaxScore !== undefined ? payload.essayMaxScore : "",
-      payload.mcqDetails || "",
-      payload.essayText || "",
-      imageLinks.join("\n"),
-      "", // Cột 14: Điểm tự luận (AI gợi ý / GV chốt)
-      "", // Cột 15: Nhận xét (AI / GV)
-      autoScore, // Cột 16: Tổng điểm tạm tính
-    ]);
+    // 6. Ghi dòng mới vào NhatKy_LamBai ngay để không bao giờ mất dữ liệu nếu AI chậm/lỗi
+    const nextRow = logSheet.getLastRow() + 1;
+    const mcqDetails = sanitizeForSheet(String(payload.mcqDetails || ''));
+    const essayText = sanitizeForSheet(String(payload.essayText || ''));
+    const safeStudentName = sanitizeForSheet(studentName);
+    const safeExamId = sanitizeForSheet(examId);
+    const imageLinksText = imageLinks.join('\n');
 
-    const rowIndex = sheet.getLastRow();
-    const aiGrading = runAiEssayGradingSafe(payload, autoScore, autoMaxScore, essayMaxScore);
+    const totalFormula = `=IF($A${nextRow}="","",E${nextRow}+IF(I${nextRow}="",0,I${nextRow}))`;
 
-    if (aiGrading && aiGrading.status === "ok") {
-      sheet.getRange(rowIndex, 14).setValue(aiGrading.essayScore);
-      sheet.getRange(rowIndex, 15).setValue("[AI gợi ý]\n" + aiGrading.feedback);
-      sheet.getRange(rowIndex, 16).setValue(aiGrading.totalScore);
-    } else if (aiGrading && aiGrading.status === "error" && aiGrading.error) {
-      sheet.getRange(rowIndex, 15).setValue("[AI chưa chấm được] " + aiGrading.error);
+    const rowValues = [
+      timestampStr,       // A: Thời gian nộp
+      safeStudentName,    // B: Tên học sinh
+      safeExamId,         // C: Mã đề
+      durationUsedMin,    // D: Thời gian làm (phút)
+      mcqScore,           // E: Điểm Trắc nghiệm / Tự động
+      mcqDetails,         // F: Chi tiết chọn từng câu
+      essayText,          // G: Bài làm Tự luận (Text)
+      imageLinksText,     // H: Link ảnh bài giải Drive
+      '',                 // I: Điểm Tự luận (AI gợi ý / GV chấm)
+      totalFormula,       // J: Tổng điểm (công thức tự cộng)
+      submissionId,       // K: Submission ID (cột kỹ thuật)
+      '',                 // L: Nhận xét (AI / GV)
+      gradeLabel          // M: Khối lớp
+    ];
+
+    const targetRange = logSheet.getRange(nextRow, 1, 1, rowValues.length);
+    targetRange.setValues([rowValues]);
+    logSheet.getRange(nextRow, 4, 1, 2).setNumberFormat('0.00');
+    logSheet.getRange(nextRow, 9, 1, 2).setNumberFormat('0.00');
+    logSheet.getRange(nextRow, 6, 1, 3).setWrap(true);
+    logSheet.getRange(nextRow, 12).setWrap(true);
+
+    // 7. Cập nhật bảng tổng hợp TienDo_HocSinh
+    updateProgressSheet(progressSheet, safeStudentName, safeExamId);
+    SpreadsheetApp.flush();
+
+    // 8. Chấm gợi ý phần tự luận bằng Gemini AI (nếu có câu tự luận & đã cấu hình GEMINI_API_KEY)
+    const aiGrading = runAiEssayGradingSafe(payload, mcqScore, autoMaxScore, essayMaxScore);
+
+    if (aiGrading && aiGrading.status === 'ok') {
+      logSheet.getRange(nextRow, 9).setValue(aiGrading.essayScore);
+      logSheet.getRange(nextRow, 12).setValue(sanitizeForSheet('[AI gợi ý]\n' + aiGrading.feedback));
+      SpreadsheetApp.flush();
+    } else if (aiGrading && aiGrading.status === 'error' && aiGrading.error) {
+      logSheet.getRange(nextRow, 12).setValue(sanitizeForSheet('[AI chưa chấm được] ' + aiGrading.error));
+      SpreadsheetApp.flush();
     }
 
-    return jsonResponse({
+    return createJsonResponse({
       ok: true,
-      sheet: sheetName,
-      submissionId: payload.submissionId || "",
-      uploadedImages: imageLinks.length,
-      aiGrading: aiGrading,
+      duplicate: false,
+      imageCount: imageLinks.length,
+      message: 'Đã lưu bài làm thành công.',
+      aiGrading: aiGrading
     });
   } catch (err) {
-    return jsonResponse({
+    console.error('Lỗi doPost:', err);
+    return createJsonResponse({
       ok: false,
-      error: err && err.message ? err.message : String(err),
+      error: err && err.message ? err.message : 'Không thể lưu bài làm lên máy chủ.'
     });
   } finally {
-    lock.releaseLock();
+    if (lockAcquired) {
+      lock.releaseLock();
+    }
   }
 }
 
+/**
+ * Chấm tự luận an toàn bằng Gemini API (đọc key từ Script Properties)
+ */
 function runAiEssayGradingSafe(payload, autoScore, autoMaxScore, essayMaxScore) {
   const essayQuestions = Array.isArray(payload.essayQuestions) ? payload.essayQuestions : [];
   if (essayQuestions.length === 0 || essayMaxScore <= 0) {
-    return { enabled: false, status: "no_essay" };
+    return { enabled: false, status: 'no_essay' };
   }
 
   const images = Array.isArray(payload.images) ? payload.images : [];
@@ -163,22 +246,20 @@ function runAiEssayGradingSafe(payload, autoScore, autoMaxScore, essayMaxScore) 
         no: Number(q.no),
         score: 0,
         maxScore: Number(q.points) || 0,
-        comment: "Chưa nhập bài làm hoặc ảnh chụp.",
+        comment: 'Chưa nhập bài làm hoặc ảnh chụp.'
       };
     });
     return {
       enabled: true,
-      status: "ok",
+      status: 'ok',
       essayScore: 0,
       essayMaxScore: roundScore(essayMaxScore),
       totalScore: roundScore(autoScore),
       totalMaxScore: roundScore(autoMaxScore + essayMaxScore),
-      feedback: emptyResults
-        .map(function (r) {
-          return "Câu " + r.no + " (0/" + r.maxScore + "đ): " + r.comment;
-        })
-        .join("\n"),
-      questions: emptyResults,
+      feedback: emptyResults.map(function (r) {
+        return `Câu ${r.no} (0/${r.maxScore}đ): ${r.comment}`;
+      }).join('\n'),
+      questions: emptyResults
     };
   }
 
@@ -186,8 +267,8 @@ function runAiEssayGradingSafe(payload, autoScore, autoMaxScore, essayMaxScore) 
   if (!apiKey) {
     return {
       enabled: false,
-      status: "not_configured",
-      error: "Chưa thiết lập GEMINI_API_KEY trong Script properties.",
+      status: 'not_configured',
+      error: 'Chưa thiết lập GEMINI_API_KEY trong Script properties.'
     };
   }
 
@@ -199,13 +280,14 @@ function runAiEssayGradingSafe(payload, autoScore, autoMaxScore, essayMaxScore) 
       images,
       autoScore,
       autoMaxScore,
-      essayMaxScore,
+      essayMaxScore
     );
   } catch (aiErr) {
+    console.error('Lỗi AI chấm tự luận:', aiErr);
     return {
       enabled: true,
-      status: "error",
-      error: aiErr && aiErr.message ? aiErr.message : "Không thể chấm AI lúc này.",
+      status: 'error',
+      error: aiErr && aiErr.message ? aiErr.message : 'Không thể chấm AI lúc này.'
     };
   }
 }
@@ -217,22 +299,22 @@ function gradeEssaysWithGemini(
   images,
   autoScore,
   autoMaxScore,
-  essayMaxScore,
+  essayMaxScore
 ) {
   const parts = [];
-  const gradeLabel = "Lớp " + (Number(payload.grade) || 5);
+  const gradeLabel = 'Lớp ' + (Number(payload.grade) || 5);
 
   const promptLines = [
-    "Bạn là giáo viên Toán tiểu học/THCS tại Việt Nam (" + gradeLabel + ").",
-    "Hãy chấm bài tự luận của học sinh dựa vào đề bài, đáp án chuẩn, phần chữ học sinh gõ và ảnh chụp vở (nếu có).",
-    "Quy tắc chấm:",
-    "- Chấm công bằng, cho điểm từng phần (bước đúng vẫn có điểm thành phần, làm tròn theo mức 0.25 điểm).",
-    "- Nếu học sinh trình bày cách giải khác nhưng hợp lý và đúng kết quả vẫn cho đủ điểm.",
-    "- Nếu học sinh không làm câu nào hoặc ảnh mờ không đọc được thì ghi rõ lý do và cho 0 điểm câu đó.",
-    "- Điểm mỗi câu phải nằm trong khoảng [0, maxScore].",
-    "- Nhận xét ngắn gọn, khích lệ, chỉ ra chỗ đúng và chỗ sai/thiếu bằng tiếng Việt rõ ràng.",
-    "",
-    "DANH SÁCH CÂU TỰ LUẬN CẦN CHẤM:",
+    `Bạn là giáo viên Toán tiểu học/THCS tại Việt Nam (${gradeLabel}).`,
+    'Hãy chấm bài tự luận của học sinh dựa vào đề bài, đáp án chuẩn, phần chữ học sinh gõ và ảnh chụp vở (nếu có).',
+    'Quy tắc chấm:',
+    '- Chấm công bằng, cho điểm từng phần (bước đúng vẫn có điểm thành phần, làm tròn theo mức 0.25 điểm).',
+    '- Nếu học sinh trình bày cách giải khác nhưng hợp lý và đúng kết quả vẫn cho đủ điểm.',
+    '- Nếu học sinh không làm câu nào hoặc ảnh mờ không đọc được thì ghi rõ lý do và cho 0 điểm câu đó.',
+    '- Điểm mỗi câu phải nằm trong khoảng [0, maxScore].',
+    '- Nhận xét ngắn gọn, khích lệ, chỉ ra chỗ đúng và chỗ sai/thiếu bằng tiếng Việt rõ ràng.',
+    '',
+    'DANH SÁCH CÂU TỰ LUẬN CẦN CHẤM:'
   ];
 
   essayQuestions.forEach(function (q) {
@@ -241,18 +323,18 @@ function gradeEssaysWithGemini(
     const qImgs = images.filter(function (img) {
       return img && Number(img.questionNo) === qNo && img.dataUrl;
     });
-    promptLines.push("---");
-    promptLines.push("Câu " + qNo + " (Điểm tối đa: " + qMax + "):");
-    promptLines.push("Đề bài: " + stripHtmlForPrompt(q.question, 2500));
-    promptLines.push("Đáp án/Hướng dẫn chuẩn: " + stripHtmlForPrompt(q.solution, 2500));
+    promptLines.push('---');
+    promptLines.push(`Câu ${qNo} (Điểm tối đa: ${qMax}):`);
+    promptLines.push('Đề bài: ' + stripHtmlForPrompt(q.question, 2500));
+    promptLines.push('Đáp án/Hướng dẫn chuẩn: ' + stripHtmlForPrompt(q.solution, 2500));
     promptLines.push(
-      "Học sinh nhập chữ: " +
-        (q.studentText ? String(q.studentText).trim().slice(0, 2000) : "(Không nhập chữ)"),
+      'Học sinh nhập chữ: ' +
+      (q.studentText ? String(q.studentText).trim().slice(0, 2000) : '(Không nhập chữ)')
     );
-    promptLines.push("Số ảnh đính kèm cho câu " + qNo + ": " + qImgs.length);
+    promptLines.push(`Số ảnh đính kèm cho câu ${qNo}: ${qImgs.length}`);
   });
 
-  parts.push({ text: promptLines.join("\n") });
+  parts.push({ text: promptLines.join('\n') });
 
   let attachedCount = 0;
   essayQuestions.forEach(function (q) {
@@ -264,70 +346,70 @@ function gradeEssaysWithGemini(
       if (attachedCount >= MAX_AI_IMAGES) return;
       const match = String(imgObj.dataUrl).match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
       if (!match) return;
-      parts.push({ text: "Ảnh bài làm của Câu " + qNo + " (ảnh " + (idx + 1) + "):" });
+      parts.push({ text: `Ảnh bài làm của Câu ${qNo} (ảnh ${idx + 1}):` });
       parts.push({
         inline_data: {
           mime_type: match[1],
-          data: match[2],
-        },
+          data: match[2]
+        }
       });
       attachedCount++;
     });
   });
 
   const url =
-    "https://generativelanguage.googleapis.com/v1beta/models/" +
+    'https://generativelanguage.googleapis.com/v1beta/models/' +
     encodeURIComponent(GEMINI_MODEL) +
-    ":generateContent";
+    ':generateContent';
 
   const requestBody = {
-    contents: [{ role: "user", parts: parts }],
+    contents: [{ role: 'user', parts: parts }],
     generationConfig: {
       temperature: 0.1,
       maxOutputTokens: 1024,
-      responseMimeType: "application/json",
+      responseMimeType: 'application/json',
       responseSchema: {
-        type: "OBJECT",
+        type: 'OBJECT',
         properties: {
           questions: {
-            type: "ARRAY",
+            type: 'ARRAY',
             items: {
-              type: "OBJECT",
+              type: 'OBJECT',
               properties: {
-                no: { type: "INTEGER" },
-                score: { type: "NUMBER" },
-                comment: { type: "STRING" },
+                no: { type: 'INTEGER' },
+                score: { type: 'NUMBER' },
+                comment: { type: 'STRING' }
               },
-              required: ["no", "score", "comment"],
-            },
+              required: ['no', 'score', 'comment']
+            }
           },
-          summary: { type: "STRING" },
+          summary: { type: 'STRING' }
         },
-        required: ["questions", "summary"],
-      },
-    },
+        required: ['questions', 'summary']
+      }
+    }
   };
 
   const response = UrlFetchApp.fetch(url, {
-    method: "post",
-    contentType: "application/json",
+    method: 'post',
+    contentType: 'application/json',
     headers: {
-      "x-goog-api-key": apiKey,
+      'x-goog-api-key': apiKey
     },
     payload: JSON.stringify(requestBody),
-    muteHttpExceptions: true,
+    muteHttpExceptions: true
   });
 
   const statusCode = response.getResponseCode();
   const rawResp = response.getContentText();
   if (statusCode < 200 || statusCode >= 300) {
     if (statusCode === 400 || statusCode === 401 || statusCode === 403) {
-      throw new Error("GEMINI_API_KEY không hợp lệ hoặc chưa bật quyền Gemini API.");
+      throw new Error('GEMINI_API_KEY không hợp lệ hoặc chưa bật quyền Gemini API.');
     }
     if (statusCode === 429) {
-      throw new Error("Đã hết hạn mức gọi Gemini API tạm thời (429).");
+      throw new Error('Đã hết hạn mức gọi Gemini API tạm thời (429).');
     }
-    throw new Error("Gemini API phản hồi mã " + statusCode + ".");
+    throw new Error('Gemini API phản hồi mã ' + statusCode + '.');
   }
 
   const parsed = JSON.parse(rawResp);
@@ -341,7 +423,7 @@ function gradeEssaysWithGemini(
     parsed.candidates[0].content.parts[0].text;
 
   if (!candidateText) {
-    throw new Error("AI không trả về nội dung chấm.");
+    throw new Error('AI không trả về nội dung chấm.');
   }
 
   const aiJson = JSON.parse(candidateText);
@@ -363,7 +445,7 @@ function gradeEssaysWithGemini(
       comment:
         found && found.comment
           ? String(found.comment).trim()
-          : "Chưa có nhận xét chi tiết cho câu này.",
+          : 'Chưa có nhận xét chi tiết cho câu này.'
     };
   });
 
@@ -372,31 +454,31 @@ function gradeEssaysWithGemini(
   const totalMaxRounded = roundScore(autoMaxScore + essayMaxScore);
 
   const feedbackLines = normalizedQuestions.map(function (item) {
-    return "Câu " + item.no + " (" + item.score + "/" + item.maxScore + "đ): " + item.comment;
+    return `Câu ${item.no} (${item.score}/${item.maxScore}đ): ${item.comment}`;
   });
   if (aiJson.summary) {
-    feedbackLines.push("Tổng kết: " + String(aiJson.summary).trim());
+    feedbackLines.push('Tổng kết: ' + String(aiJson.summary).trim());
   }
 
   return {
     enabled: true,
-    status: "ok",
+    status: 'ok',
     essayScore: essayScoreRounded,
     essayMaxScore: roundScore(essayMaxScore),
     totalScore: totalScoreRounded,
     totalMaxScore: totalMaxRounded,
-    feedback: feedbackLines.join("\n"),
-    questions: normalizedQuestions,
+    feedback: feedbackLines.join('\n'),
+    questions: normalizedQuestions
   };
 }
 
 function stripHtmlForPrompt(str, maxLen) {
-  return String(str || "")
-    .replace(/<br\s*\/?>/gi, "\n")
-    .replace(/<\/p>/gi, "\n")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/[ \t]+/g, " ")
-    .replace(/\n{3,}/g, "\n\n")
+  return String(str || '')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/p>/gi, '\n')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/[ \t]+/g, ' ')
+    .replace(/\n{3,}/g, '\n\n')
     .trim()
     .slice(0, maxLen || 2500);
 }
@@ -412,117 +494,326 @@ function roundScore(val) {
   return Math.round((Number(val) || 0) * 100) / 100;
 }
 
-function getOrCreateGradeSheet(ss, sheetName) {
-  let sheet = ss.getSheetByName(sheetName);
-  if (!sheet) {
-    sheet = ss.insertSheet(sheetName);
-    sheet.appendRow([
-      "Thời gian nộp",
-      "Mã bài nộp",
-      "Khối lớp",
-      "Mã đề",
-      "Tên đề",
-      "Học sinh",
-      "Thời gian làm (phút)",
-      "Điểm tự động",
-      "Điểm tối đa tự động",
-      "Điểm tối đa tự luận",
-      "Chi tiết đáp án",
-      "Bài tự luận (chữ)",
-      "Link ảnh bài làm",
-      "Điểm tự luận (AI/GV)",
-      "Nhận xét (AI/GV)",
-      "Tổng điểm",
-    ]);
-    sheet.setFrozenRows(1);
+function ensureExtraLogColumns(logSheet) {
+  if (logSheet.getLastColumn() < 12) {
+    logSheet.getRange(1, 12).setValue('Nhận xét (AI / GV)')
+      .setFontWeight('bold')
+      .setBackground('#1d4ed8')
+      .setFontColor('#ffffff')
+      .setVerticalAlignment('middle')
+      .setWrap(true);
+    logSheet.setColumnWidth(12, 320);
   }
-  return sheet;
+  if (logSheet.getLastColumn() < 13) {
+    logSheet.getRange(1, 13).setValue('Khối lớp')
+      .setFontWeight('bold')
+      .setBackground('#1d4ed8')
+      .setFontColor('#ffffff')
+      .setVerticalAlignment('middle')
+      .setWrap(true);
+    logSheet.setColumnWidth(13, 95);
+  }
 }
 
-function isDuplicateSubmission(sheet, submissionId) {
-  const lastRow = sheet.getLastRow();
-  if (lastRow <= 1) return false;
-  const startRow = Math.max(2, lastRow - 300);
-  const values = sheet.getRange(startRow, 2, lastRow - startRow + 1, 1).getValues();
-  for (let i = 0; i < values.length; i++) {
-    if (String(values[i][0]) === String(submissionId)) {
+/**
+ * Khởi tạo và định dạng 2 sheet: NhatKy_LamBai và TienDo_HocSinh.
+ * Giáo viên chạy hàm này 1 lần đầu tiên trong Apps Script Editor để cấp quyền và tạo bảng.
+ */
+function setupSheets() {
+  const sheetId = extractGoogleId(SPREADSHEET_ID);
+  const ss = SpreadsheetApp.openById(sheetId);
+
+  // --- 1. Sheet NhatKy_LamBai ---
+  let logSheet = ss.getSheetByName(SHEET_LOG);
+  if (!logSheet) {
+    logSheet = ss.insertSheet(SHEET_LOG);
+  }
+
+  const logHeaders = [
+    'Thời gian nộp',
+    'Tên học sinh',
+    'Mã đề',
+    'Thời gian làm (phút)',
+    'Điểm Trắc nghiệm',
+    'Chi tiết chọn từng câu',
+    'Bài làm Tự luận (Text)',
+    'Link ảnh bài giải Drive',
+    'Điểm Tự luận (GV chấm)',
+    'Tổng điểm',
+    'Submission ID',
+    'Nhận xét (AI / GV)',
+    'Khối lớp'
+  ];
+
+  logSheet.getRange(1, 1, 1, logHeaders.length).setValues([logHeaders]);
+  logSheet.setFrozenRows(1);
+  logSheet.getRange(1, 1, 1, logHeaders.length)
+    .setFontWeight('bold')
+    .setBackground('#1d4ed8')
+    .setFontColor('#ffffff')
+    .setVerticalAlignment('middle')
+    .setWrap(true);
+  logSheet.setRowHeight(1, 36);
+
+  const logWidths = [155, 180, 95, 110, 110, 260, 280, 260, 120, 100, 160, 320, 95];
+  logWidths.forEach(function (w, idx) {
+    logSheet.setColumnWidth(idx + 1, w);
+  });
+
+  // Bật wrap text cho các cột nội dung dài và ẩn cột K (Submission ID)
+  logSheet.getRange('F:H').setWrap(true);
+  logSheet.getRange('L:L').setWrap(true);
+  logSheet.hideColumns(11);
+
+  // --- 2. Sheet TienDo_HocSinh ---
+  let progressSheet = ss.getSheetByName(SHEET_PROGRESS);
+  if (!progressSheet) {
+    progressSheet = ss.insertSheet(SHEET_PROGRESS);
+  }
+
+  const progressBaseHeaders = [
+    'Tên học sinh',
+    'Số đề đã hoàn thành',
+    'Điểm TB Trắc nghiệm',
+    'Điểm TB Tổng'
+  ];
+
+  progressSheet.getRange(1, 1, 1, progressBaseHeaders.length).setValues([progressBaseHeaders]);
+  progressSheet.setFrozenRows(1);
+  progressSheet.setFrozenColumns(1);
+  progressSheet.getRange(1, 1, 1, Math.max(progressSheet.getLastColumn(), progressBaseHeaders.length))
+    .setFontWeight('bold')
+    .setBackground('#0f766e')
+    .setFontColor('#ffffff')
+    .setVerticalAlignment('middle')
+    .setWrap(true);
+  progressSheet.setRowHeight(1, 36);
+
+  progressSheet.setColumnWidth(1, 190);
+  progressSheet.setColumnWidth(2, 130);
+  progressSheet.setColumnWidth(3, 135);
+  progressSheet.setColumnWidth(4, 120);
+}
+
+/**
+ * Kiểm tra submissionId đã tồn tại ở cột K của NhatKy_LamBai chưa
+ */
+function isDuplicateSubmission(logSheet, submissionId) {
+  const lastRow = logSheet.getLastRow();
+  if (lastRow < 2) return false;
+
+  const idValues = logSheet.getRange(2, 11, lastRow - 1, 1).getValues();
+  for (let i = 0; i < idValues.length; i++) {
+    if (String(idValues[i][0]).trim() === submissionId) {
       return true;
     }
   }
   return false;
 }
 
-function saveSubmissionImages(payload, gradeNum) {
-  const links = [];
-  if (!Array.isArray(payload.images) || payload.images.length === 0) {
-    return links;
+/**
+ * Lưu mảng ảnh Base64 lên Google Drive và trả về danh sách link xem trực tiếp
+ */
+function saveEssayImagesToDrive(images, examId, studentName, fileTimeStamp) {
+  if (!Array.isArray(images) || images.length === 0) {
+    return [];
   }
+
   const driveFolderId = extractGoogleId(DRIVE_FOLDER_ID);
   if (!driveFolderId) {
-    throw new Error("Chưa cấu hình DRIVE_FOLDER_ID trong Code.gs để lưu ảnh bài làm.");
+    throw new Error('Chưa cấu hình DRIVE_FOLDER_ID trong Code.gs.');
   }
 
-  const rootFolder = DriveApp.getFolderById(driveFolderId);
-  const gradeFolder = getOrCreateSubFolder(rootFolder, "Lop_" + gradeNum);
-  const examFolder = getOrCreateSubFolder(
-    gradeFolder,
-    sanitizeFilePart(payload.examId || "khac"),
-  );
+  const folder = DriveApp.getFolderById(driveFolderId);
+  const slugName = toSlug(studentName);
+  const safeExam = toSlug(examId);
+  const links = [];
 
-  const safeStudent = sanitizeFilePart(payload.studentName || "hoc-sinh");
-  const shortId = String(payload.submissionId || "").slice(0, 8) || Date.now();
+  for (let i = 0; i < images.length; i++) {
+    const item = images[i];
+    if (!item || !item.dataUrl) continue;
 
-  payload.images.forEach(function (imgObj, idx) {
-    if (!imgObj || !imgObj.dataUrl) return;
-    const match = String(imgObj.dataUrl).match(
-      /^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/,
-    );
-    if (!match) return;
+    const match = String(item.dataUrl).match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
+    const mimeType = match ? match[1] : 'image/jpeg';
+    const base64Data = match ? match[2] : String(item.dataUrl).replace(/^data:image\/[a-zA-Z0-9+.-]+;base64,/, '');
+    if (!base64Data) continue;
 
-    const mimeType = match[1];
-    const base64Data = match[2];
+    const ext = mimeType.indexOf('png') !== -1 ? 'png' : 'jpg';
+    const questionNo = item.questionNo || 0;
+    const indexInQuestion = item.index || (i + 1);
+    const fileName = `${safeExam}_${slugName}_${fileTimeStamp}_cau${questionNo}_${indexInQuestion}.${ext}`;
+
     const bytes = Utilities.base64Decode(base64Data);
-    const ext = mimeType.indexOf("png") !== -1 ? "png" : "jpg";
-    const fileName =
-      safeStudent +
-      "_Cau" +
-      (imgObj.questionNo || idx + 1) +
-      "_" +
-      (imgObj.index || idx + 1) +
-      "_" +
-      shortId +
-      "." +
-      ext;
-
     const blob = Utilities.newBlob(bytes, mimeType, fileName);
-    const file = examFolder.createFile(blob);
-    links.push(file.getUrl());
-  });
+    const file = folder.createFile(blob);
+    try {
+      file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+    } catch (shareErr) {
+      console.warn('Không set được quyền chia sẻ link Drive:', shareErr);
+    }
+    links.push(`Câu ${questionNo} (ảnh ${indexInQuestion}): ${file.getUrl()}`);
+  }
 
   return links;
 }
 
-function getOrCreateSubFolder(parentFolder, folderName) {
-  const iter = parentFolder.getFoldersByName(folderName);
-  if (iter.hasNext()) {
-    return iter.next();
+/**
+ * Cập nhật sheet TienDo_HocSinh:
+ * - Nếu học sinh chưa có -> thêm dòng mới kèm đầy đủ công thức.
+ * - Nếu mã đề chưa có cột -> thêm cột mới và điền công thức MAXIFS cho mọi dòng học sinh.
+ */
+function updateProgressSheet(progressSheet, studentName, examId) {
+  let lastRow = progressSheet.getLastRow();
+  let lastCol = Math.max(progressSheet.getLastColumn(), 4);
+
+  // 1. Tìm hoặc thêm cột mã đề (từ cột E trở đi, tức cột 5)
+  const headerValues = progressSheet.getRange(1, 1, 1, lastCol).getValues()[0];
+  let examColIndex = -1;
+  for (let c = 4; c < headerValues.length; c++) {
+    if (String(headerValues[c]).trim().toLowerCase() === examId.toLowerCase()) {
+      examColIndex = c + 1;
+      break;
+    }
   }
-  return parentFolder.createFolder(folderName);
+
+  let addedNewExamCol = false;
+  if (examColIndex === -1) {
+    examColIndex = lastCol + 1;
+    lastCol = examColIndex;
+    addedNewExamCol = true;
+
+    const headerCell = progressSheet.getRange(1, examColIndex);
+    headerCell.setValue(examId)
+      .setFontWeight('bold')
+      .setBackground('#0f766e')
+      .setFontColor('#ffffff')
+      .setVerticalAlignment('middle')
+      .setHorizontalAlignment('center');
+    progressSheet.setColumnWidth(examColIndex, 95);
+  }
+
+  // 2. Tìm học sinh trong cột A (so khớp không phân biệt hoa thường, bỏ khoảng trắng thừa)
+  const targetKey = normalizeCompareKey(studentName);
+  let studentRowIndex = -1;
+
+  if (lastRow >= 2) {
+    const names = progressSheet.getRange(2, 1, lastRow - 1, 1).getValues();
+    for (let r = 0; r < names.length; r++) {
+      if (normalizeCompareKey(names[r][0]) === targetKey) {
+        studentRowIndex = r + 2;
+        break;
+      }
+    }
+  }
+
+  // Nếu là học sinh mới -> thêm dòng mới với đủ công thức từ cột B đến lastCol
+  if (studentRowIndex === -1) {
+    studentRowIndex = lastRow + 1;
+    lastRow = studentRowIndex;
+
+    const newRow = [
+      studentName,
+      buildCompletedCountFormula(studentRowIndex),
+      buildAvgMcqFormula(studentRowIndex),
+      buildAvgTotalFormula(studentRowIndex)
+    ];
+
+    for (let c = 5; c <= lastCol; c++) {
+      const colLetter = columnToLetter(c);
+      newRow.push(buildExamScoreFormula(studentRowIndex, colLetter));
+    }
+
+    progressSheet.getRange(studentRowIndex, 1, 1, newRow.length).setValues([newRow]);
+    progressSheet.getRange(studentRowIndex, 2).setNumberFormat('0');
+    progressSheet.getRange(studentRowIndex, 3, 1, lastCol - 2).setNumberFormat('0.00');
+  }
+
+  // 3. Nếu vừa thêm cột mã đề mới -> điền công thức MAXIFS cho toàn bộ học sinh hiện có
+  if (addedNewExamCol && lastRow >= 2) {
+    const colLetter = columnToLetter(examColIndex);
+    const formulas = [];
+    for (let r = 2; r <= lastRow; r++) {
+      formulas.push([buildExamScoreFormula(r, colLetter)]);
+    }
+    const colRange = progressSheet.getRange(2, examColIndex, formulas.length, 1);
+    colRange.setValues(formulas);
+    colRange.setNumberFormat('0.00');
+  }
 }
 
-function sanitizeFilePart(str) {
-  return String(str || "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/đ/g, "d")
-    .replace(/Đ/g, "D")
-    .replace(/[^a-zA-Z0-9_-]+/g, "_")
-    .replace(/^_+|_+$/g, "")
-    .slice(0, 40);
+function buildCompletedCountFormula(row) {
+  return `=IF($A${row}="","",IFERROR(COUNTA(UNIQUE(FILTER(${SHEET_LOG}!$C$2:$C, ${SHEET_LOG}!$B$2:$B=$A${row}))), 0))`;
 }
 
-function jsonResponse(obj) {
-  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(
-    ContentService.MimeType.JSON,
-  );
+function buildAvgMcqFormula(row) {
+  return `=IF($A${row}="","",IFERROR(AVERAGEIFS(${SHEET_LOG}!$E$2:$E, ${SHEET_LOG}!$B$2:$B, $A${row}), ""))`;
+}
+
+function buildAvgTotalFormula(row) {
+  return `=IF($A${row}="","",IFERROR(AVERAGEIFS(${SHEET_LOG}!$J$2:$J, ${SHEET_LOG}!$B$2:$B, $A${row}), ""))`;
+}
+
+function buildExamScoreFormula(row, colLetter) {
+  return `=IF($A${row}="","",IFERROR(MAXIFS(${SHEET_LOG}!$J:$J, ${SHEET_LOG}!$B:$B, $A${row}, ${SHEET_LOG}!$C:$C, ${colLetter}$1), ""))`;
+}
+
+/**
+ * Chống Formula Injection: thêm dấu nháy đơn nếu chuỗi bắt đầu bằng =, +, -, @
+ */
+function sanitizeForSheet(str) {
+  if (!str) return '';
+  if (/^[=+\-@]/.test(str)) {
+    return "'" + str;
+  }
+  return str;
+}
+
+/**
+ * Chuẩn hóa tên học sinh (loại bỏ khoảng trắng thừa, ký tự điều khiển)
+ */
+function normalizeName(str) {
+  return String(str || '')
+    .replace(/[\u0000-\u001F\u007F]/g, '')
+    .trim()
+    .replace(/\s+/g, ' ')
+    .slice(0, 50);
+}
+
+function normalizeCompareKey(str) {
+  return String(str || '').trim().replace(/\s+/g, ' ').toLowerCase();
+}
+
+/**
+ * Chuyển chuỗi tiếng Việt có dấu thành không dấu an toàn cho tên file Drive
+ */
+function toSlug(str) {
+  return String(str || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'D')
+    .replace(/[^a-zA-Z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .toLowerCase() || 'file';
+}
+
+/**
+ * Chuyển số cột (1 -> A, 5 -> E, 27 -> AA)
+ */
+function columnToLetter(column) {
+  let temp;
+  let letter = '';
+  let col = column;
+  while (col > 0) {
+    temp = (col - 1) % 26;
+    letter = String.fromCharCode(temp + 65) + letter;
+    col = (col - temp - 1) / 26;
+  }
+  return letter;
+}
+
+function createJsonResponse(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
 }
