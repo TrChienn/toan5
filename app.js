@@ -209,6 +209,8 @@ const Storage = {
   KEY_DRAFT_PREFIX: "toan_k12_draft_",
   KEY_PENDING: "toan_k12_pending_submissions",
   KEY_HISTORY: "toan_k12_history",
+  KEY_HISTORY_LOG: "toan_k12_history_log_v1",
+  MAX_HISTORY_LOGS: 50,
 
   getLastGrade() {
     try {
@@ -307,6 +309,61 @@ const Storage = {
         updatedAt: Date.now(),
       };
       localStorage.setItem(this.KEY_HISTORY, JSON.stringify(map));
+    } catch {
+      // Bỏ qua
+    }
+  },
+
+  getHistoryLogs() {
+    try {
+      const raw = localStorage.getItem(this.KEY_HISTORY_LOG);
+      const list = raw ? JSON.parse(raw) : [];
+      return Array.isArray(list) ? list : [];
+    } catch {
+      return [];
+    }
+  },
+
+  addHistoryLog(entry) {
+    try {
+      const list = this.getHistoryLogs().filter(
+        (item) => item && item.submissionId !== entry.submissionId,
+      );
+      list.unshift({
+        ...entry,
+        submittedAt: entry.submittedAt || Date.now(),
+      });
+      const trimmed = list.slice(0, this.MAX_HISTORY_LOGS);
+      localStorage.setItem(this.KEY_HISTORY_LOG, JSON.stringify(trimmed));
+    } catch {
+      // Bỏ qua
+    }
+  },
+
+  updateHistoryLog(submissionId, patch) {
+    if (!submissionId) return;
+    try {
+      const list = this.getHistoryLogs();
+      let changed = false;
+      const updated = list.map((item) => {
+        if (item && item.submissionId === submissionId) {
+          changed = true;
+          return { ...item, ...patch };
+        }
+        return item;
+      });
+      if (changed) {
+        localStorage.setItem(this.KEY_HISTORY_LOG, JSON.stringify(updated));
+      }
+    } catch {
+      // Bỏ qua
+    }
+  },
+
+  clearAllHistory() {
+    try {
+      localStorage.removeItem(this.KEY_HISTORY_LOG);
+      localStorage.removeItem(this.KEY_HISTORY);
     } catch {
       // Bỏ qua
     }
@@ -573,34 +630,49 @@ const Timer = {
   endTime: 0,
   intervalId: null,
   warnedFiveMin: false,
+  isPaused: false,
+  isUntimed: false,
+  pausedRemainingMs: 0,
+  pausedElapsedMs: 0,
+  onTick: null,
   onExpire: null,
+
+  _runTick() {
+    if (this.isPaused || this.isUntimed) return;
+    const remainingMs = Math.max(0, this.endTime - Date.now());
+    const remainingSec = Math.ceil(remainingMs / 1000);
+    const isWarning = remainingSec <= CONFIG.TIMER_WARNING_SEC;
+    if (typeof this.onTick === "function") {
+      this.onTick(remainingSec, isWarning, !this.warnedFiveMin && isWarning);
+    }
+    if (isWarning) {
+      this.warnedFiveMin = true;
+    }
+
+    if (remainingMs <= 0) {
+      this.stop();
+      if (typeof this.onExpire === "function") {
+        this.onExpire();
+      }
+    }
+  },
 
   start(startTimeMs, durationMin, onTick, onExpire) {
     this.stop();
     this.startTime = startTimeMs;
     this.endTime = startTimeMs + durationMin * 60 * 1000;
     this.warnedFiveMin = false;
+    this.isPaused = false;
+    this.isUntimed = false;
+    this.pausedRemainingMs = 0;
+    this.pausedElapsedMs = 0;
+    this.onTick = onTick;
     this.onExpire = onExpire;
 
-    const tick = () => {
-      const remainingMs = Math.max(0, this.endTime - Date.now());
-      const remainingSec = Math.ceil(remainingMs / 1000);
-      const isWarning = remainingSec <= CONFIG.TIMER_WARNING_SEC;
-      onTick(remainingSec, isWarning, !this.warnedFiveMin && isWarning);
-      if (isWarning) {
-        this.warnedFiveMin = true;
-      }
-
-      if (remainingMs <= 0) {
-        this.stop();
-        if (typeof this.onExpire === "function") {
-          this.onExpire();
-        }
-      }
-    };
-
-    tick();
-    this.intervalId = setInterval(tick, CONFIG.TIMER_TICK_MS);
+    this._runTick();
+    if (!this.isPaused && this.endTime > Date.now()) {
+      this.intervalId = setInterval(() => this._runTick(), CONFIG.TIMER_TICK_MS);
+    }
   },
 
   startUntimed(startTimeMs) {
@@ -608,7 +680,38 @@ const Timer = {
     this.startTime = startTimeMs;
     this.endTime = 0;
     this.warnedFiveMin = false;
+    this.isPaused = false;
+    this.isUntimed = true;
+    this.pausedRemainingMs = 0;
+    this.pausedElapsedMs = 0;
+    this.onTick = null;
     this.onExpire = null;
+  },
+
+  pause() {
+    if (this.isUntimed || this.isPaused || !this.startTime) return false;
+    const now = Date.now();
+    this.pausedElapsedMs = Math.max(0, Math.min(now, this.endTime) - this.startTime);
+    this.pausedRemainingMs = Math.max(0, this.endTime - now);
+    this.isPaused = true;
+    if (this.intervalId) {
+      clearInterval(this.intervalId);
+      this.intervalId = null;
+    }
+    return true;
+  },
+
+  resume() {
+    if (this.isUntimed || !this.isPaused) return false;
+    const now = Date.now();
+    this.startTime = now - this.pausedElapsedMs;
+    this.endTime = now + this.pausedRemainingMs;
+    this.isPaused = false;
+    this._runTick();
+    if (!this.isPaused && this.endTime > Date.now()) {
+      this.intervalId = setInterval(() => this._runTick(), CONFIG.TIMER_TICK_MS);
+    }
+    return true;
   },
 
   stop() {
@@ -616,12 +719,19 @@ const Timer = {
       clearInterval(this.intervalId);
       this.intervalId = null;
     }
+    this.isPaused = false;
   },
 
   getElapsedMinutes() {
     if (!this.startTime) return 0;
-    const endRef = this.endTime > 0 ? Math.min(Date.now(), this.endTime) : Date.now();
-    const elapsedMs = Math.max(0, endRef - this.startTime);
+    let elapsedMs = 0;
+    if (this.isPaused) {
+      elapsedMs = this.pausedElapsedMs;
+    } else if (this.isUntimed || this.endTime <= 0) {
+      elapsedMs = Math.max(0, Date.now() - this.startTime);
+    } else {
+      elapsedMs = Math.max(0, Math.min(Date.now(), this.endTime) - this.startTime);
+    }
     return Math.round((elapsedMs / 60000) * 10) / 10;
   },
 
@@ -1037,14 +1147,22 @@ const UI = {
       "exam-list-status",
       "exam-list",
       "btn-start-exam",
+      "history-card",
+      "history-filter-grade",
+      "btn-clear-history",
+      "history-empty",
+      "history-list",
       "exam-title-heading",
       "exam-student-label",
       "timer-box",
       "timer-display",
+      "btn-toggle-timer",
+      "btn-cancel-exam-top",
       "timer-sr-alert",
       "question-nav-list",
       "draft-photo-notice",
       "questions-container",
+      "btn-cancel-exam",
       "btn-open-submit",
       "result-heading",
       "result-meta",
@@ -1091,6 +1209,21 @@ const UI = {
     });
     this.els["btn-start-exam"].addEventListener("click", () =>
       this.handleStartClick(),
+    );
+    this.els["history-filter-grade"].addEventListener("change", () =>
+      this.renderHistorySection(),
+    );
+    this.els["btn-clear-history"].addEventListener("click", () =>
+      this.handleClearHistory(),
+    );
+    this.els["btn-toggle-timer"].addEventListener("click", () =>
+      this.handleToggleTimer(),
+    );
+    this.els["btn-cancel-exam-top"].addEventListener("click", () =>
+      this.handleCancelExamClick(),
+    );
+    this.els["btn-cancel-exam"].addEventListener("click", () =>
+      this.handleCancelExamClick(),
     );
     this.els["btn-open-submit"].addEventListener("click", () =>
       this.handleManualSubmitClick(),
@@ -1140,6 +1273,9 @@ const UI = {
           '<div class="status-box error">Chưa có khối lớp nào được kích hoạt trong data/grades.json.</div>';
         return;
       }
+
+      this.populateHistoryGradeFilter(enabledGrades);
+      this.renderHistorySection();
 
       // Ưu tiên ?lop=X trên URL -> lớp gần nhất trong localStorage -> lớp đầu tiên đang bật
       const urlParams = new URLSearchParams(window.location.search);
@@ -1666,7 +1802,18 @@ const UI = {
         );
 
         if (wantResume) {
-          startTime = existingDraft.startTime;
+          if (
+            !exam.disable_timer &&
+            exam.duration > 0 &&
+            existingDraft.isPaused &&
+            Number(existingDraft.pausedRemainingMs) > 0
+          ) {
+            const totalMs = exam.duration * 60 * 1000;
+            const elapsedMs = Math.max(0, totalMs - Number(existingDraft.pausedRemainingMs));
+            startTime = Date.now() - elapsedMs;
+          } else {
+            startTime = existingDraft.startTime;
+          }
           initialAnswers = existingDraft.answers || {};
           resumedFromDraft = true;
         } else {
@@ -1726,7 +1873,9 @@ const UI = {
 
     const timerDisabled = Boolean(exam.disable_timer || exam.duration <= 0);
     this.els["timer-box"].classList.toggle("hidden", timerDisabled);
-    this.els["timer-box"].classList.remove("warning");
+    this.els["timer-box"].classList.remove("warning", "is-paused");
+    this.els["btn-toggle-timer"].classList.toggle("hidden", timerDisabled);
+    this.els["btn-toggle-timer"].textContent = "⏸ Dừng giờ";
     this.els["timer-sr-alert"].textContent = "";
 
     if (timerDisabled) {
@@ -2200,11 +2349,59 @@ const UI = {
         grade: this.state.currentExam.grade,
         examId: this.state.currentExam.id,
         studentName: this.state.studentName,
-        startTime: this.state.startTime,
+        startTime: Timer.startTime || this.state.startTime,
+        isPaused: Timer.isPaused,
+        pausedRemainingMs: Timer.isPaused ? Timer.pausedRemainingMs : 0,
         answers: answersWithoutImages,
         updatedAt: Date.now(),
       },
     );
+  },
+
+  handleToggleTimer() {
+    if (!this.state.isExamActive || this.state.isSubmitting || Timer.isUntimed) {
+      return;
+    }
+
+    if (!Timer.isPaused) {
+      if (Timer.pause()) {
+        const remSec = Math.ceil(Timer.pausedRemainingMs / 1000);
+        this.els["timer-display"].textContent = `${Timer.formatMMSS(remSec)} (Dừng)`;
+        this.els["timer-box"].classList.add("is-paused");
+        this.els["timer-box"].classList.remove("warning");
+        this.els["btn-toggle-timer"].textContent = "▶ Tiếp tục";
+        this.els["timer-sr-alert"].textContent = "Đã tạm dừng đồng hồ.";
+        this.persistDraft();
+      }
+    } else if (Timer.resume()) {
+      this.state.startTime = Timer.startTime;
+      this.els["timer-box"].classList.remove("is-paused");
+      this.els["btn-toggle-timer"].textContent = "⏸ Dừng giờ";
+      this.els["timer-sr-alert"].textContent = "Đã tiếp tục đếm thời gian.";
+      this.persistDraft();
+    }
+  },
+
+  async handleCancelExamClick() {
+    if (this.state.isSubmitting || !this.state.currentExam) return;
+
+    const confirmed = await this.openModal(
+      "Hủy không làm bài này nữa?",
+      "Bài sẽ KHÔNG được nộp, không gọi AI chấm điểm và bản nháp hiện tại sẽ bị xóa để quay về trang chọn đề.",
+      "Hủy bài làm",
+      "Làm tiếp",
+    );
+    if (!confirmed) return;
+
+    Timer.stop();
+    Storage.clearDraft(
+      this.state.currentExam.grade,
+      this.state.currentExam.id,
+      this.state.studentName,
+    );
+    this.state.currentExam = null;
+    this.state.answers = {};
+    this.goHome();
   },
 
   async handleManualSubmitClick() {
@@ -2341,6 +2538,20 @@ const UI = {
         studentName: this.state.studentName,
       },
     );
+    Storage.addHistoryLog({
+      submissionId: payload.submissionId,
+      submittedAt: Date.now(),
+      grade: payload.grade,
+      studentName: payload.studentName,
+      examId: payload.examId,
+      examTitle: payload.examTitle,
+      durationUsedMin,
+      autoScore: graded.autoScore,
+      autoMaxScore: graded.autoMaxScore,
+      essayMaxScore: graded.essayMaxScore,
+      aiStatus: graded.essayMaxScore > 0 ? "pending" : "none",
+      syncStatus: "Đang gửi...",
+    });
     this.state.lastSubmittedPayload = payload;
     this.state.lastGradedResult = graded;
 
@@ -2601,10 +2812,29 @@ const UI = {
 
       Storage.removePendingSubmission(payload.submissionId);
       this.refreshPendingBanner();
-      this.applyAiGradingResult(result && result.aiGrading, payload);
+      const aiGrading = result && result.aiGrading;
+      this.applyAiGradingResult(aiGrading, payload);
+
+      if (aiGrading && aiGrading.status === "ok") {
+        Storage.updateHistoryLog(payload.submissionId, {
+          syncStatus: "Đã lưu",
+          aiStatus: "ok",
+          aiEssayScore: aiGrading.essayScore,
+          aiTotalScore: aiGrading.totalScore,
+          aiTotalMaxScore: aiGrading.totalMaxScore,
+          aiFeedback: aiGrading.feedback || "",
+        });
+      } else {
+        Storage.updateHistoryLog(payload.submissionId, {
+          syncStatus: "Đã lưu",
+          aiStatus: aiGrading && aiGrading.status ? aiGrading.status : "none",
+          aiError: aiGrading && aiGrading.error ? aiGrading.error : "",
+        });
+      }
+      this.renderHistorySection();
 
       box.className = "sync-status sync-ok";
-      if (result && result.aiGrading && result.aiGrading.status === "ok") {
+      if (aiGrading && aiGrading.status === "ok") {
         textEl.textContent =
           "✅ Đã lưu kết quả và chấm gợi ý phần tự luận thành công!";
       } else {
@@ -2613,6 +2843,10 @@ const UI = {
       resendBtn.classList.add("hidden");
     } catch (err) {
       const saveInfo = Storage.savePendingSubmission(payload);
+      Storage.updateHistoryLog(payload.submissionId, {
+        syncStatus: "Chờ gửi lại",
+      });
+      this.renderHistorySection();
       this.refreshPendingBanner();
       box.className = "sync-status sync-warn";
       textEl.textContent = saveInfo.savedWithImages
@@ -2650,8 +2884,17 @@ const UI = {
 
     for (const payload of pending) {
       try {
-        await Api.postOnce(payload);
+        const res = await Api.postOnce(payload);
         Storage.removePendingSubmission(payload.submissionId);
+        const ai = res && res.aiGrading;
+        Storage.updateHistoryLog(payload.submissionId, {
+          syncStatus: "Đã lưu",
+          aiStatus: ai && ai.status ? ai.status : "none",
+          aiEssayScore: ai && ai.status === "ok" ? ai.essayScore : undefined,
+          aiTotalScore: ai && ai.status === "ok" ? ai.totalScore : undefined,
+          aiTotalMaxScore: ai && ai.status === "ok" ? ai.totalMaxScore : undefined,
+          aiFeedback: ai && ai.status === "ok" ? ai.feedback || "" : undefined,
+        });
       } catch {
         // Giữ lại trong hàng đợi
       }
@@ -2660,11 +2903,155 @@ const UI = {
     btn.disabled = false;
     btn.textContent = "Gửi lại ngay";
     this.refreshPendingBanner();
+    this.renderHistorySection();
 
     if (manualTrigger && Storage.getPendingSubmissions().length > 0) {
       this.els["pending-text"].textContent =
         "Vẫn chưa gửi được bài. Vui lòng kiểm tra kết nối mạng và thử lại.";
     }
+  },
+
+  populateHistoryGradeFilter(enabledGrades) {
+    const select = this.els["history-filter-grade"];
+    if (!select) return;
+    const prev = select.value;
+    select.innerHTML = "";
+    const allOpt = document.createElement("option");
+    allOpt.value = "";
+    allOpt.textContent = "Tất cả khối lớp";
+    select.appendChild(allOpt);
+
+    enabledGrades.forEach((g) => {
+      const opt = document.createElement("option");
+      opt.value = String(g.grade);
+      opt.textContent = g.name;
+      select.appendChild(opt);
+    });
+    select.value = prev;
+  },
+
+  formatHistoryTimestamp(ts) {
+    if (!ts) return "";
+    const d = new Date(ts);
+    if (Number.isNaN(d.getTime())) return "";
+    const dd = String(d.getDate()).padStart(2, "0");
+    const mm = String(d.getMonth() + 1).padStart(2, "0");
+    const yyyy = d.getFullYear();
+    const hh = String(d.getHours()).padStart(2, "0");
+    const min = String(d.getMinutes()).padStart(2, "0");
+    return `${dd}/${mm}/${yyyy} ${hh}:${min}`;
+  },
+
+  renderHistorySection() {
+    const listEl = this.els["history-list"];
+    const emptyEl = this.els["history-empty"];
+    const filterEl = this.els["history-filter-grade"];
+    const clearBtn = this.els["btn-clear-history"];
+    if (!listEl || !emptyEl) return;
+
+    const allLogs = Storage.getHistoryLogs();
+    const gradeFilter = filterEl ? filterEl.value : "";
+    const logs = gradeFilter
+      ? allLogs.filter((item) => String(item.grade) === gradeFilter)
+      : allLogs;
+
+    if (clearBtn) {
+      clearBtn.classList.toggle("hidden", allLogs.length === 0);
+    }
+
+    listEl.innerHTML = "";
+    if (logs.length === 0) {
+      emptyEl.textContent =
+        allLogs.length === 0
+          ? "Chưa có lịch sử làm bài nào trên thiết bị này."
+          : "Chưa có lịch sử làm bài cho khối lớp đang chọn.";
+      emptyEl.classList.remove("hidden");
+      return;
+    }
+
+    emptyEl.classList.add("hidden");
+
+    logs.forEach((item) => {
+      const row = document.createElement("article");
+      row.className = "history-item";
+
+      const top = document.createElement("div");
+      top.className = "history-item-top";
+
+      const title = document.createElement("div");
+      title.className = "history-item-title";
+      title.textContent = `${item.examTitle || item.examId}`;
+
+      const scoreEl = document.createElement("div");
+      scoreEl.className = "history-item-score";
+      if (item.aiStatus === "ok" && item.aiTotalScore !== undefined) {
+        scoreEl.textContent = `${Utils.formatPoints(item.aiTotalScore)} / ${Utils.formatPoints(item.aiTotalMaxScore)} đ`;
+      } else {
+        scoreEl.textContent = `${Utils.formatPoints(item.autoScore)} / ${Utils.formatPoints(item.autoMaxScore)} đ`;
+      }
+
+      top.appendChild(title);
+      top.appendChild(scoreEl);
+      row.appendChild(top);
+
+      const meta = document.createElement("div");
+      meta.className = "history-item-meta";
+      const metaParts = [
+        item.grade ? `Lớp ${item.grade}` : "",
+        item.studentName || "",
+        this.formatHistoryTimestamp(item.submittedAt),
+        `⏱ ${item.durationUsedMin || 0} phút`,
+        item.syncStatus ? `• ${item.syncStatus}` : "",
+      ].filter(Boolean);
+      meta.textContent = metaParts.join(" • ");
+      row.appendChild(meta);
+
+      if (Number(item.essayMaxScore) > 0) {
+        const sub = document.createElement("div");
+        sub.className = "history-item-sub";
+        if (item.aiStatus === "ok" && item.aiEssayScore !== undefined) {
+          sub.textContent = `Tự động: ${Utils.formatPoints(item.autoScore)}/${Utils.formatPoints(item.autoMaxScore)} đ • Tự luận (AI gợi ý): ${Utils.formatPoints(item.aiEssayScore)}/${Utils.formatPoints(item.essayMaxScore)} đ`;
+        } else if (item.aiStatus === "error") {
+          sub.textContent = `Tự động: ${Utils.formatPoints(item.autoScore)}/${Utils.formatPoints(item.autoMaxScore)} đ • Tự luận (${Utils.formatPoints(item.essayMaxScore)} đ): GV chấm`;
+        } else {
+          sub.textContent = `Tự động: ${Utils.formatPoints(item.autoScore)}/${Utils.formatPoints(item.autoMaxScore)} đ • Tự luận: ${Utils.formatPoints(item.essayMaxScore)} đ`;
+        }
+        row.appendChild(sub);
+      }
+
+      if (item.aiStatus === "ok" && item.aiFeedback) {
+        const details = document.createElement("details");
+        details.className = "history-ai-details";
+        const summary = document.createElement("summary");
+        summary.textContent = "Xem nhận xét chấm tự luận (AI gợi ý)";
+        const body = document.createElement("div");
+        body.className = "history-ai-body";
+        body.textContent = item.aiFeedback;
+        details.appendChild(summary);
+        details.appendChild(body);
+        row.appendChild(details);
+      }
+
+      listEl.appendChild(row);
+    });
+
+    Utils.renderMath(listEl);
+  },
+
+  async handleClearHistory() {
+    const allLogs = Storage.getHistoryLogs();
+    if (allLogs.length === 0) return;
+    const confirmed = await this.openModal(
+      "Xóa lịch sử làm bài?",
+      "Thao tác này chỉ xóa lịch sử lưu tạm trên trình duyệt này (dữ liệu đã nộp trên Google Sheet vẫn được giữ nguyên).",
+      "Xóa lịch sử",
+      "Giữ lại",
+    );
+    if (!confirmed) return;
+
+    Storage.clearAllHistory();
+    this.renderHistorySection();
+    this.applyExamFilters();
   },
 
   goHome() {
@@ -2673,6 +3060,7 @@ const UI = {
     this.state.isSubmitting = false;
     this.showScreen("screen-home");
     this.refreshPendingBanner();
+    this.renderHistorySection();
     // Cập nhật lại badge "Đã làm" trên danh sách đề
     this.applyExamFilters();
   },

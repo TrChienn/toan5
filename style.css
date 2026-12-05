@@ -452,6 +452,17 @@ body {
   border-color: var(--primary);
 }
 
+.btn-danger-outline {
+  background-color: #ffffff;
+  color: var(--danger);
+  border-color: #fca5a5;
+}
+
+.btn-danger-outline:hover:not(:disabled) {
+  background-color: var(--danger-soft);
+  border-color: var(--danger);
+}
+
 .btn-ghost {
   background-color: var(--bg-soft);
   color: var(--primary);
@@ -569,10 +580,18 @@ body {
 
 .exam-bar-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
   margin-bottom: 10px;
+}
+
+.exam-bar-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
 }
 
 .exam-bar-title {
@@ -595,12 +614,17 @@ body {
   background: var(--primary-soft);
   color: var(--primary);
   font-weight: 800;
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   font-variant-numeric: tabular-nums;
-  padding: 8px 12px;
+  padding: 7px 11px;
   border-radius: var(--radius-sm);
   white-space: nowrap;
   flex-shrink: 0;
+}
+
+.timer-box.is-paused {
+  background: #fef3c7;
+  color: #92400e;
 }
 
 .timer-box.warning {
@@ -1242,8 +1266,102 @@ body {
   gap: 10px;
 }
 
+/* === CHÂN TRANG NỘP BÀI & LỊCH SỬ LÀM BÀI === */
+.submit-footer {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.history-card {
+  margin-top: 18px;
+}
+
+.history-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.history-header-actions .form-control-sm {
+  width: auto;
+  min-width: 150px;
+}
+
+.history-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.history-item {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  background: #ffffff;
+}
+
+.history-item-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.history-item-title {
+  font-weight: 700;
+  color: var(--text-main);
+  font-size: 0.98rem;
+}
+
+.history-item-score {
+  font-weight: 800;
+  color: var(--primary);
+  font-size: 0.98rem;
+  white-space: nowrap;
+}
+
+.history-item-meta {
+  margin-top: 4px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.history-item-sub {
+  margin-top: 6px;
+  font-size: 0.88rem;
+  color: var(--text-main);
+}
+
+.history-ai-details {
+  margin-top: 8px;
+  font-size: 0.88rem;
+  background: #eef6ff;
+  border-left: 3px solid #2563eb;
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  color: #1e3a8a;
+}
+
+.history-ai-details summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.history-ai-body {
+  margin-top: 6px;
+  white-space: pre-line;
+}
+
 /* === RESPONSIVE TABLET & DESKTOP === */
 @media (min-width: 600px) {
+  .submit-footer {
+    grid-template-columns: 1fr 2fr;
+  }
+
   .grade-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }

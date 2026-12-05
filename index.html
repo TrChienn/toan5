@@ -193,6 +193,33 @@
             Bắt đầu làm bài
           </button>
         </div>
+
+        <!-- Lịch sử làm bài gần đây -->
+        <div id="history-card" class="card history-card">
+          <div class="card-header-row">
+            <h3 class="card-title">4. Lịch sử làm bài</h3>
+            <div class="history-header-actions">
+              <select
+                id="history-filter-grade"
+                class="form-control form-control-sm"
+                aria-label="Lọc lịch sử theo khối lớp"
+              >
+                <option value="">Tất cả khối lớp</option>
+              </select>
+              <button
+                type="button"
+                id="btn-clear-history"
+                class="btn btn-ghost btn-sm"
+              >
+                Xóa lịch sử
+              </button>
+            </div>
+          </div>
+          <div id="history-empty" class="status-box">
+            Chưa có lịch sử làm bài nào trên thiết bị này.
+          </div>
+          <div id="history-list" class="history-list"></div>
+        </div>
       </section>
 
       <!-- ==================== MÀN HÌNH 2: LÀM BÀI ==================== -->
@@ -208,14 +235,32 @@
               <h2 id="exam-title-heading" class="exam-bar-title">Đề ôn tập</h2>
               <p id="exam-student-label" class="exam-bar-student"></p>
             </div>
-            <div
-              id="timer-box"
-              class="timer-box"
-              aria-live="off"
-              aria-label="Thời gian còn lại"
-            >
-              <span class="timer-icon" aria-hidden="true">⏱</span>
-              <span id="timer-display">45:00</span>
+            <div class="exam-bar-controls">
+              <div
+                id="timer-box"
+                class="timer-box"
+                aria-live="off"
+                aria-label="Thời gian còn lại"
+              >
+                <span class="timer-icon" aria-hidden="true">⏱</span>
+                <span id="timer-display">45:00</span>
+              </div>
+              <button
+                type="button"
+                id="btn-toggle-timer"
+                class="btn btn-outline btn-sm"
+                title="Tạm dừng hoặc tiếp tục đồng hồ"
+              >
+                ⏸ Dừng giờ
+              </button>
+              <button
+                type="button"
+                id="btn-cancel-exam-top"
+                class="btn btn-danger-outline btn-sm"
+                title="Hủy bài làm và quay về trang chọn đề"
+              >
+                ✕ Hủy bài
+              </button>
             </div>
           </div>
           <div
@@ -244,8 +289,15 @@
         <div class="submit-footer">
           <button
             type="button"
+            id="btn-cancel-exam"
+            class="btn btn-danger-outline btn-lg"
+          >
+            Hủy không làm nữa
+          </button>
+          <button
+            type="button"
             id="btn-open-submit"
-            class="btn btn-success btn-lg btn-block"
+            class="btn btn-success btn-lg"
           >
             Nộp bài
           </button>
