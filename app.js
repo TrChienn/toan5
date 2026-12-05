@@ -124,6 +124,7 @@ const Utils = {
       "DIV",
       "SPAN",
       "CODE",
+      "PRE",
     ]);
     const template = document.createElement("template");
     template.innerHTML = String(htmlStr || "").replace(/\n/g, "<br>");
@@ -405,13 +406,18 @@ const ExamLoader = {
       );
     }
     return data.exams
-      .map((item) => ({
-        ...item,
-        duration:
-          Number(item.duration) > 0
-            ? Number(item.duration)
-            : CONFIG.DEFAULT_DURATION_MIN,
-      }))
+      .map((item) => {
+        const isDisabled = Boolean(item.disable_timer) || Number(item.duration) === 0;
+        return {
+          ...item,
+          disable_timer: isDisabled,
+          duration: isDisabled
+            ? 0
+            : Number(item.duration) > 0
+              ? Number(item.duration)
+              : CONFIG.DEFAULT_DURATION_MIN,
+        };
+      })
       .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
   },
 
@@ -597,6 +603,14 @@ const Timer = {
     this.intervalId = setInterval(tick, CONFIG.TIMER_TICK_MS);
   },
 
+  startUntimed(startTimeMs) {
+    this.stop();
+    this.startTime = startTimeMs;
+    this.endTime = 0;
+    this.warnedFiveMin = false;
+    this.onExpire = null;
+  },
+
   stop() {
     if (this.intervalId) {
       clearInterval(this.intervalId);
@@ -606,10 +620,8 @@ const Timer = {
 
   getElapsedMinutes() {
     if (!this.startTime) return 0;
-    const elapsedMs = Math.max(
-      0,
-      Math.min(Date.now(), this.endTime) - this.startTime,
-    );
+    const endRef = this.endTime > 0 ? Math.min(Date.now(), this.endTime) : Date.now();
+    const elapsedMs = Math.max(0, endRef - this.startTime);
     return Math.round((elapsedMs / 60000) * 10) / 10;
   },
 
@@ -1556,9 +1568,13 @@ const UI = {
 
       const metaEl = document.createElement("div");
       metaEl.className = "exam-card-meta";
+      const durationText =
+        exam.disable_timer || exam.duration === 0
+          ? "⏱ Không giới hạn thời gian"
+          : `⏱ ${exam.duration} phút`;
       const metaParts = [
         exam.date ? `📅 ${Utils.formatDateVN(exam.date)}` : "",
-        `⏱ ${exam.duration} phút`,
+        durationText,
         exam.topic ? `📘 ${exam.topic}` : "",
       ].filter(Boolean);
       metaEl.textContent = metaParts.join("  •  ");
@@ -1615,8 +1631,14 @@ const UI = {
 
     try {
       const exam = await ExamLoader.loadExam(examMeta.file);
-      exam.duration =
-        Number(exam.duration) > 0
+      const isTimerDisabled =
+        Boolean(exam.disable_timer || examMeta.disable_timer) ||
+        Number(exam.duration) === 0 ||
+        Number(examMeta.duration) === 0;
+      exam.disable_timer = isTimerDisabled;
+      exam.duration = isTimerDisabled
+        ? 0
+        : Number(exam.duration) > 0
           ? Number(exam.duration)
           : Number(examMeta.duration) > 0
             ? Number(examMeta.duration)
@@ -1702,22 +1724,31 @@ const UI = {
     this.showScreen("screen-exam");
     this.persistDraft();
 
-    Timer.start(
-      startTime,
-      exam.duration,
-      (remainingSec, isWarning, justEnteredWarning) => {
-        this.els["timer-display"].textContent = Timer.formatMMSS(remainingSec);
-        this.els["timer-box"].classList.toggle("warning", isWarning);
-        if (justEnteredWarning) {
-          this.els["timer-sr-alert"].textContent = "Còn dưới 5 phút làm bài.";
-        }
-      },
-      () => {
-        if (this.state.isExamActive && !this.state.isSubmitting) {
-          this.submitExam(true);
-        }
-      },
-    );
+    const timerDisabled = Boolean(exam.disable_timer || exam.duration <= 0);
+    this.els["timer-box"].classList.toggle("hidden", timerDisabled);
+    this.els["timer-box"].classList.remove("warning");
+    this.els["timer-sr-alert"].textContent = "";
+
+    if (timerDisabled) {
+      Timer.startUntimed(startTime);
+    } else {
+      Timer.start(
+        startTime,
+        exam.duration,
+        (remainingSec, isWarning, justEnteredWarning) => {
+          this.els["timer-display"].textContent = Timer.formatMMSS(remainingSec);
+          this.els["timer-box"].classList.toggle("warning", isWarning);
+          if (justEnteredWarning) {
+            this.els["timer-sr-alert"].textContent = "Còn dưới 5 phút làm bài.";
+          }
+        },
+        () => {
+          if (this.state.isExamActive && !this.state.isSubmitting) {
+            this.submitExam(true);
+          }
+        },
+      );
+    }
   },
 
   appendQuestionFigure(parentEl, q) {
@@ -1920,7 +1951,7 @@ const UI = {
     const input = document.createElement("input");
     input.type = "text";
     input.className = "short-answer-input";
-    input.maxLength = 40;
+    input.maxLength = 120;
     input.autocomplete = "off";
     input.placeholder = q.placeholder || "Nhập kết quả (ví dụ: 12 hoặc -3/4)";
     input.value =

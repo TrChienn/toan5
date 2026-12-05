@@ -1,14 +1,14 @@
 {
   "exams": [
     {
-      "id": "lop7-de-1",
-      "title": "Đề ôn tập Toán 7 - Số hữu tỉ, Tỉ lệ thức & Đường thẳng song song",
-      "date": "2026-12-04",
-      "duration": 45,
-      "book": "Kết nối tri thức",
+      "id": "tin-hoc-7-hk1-html-css",
+      "title": "Bộ đề ôn tập tổng hợp cuối HK I – Tin học 7 (HTML & CSS)",
+      "date": "2026-12-05",
+      "duration": 0,
+      "disable_timer": true,
       "term": "Học kỳ 1",
-      "topic": "Số hữu tỉ & Hình học 7",
-      "file": "data/lop-7/de-1.json"
+      "topic": "Tin học 7: Thiết kế Web HTML & CSS",
+      "file": "data/lop-7/tin-hoc-7.json"
     },
     {
       "id": "lop7-de-2",

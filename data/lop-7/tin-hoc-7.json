@@ -1,0 +1,875 @@
+{
+  "id": "tin-hoc-7-hk1-html-css",
+  "grade": 7,
+  "title": "Bộ đề ôn tập tổng hợp cuối HK I – Tin học 7 (HTML & CSS)",
+  "duration": 0,
+  "disable_timer": true,
+  "total_points": 10,
+  "questions": [
+    {
+      "no": 1,
+      "type": "mcq",
+      "points": 0.1,
+      "question": "<b>[Phần I – A. HTML]</b> Khai báo chuẩn ở dòng đầu tiên của một tài liệu HTML5 để trình duyệt nhận diện đúng định dạng là khai báo nào sau đây?",
+      "options": {
+        "A": "<code>&lt;doctype html&gt;</code>",
+        "B": "<code>&lt;!DOCTYPE html&gt;</code>",
+        "C": "<code>&lt;html version=\"5\"&gt;</code>",
+        "D": "<code>&lt;!HTML5&gt;</code>"
+      },
+      "answer": "B",
+      "explanation": "Khai báo chuẩn đầu tệp HTML5 là <code>&lt;!DOCTYPE html&gt;</code>."
+    },
+    {
+      "no": 2,
+      "type": "mcq",
+      "points": 0.1,
+      "question": "<b>[Phần I – A. HTML]</b> Thẻ HTML nào sau đây dùng để đặt tiêu đề hiển thị trên thanh tab của trình duyệt web?",
+      "options": {
+        "A": "<code>&lt;head&gt;</code>",
+        "B": "<code>&lt;header&gt;</code>",
+        "C": "<code>&lt;title&gt;</code>",
+        "D": "<code>&lt;h1&gt;</code>"
+      },
+      "answer": "C",
+      "explanation": "Thẻ <code>&lt;title&gt;</code> nằm trong <code>&lt;head&gt;</code> dùng để đặt tiêu đề hiển thị trên thanh tab trình duyệt."
+    },
+    {
+      "no": 3,
+      "type": "mcq",
+      "points": 0.1,
+      "question": "<b>[Phần I – A. HTML]</b> Thẻ nào sau đây thuộc nhóm thẻ đơn (không có thẻ đóng đi kèm)?",
+      "options": {
+        "A": "<code>&lt;p&gt;</code>",
+        "B": "<code>&lt;div&gt;</code>",
+        "C": "<code>&lt;hr&gt;</code>",
+        "D": "<code>&lt;span&gt;</code>"
+      },
+      "answer": "C",
+      "explanation": "<code>&lt;hr&gt;</code> là thẻ đơn tạo đường kẻ ngang, không cần thẻ đóng."
+    },
+    {
+      "no": 4,
+      "type": "mcq",
+      "points": 0.1,
+      "question": "<b>[Phần I – A. HTML]</b> Cặp thẻ HTML nào sau đây tạo ra danh sách có đánh số thứ tự tự động ở đầu mỗi dòng?",
+      "options": {
+        "A": "<code>&lt;ul&gt;</code> và <code>&lt;li&gt;</code>",
+        "B": "<code>&lt;ol&gt;</code> và <code>&lt;li&gt;</code>",
+        "C": "<code>&lt;dl&gt;</code> và <code>&lt;dt&gt;</code>",
+        "D": "<code>&lt;list&gt;</code> và <code>&lt;item&gt;</code>"
+      },
+      "answer": "B",
+      "explanation": "<code>&lt;ol&gt;</code> (Ordered List) kết hợp với <code>&lt;li&gt;</code> tạo danh sách có đánh số thứ tự tự động."
+    },
+    {
+      "no": 5,
+      "type": "mcq",
+      "points": 0.1,
+      "question": "<b>[Phần I – A. HTML]</b> Cú pháp chèn hình ảnh nào sau đây là đúng chuẩn trong HTML?",
+      "options": {
+        "A": "<code>&lt;img href=\"anh.jpg\" alt=\"Hình ảnh\"&gt;</code>",
+        "B": "<code>&lt;image src=\"anh.jpg\" alt=\"Hình ảnh\"&gt;</code>",
+        "C": "<code>&lt;img src=\"anh.jpg\" alt=\"Hình ảnh\"&gt;</code>",
+        "D": "<code>&lt;pic link=\"anh.jpg\" text=\"Hình ảnh\"&gt;</code>"
+      },
+      "answer": "C",
+      "explanation": "Thẻ chèn ảnh là <code>&lt;img&gt;</code> với thuộc tính đường dẫn <code>src</code> và văn bản thay thế <code>alt</code>."
+    },
+    {
+      "no": 6,
+      "type": "mcq",
+      "points": 0.1,
+      "question": "<b>[Phần I – A. HTML]</b> Để tạo liên kết mở trang web đích trong một tab trình duyệt mới, ta thêm thuộc tính nào sau đây vào thẻ <code>&lt;a&gt;</code>?",
+      "options": {
+        "A": "<code>open=\"new\"</code>",
+        "B": "<code>target=\"_blank\"</code>",
+        "C": "<code>window=\"new\"</code>",
+        "D": "<code>href=\"_new\"</code>"
+      },
+      "answer": "B",
+      "explanation": "Thuộc tính <code>target=\"_blank\"</code> giúp mở đường dẫn trong một tab mới."
+    },
+    {
+      "no": 7,
+      "type": "mcq",
+      "points": 0.1,
+      "question": "<b>[Phần I – A. HTML]</b> Trong cấu trúc một bảng HTML (<code>&lt;table&gt;</code>), thẻ nào sau đây dùng để khai báo một ô tiêu đề cột (mặc định chữ in đậm và căn giữa)?",
+      "options": {
+        "A": "<code>&lt;tr&gt;</code>",
+        "B": "<code>&lt;td&gt;</code>",
+        "C": "<code>&lt;th&gt;</code>",
+        "D": "<code>&lt;thead&gt;</code>"
+      },
+      "answer": "C",
+      "explanation": "<code>&lt;th&gt;</code> (Table Header) khai báo ô tiêu đề của bảng, mặc định in đậm và căn giữa."
+    },
+    {
+      "no": 8,
+      "type": "mcq",
+      "points": 0.1,
+      "question": "<b>[Phần I – A. HTML]</b> Để gộp 3 ô nằm liền kề nhau trên cùng một cột dọc trong bảng HTML, ta sử dụng thuộc tính nào sau đây?",
+      "options": {
+        "A": "<code>colspan=\"3\"</code>",
+        "B": "<code>rowspan=\"3\"</code>",
+        "C": "<code>merge=\"3\"</code>",
+        "D": "<code>span=\"3\"</code>"
+      },
+      "answer": "B",
+      "explanation": "Gộp nhiều ô theo chiều dọc (trên cùng một cột, tức gộp nhiều hàng) dùng thuộc tính <code>rowspan</code>."
+    },
+    {
+      "no": 9,
+      "type": "mcq",
+      "points": 0.1,
+      "question": "<b>[Phần I – A. HTML]</b> Thẻ ngữ nghĩa HTML5 nào sau đây dùng để bao bọc thanh điều hướng chứa các liên kết menu chính của trang web?",
+      "options": {
+        "A": "<code>&lt;section&gt;</code>",
+        "B": "<code>&lt;aside&gt;</code>",
+        "C": "<code>&lt;nav&gt;</code>",
+        "D": "<code>&lt;footer&gt;</code>"
+      },
+      "answer": "C",
+      "explanation": "Thẻ <code>&lt;nav&gt;</code> (Navigation) biểu thị khu vực chứa các liên kết điều hướng chính."
+    },
+    {
+      "no": 10,
+      "type": "mcq",
+      "points": 0.1,
+      "question": "<b>[Phần I – A. HTML]</b> Sự khác biệt cơ bản về hiển thị mặc định giữa thẻ <code>&lt;div&gt;</code> và thẻ <code>&lt;span&gt;</code> là điểm nào sau đây?",
+      "options": {
+        "A": "<code>&lt;div&gt;</code> luôn bắt đầu trên một dòng mới và chiếm hết chiều ngang, còn <code>&lt;span&gt;</code> nằm trên cùng một dòng với nội dung xung quanh.",
+        "B": "<code>&lt;div&gt;</code> dùng để chứa văn bản, còn <code>&lt;span&gt;</code> chỉ dùng để chứa hình ảnh.",
+        "C": "<code>&lt;div&gt;</code> không thể định dạng bằng CSS, còn <code>&lt;span&gt;</code> thì có thể.",
+        "D": "<code>&lt;div&gt;</code> là thẻ đơn, còn <code>&lt;span&gt;</code> là thẻ đôi."
+      },
+      "answer": "A",
+      "explanation": "<code>&lt;div&gt;</code> là phần tử khối (block) còn <code>&lt;span&gt;</code> là phần tử nội tuyến (inline)."
+    },
+    {
+      "no": 11,
+      "type": "mcq",
+      "points": 0.1,
+      "question": "<b>[Phần I – A. HTML]</b> Để tạo một ô nhập mật khẩu mà các ký tự gõ vào được ẩn đi thành dấu chấm tròn, ta viết thẻ <code>&lt;input&gt;</code> theo cú pháp nào sau đây?",
+      "options": {
+        "A": "<code>&lt;input type=\"text\"&gt;</code>",
+        "B": "<code>&lt;input type=\"hidden\"&gt;</code>",
+        "C": "<code>&lt;input type=\"password\"&gt;</code>",
+        "D": "<code>&lt;input type=\"secure\"&gt;</code>"
+      },
+      "answer": "C",
+      "explanation": "Thuộc tính <code>type=\"password\"</code> giúp che ký tự nhập vào thành dấu chấm tròn."
+    },
+    {
+      "no": 12,
+      "type": "mcq",
+      "points": 0.1,
+      "question": "<b>[Phần I – A. HTML]</b> Thuộc tính nào sau đây giúp hiển thị dòng chữ gợi ý mờ bên trong ô <code>&lt;input&gt;</code> và tự biến mất khi người dùng bắt đầu gõ?",
+      "options": {
+        "A": "<code>value</code>",
+        "B": "<code>title</code>",
+        "C": "<code>placeholder</code>",
+        "D": "<code>hint</code>"
+      },
+      "answer": "C",
+      "explanation": "<code>placeholder</code> hiển thị văn bản gợi ý mờ bên trong ô nhập liệu."
+    },
+    {
+      "no": 13,
+      "type": "mcq",
+      "points": 0.1,
+      "question": "<b>[Phần I – A. HTML]</b> Khi tạo nhóm nút chọn tròn (<code>&lt;input type=\"radio\"&gt;</code>) cho câu hỏi giới tính (Nam / Nữ), điều kiện bắt buộc nào sau đây giúp người dùng chỉ chọn được một trong hai đáp án?",
+      "options": {
+        "A": "Các thẻ <code>&lt;input&gt;</code> phải có cùng giá trị thuộc tính <code>id</code>.",
+        "B": "Các thẻ <code>&lt;input&gt;</code> phải có cùng giá trị thuộc tính <code>name</code>.",
+        "C": "Các thẻ <code>&lt;input&gt;</code> phải có cùng giá trị thuộc tính <code>value</code>.",
+        "D": "Các thẻ <code>&lt;input&gt;</code> phải đặt bên trong cùng một thẻ <code>&lt;span&gt;</code>."
+      },
+      "answer": "B",
+      "explanation": "Các nút radio có cùng giá trị thuộc tính <code>name</code> sẽ thuộc chung một nhóm và chỉ chọn được một đáp án."
+    },
+    {
+      "no": 14,
+      "type": "mcq",
+      "points": 0.1,
+      "question": "<b>[Phần I – A. HTML]</b> Cặp thẻ HTML nào sau đây dùng để tạo danh sách thả xuống (Dropdown list) trong biểu mẫu?",
+      "options": {
+        "A": "<code>&lt;input type=\"dropdown\"&gt;</code> và <code>&lt;item&gt;</code>",
+        "B": "<code>&lt;list&gt;</code> và <code>&lt;choice&gt;</code>",
+        "C": "<code>&lt;select&gt;</code> và <code>&lt;option&gt;</code>",
+        "D": "<code>&lt;menu&gt;</code> và <code>&lt;li&gt;</code>"
+      },
+      "answer": "C",
+      "explanation": "Thẻ <code>&lt;select&gt;</code> chứa các lựa chọn <code>&lt;option&gt;</code> để tạo danh sách thả xuống."
+    },
+    {
+      "no": 15,
+      "type": "mcq",
+      "points": 0.1,
+      "question": "<b>[Phần I – A. HTML]</b> Thẻ HTML nào sau đây tạo ra vùng nhập văn bản nhiều dòng (thường dùng cho ô ghi chú hoặc bình luận)?",
+      "options": {
+        "A": "<code>&lt;input type=\"multiline\"&gt;</code>",
+        "B": "<code>&lt;textbox&gt;</code>",
+        "C": "<code>&lt;textarea&gt;</code>",
+        "D": "<code>&lt;paragraph&gt;</code>"
+      },
+      "answer": "C",
+      "explanation": "Thẻ <code>&lt;textarea&gt;</code> tạo khung nhập văn bản có thể xuống nhiều dòng."
+    },
+    {
+      "no": 16,
+      "type": "mcq",
+      "points": 0.1,
+      "question": "<b>[Phần I – A. HTML]</b> Thuộc tính nào sau đây ngăn không cho người dùng gửi biểu mẫu (<code>&lt;form&gt;</code>) nếu ô nhập liệu đó còn bỏ trống?",
+      "options": {
+        "A": "<code>mandatory</code>",
+        "B": "<code>validate</code>",
+        "C": "<code>important</code>",
+        "D": "<code>required</code>"
+      },
+      "answer": "D",
+      "explanation": "Thuộc tính <code>required</code> bắt buộc người dùng phải nhập dữ liệu trước khi gửi form."
+    },
+    {
+      "no": 17,
+      "type": "mcq",
+      "points": 0.1,
+      "question": "<b>[Phần I – A. HTML]</b> Thẻ <code>&lt;label&gt;</code> liên kết trực tiếp với một ô <code>&lt;input&gt;</code> thông qua cặp thuộc tính tương ứng nào sau đây?",
+      "options": {
+        "A": "Thuộc tính <code>name</code> của <code>&lt;label&gt;</code> trùng với <code>name</code> của <code>&lt;input&gt;</code>.",
+        "B": "Thuộc tính <code>for</code> của <code>&lt;label&gt;</code> trùng với <code>id</code> của <code>&lt;input&gt;</code>.",
+        "C": "Thuộc tính <code>id</code> của <code>&lt;label&gt;</code> trùng với <code>class</code> của <code>&lt;input&gt;</code>.",
+        "D": "Thuộc tính <code>target</code> của <code>&lt;label&gt;</code> trùng với <code>type</code> của <code>&lt;input&gt;</code>."
+      },
+      "answer": "B",
+      "explanation": "Khi <code>for</code> của <code>&lt;label&gt;</code> trùng với <code>id</code> của <code>&lt;input&gt;</code>, bấm vào nhãn sẽ kích hoạt ô nhập tương ứng."
+    },
+    {
+      "no": 18,
+      "type": "mcq",
+      "points": 0.1,
+      "question": "<b>[Phần I – A. HTML]</b> Để chèn một tệp âm thanh có hiển thị thanh công cụ phát, tạm dừng và chỉnh âm lượng lên trang web, ta dùng cú pháp nào sau đây?",
+      "options": {
+        "A": "<code>&lt;audio src=\"nhac.mp3\" controls&gt;&lt;/audio&gt;</code>",
+        "B": "<code>&lt;sound href=\"nhac.mp3\" play&gt;&lt;/sound&gt;</code>",
+        "C": "<code>&lt;music src=\"nhac.mp3\" bar&gt;&lt;/music&gt;</code>",
+        "D": "<code>&lt;media type=\"audio\" src=\"nhac.mp3\"&gt;</code>"
+      },
+      "answer": "A",
+      "explanation": "Thẻ <code>&lt;audio&gt;</code> kết hợp thuộc tính <code>controls</code> để hiện thanh điều khiển phát nhạc."
+    },
+    {
+      "no": 19,
+      "type": "mcq",
+      "points": 0.1,
+      "question": "<b>[Phần I – A. HTML]</b> Trong bảng mã ký tự tiếng Việt trên trang web, thẻ <code>&lt;meta&gt;</code> nào sau đây đặt trong phần <code>&lt;head&gt;</code> giúp văn bản không bị lỗi phông chữ?",
+      "options": {
+        "A": "<code>&lt;meta lang=\"vi\"&gt;</code>",
+        "B": "<code>&lt;meta charset=\"UTF-8\"&gt;</code>",
+        "C": "<code>&lt;meta encoding=\"vietnamese\"&gt;</code>",
+        "D": "<code>&lt;meta font=\"Unicode\"&gt;</code>"
+      },
+      "answer": "B",
+      "explanation": "<code>&lt;meta charset=\"UTF-8\"&gt;</code> khai báo bảng mã Unicode UTF-8 hỗ trợ hiển thị tiếng Việt có dấu."
+    },
+    {
+      "no": 20,
+      "type": "mcq",
+      "points": 0.1,
+      "question": "<b>[Phần I – A. HTML]</b> Thẻ HTML nào sau đây dùng để nhúng một trang web khác hoặc một video từ YouTube vào bên trong trang web hiện tại?",
+      "options": {
+        "A": "<code>&lt;embed-web&gt;</code>",
+        "B": "<code>&lt;frame-link&gt;</code>",
+        "C": "<code>&lt;iframe&gt;</code>",
+        "D": "<code>&lt;video-web&gt;</code>"
+      },
+      "answer": "C",
+      "explanation": "Thẻ <code>&lt;iframe&gt;</code> (Inline Frame) dùng để nhúng nội dung web hoặc video từ trang khác."
+    },
+    {
+      "no": 21,
+      "type": "mcq",
+      "points": 0.1,
+      "question": "<b>[Phần I – B. CSS]</b> Cách viết CSS nào sau đây giúp áp dụng chung một bảng định dạng cho nhiều trang HTML khác nhau trong cùng một website?",
+      "options": {
+        "A": "Inline CSS (viết trong thuộc tính <code>style</code> của từng thẻ).",
+        "B": "Internal CSS (viết trong cặp thẻ <code>&lt;style&gt;</code> ở phần <code>&lt;head&gt;</code>).",
+        "C": "External CSS (viết trong tệp <code>.css</code> rời và nối bằng thẻ <code>&lt;link&gt;</code>).",
+        "D": "Body CSS (viết trực tiếp bên trong thẻ <code>&lt;body&gt;</code>)."
+      },
+      "answer": "C",
+      "explanation": "External CSS lưu ở tệp <code>.css</code> riêng và được nhiều trang HTML cùng liên kết tới qua thẻ <code>&lt;link&gt;</code>."
+    },
+    {
+      "no": 22,
+      "type": "mcq",
+      "points": 0.1,
+      "question": "<b>[Phần I – B. CSS]</b> Cú pháp liên kết tệp định dạng rời <code>style.css</code> vào tệp HTML nào sau đây là chính xác?",
+      "options": {
+        "A": "<code>&lt;style src=\"style.css\"&gt;</code>",
+        "B": "<code>&lt;link rel=\"stylesheet\" href=\"style.css\"&gt;</code>",
+        "C": "<code>&lt;css href=\"style.css\"&gt;</code>",
+        "D": "<code>&lt;script rel=\"stylesheet\" src=\"style.css\"&gt;</code>"
+      },
+      "answer": "B",
+      "explanation": "Cú pháp đúng để nối file CSS ngoài là <code>&lt;link rel=\"stylesheet\" href=\"style.css\"&gt;</code>."
+    },
+    {
+      "no": 23,
+      "type": "mcq",
+      "points": 0.1,
+      "question": "<b>[Phần I – B. CSS]</b> Thứ tự độ ưu tiên áp dụng CSS từ cao xuống thấp nào sau đây là đúng?",
+      "options": {
+        "A": "Inline style $\\rightarrow$ ID (<code>#</code>) $\\rightarrow$ Class (<code>.</code>) $\\rightarrow$ Tên thẻ.",
+        "B": "ID (<code>#</code>) $\\rightarrow$ Inline style $\\rightarrow$ Class (<code>.</code>) $\\rightarrow$ Tên thẻ.",
+        "C": "Class (<code>.</code>) $\\rightarrow$ ID (<code>#</code>) $\\rightarrow$ Tên thẻ $\\rightarrow$ Inline style.",
+        "D": "Tên thẻ $\\rightarrow$ Class (<code>.</code>) $\\rightarrow$ ID (<code>#</code>) $\\rightarrow$ Inline style."
+      },
+      "answer": "A",
+      "explanation": "Inline style có độ ưu tiên cao nhất, sau đó đến ID (<code>#</code>), rồi đến Class (<code>.</code>) và cuối cùng là tên thẻ."
+    },
+    {
+      "no": 24,
+      "type": "mcq",
+      "points": 0.1,
+      "question": "<b>[Phần I – B. CSS]</b> Bộ chọn (Selector) CSS nào sau đây dùng để chọn tất cả các thẻ có thuộc tính <code>class=\"menu-item\"</code>?",
+      "options": {
+        "A": "<code>#menu-item</code>",
+        "B": "<code>.menu-item</code>",
+        "C": "<code>*menu-item</code>",
+        "D": "<code>menu-item</code>"
+      },
+      "answer": "B",
+      "explanation": "Dấu chấm (<code>.</code>) đứng trước tên class dùng để chọn các phần tử theo class."
+    },
+    {
+      "no": 25,
+      "type": "mcq",
+      "points": 0.1,
+      "question": "<b>[Phần I – B. CSS]</b> Bộ chọn tổ hợp <code>div &gt; p</code> trong CSS có ý nghĩa chọn các phần tử nào sau đây?",
+      "options": {
+        "A": "Tất cả các thẻ <code>&lt;p&gt;</code> nằm bên trong thẻ <code>&lt;div&gt;</code> ở mọi cấp độ.",
+        "B": "Chỉ các thẻ <code>&lt;p&gt;</code> là con trực tiếp nằm ngay bên trong thẻ <code>&lt;div&gt;</code>.",
+        "C": "Thẻ <code>&lt;div&gt;</code> và thẻ <code>&lt;p&gt;</code> đứng cạnh nhau.",
+        "D": "Thẻ <code>&lt;div&gt;</code> có kích thước lớn hơn thẻ <code>&lt;p&gt;</code>."
+      },
+      "answer": "B",
+      "explanation": "Ký hiệu <code>&gt;</code> là bộ chọn con trực tiếp (Child combinator)."
+    },
+    {
+      "no": 26,
+      "type": "mcq",
+      "points": 0.1,
+      "question": "<b>[Phần I – B. CSS]</b> Lớp giả (Pseudo-class) nào sau đây kích hoạt hiệu ứng CSS ngay tại thời điểm người dùng đưa con trỏ chuột lướt qua phần tử?",
+      "options": {
+        "A": "<code>:focus</code>",
+        "B": "<code>:active</code>",
+        "C": "<code>:hover</code>",
+        "D": "<code>:visited</code>"
+      },
+      "answer": "C",
+      "explanation": "<code>:hover</code> kích hoạt khi con trỏ chuột di chuyển qua phần tử."
+    },
+    {
+      "no": 27,
+      "type": "mcq",
+      "points": 0.1,
+      "question": "<b>[Phần I – B. CSS]</b> Thuộc tính CSS nào sau đây dùng để xóa bỏ đường gạch chân mặc định dưới các liên kết (<code>&lt;a&gt;</code>)?",
+      "options": {
+        "A": "<code>font-style: normal;</code>",
+        "B": "<code>text-decoration: none;</code>",
+        "C": "<code>border-bottom: none;</code>",
+        "D": "<code>text-transform: none;</code>"
+      },
+      "answer": "B",
+      "explanation": "<code>text-decoration: none;</code> bỏ đường gạch chân mặc định của thẻ <code>&lt;a&gt;</code>."
+    },
+    {
+      "no": 28,
+      "type": "mcq",
+      "points": 0.1,
+      "question": "<b>[Phần I – B. CSS]</b> Trong mô hình hộp (Box Model), thuộc tính <code>padding</code> quy định khoảng cách nào sau đây?",
+      "options": {
+        "A": "Khoảng cách từ đường viền của phần tử ra đến các phần tử khác bên ngoài.",
+        "B": "Khoảng cách từ nội dung bên trong phần tử đến đường viền của chính nó.",
+        "C": "Độ dày của đường viền bao quanh phần tử.",
+        "D": "Khoảng cách giữa các dòng chữ trong một đoạn văn."
+      },
+      "answer": "B",
+      "explanation": "<code>padding</code> là khoảng đệm bên trong giữa nội dung và đường viền (border)."
+    },
+    {
+      "no": 29,
+      "type": "mcq",
+      "points": 0.1,
+      "question": "<b>[Phần I – B. CSS]</b> Để căn một khối <code>&lt;div&gt;</code> có chiều rộng cố định <code>width: 400px;</code> ra chính giữa màn hình theo chiều ngang, ta dùng thuộc tính nào sau đây?",
+      "options": {
+        "A": "<code>text-align: center;</code>",
+        "B": "<code>align-items: center;</code>",
+        "C": "<code>margin: 0 auto;</code>",
+        "D": "<code>padding: auto;</code>"
+      },
+      "answer": "C",
+      "explanation": "Đặt lề trái và phải tự động (<code>margin: 0 auto;</code>) trên khối có chiều rộng xác định sẽ căn khối vào giữa theo chiều ngang."
+    },
+    {
+      "no": 30,
+      "type": "mcq",
+      "points": 0.1,
+      "question": "<b>[Phần I – B. CSS]</b> Thuộc tính <code>box-sizing: border-box;</code> giải quyết vấn đề nào sau đây khi thiết kế khung và ô nhập liệu?",
+      "options": {
+        "A": "Tự động thêm đường viền nét liền bao quanh tất cả các ô nhập liệu.",
+        "B": "Tính cả <code>padding</code> và <code>border</code> vào bên trong <code>width</code>/<code>height</code> đã khai báo, giúp phần tử không bị phình to tràn khung.",
+        "C": "Tự động căn giữa nội dung bên trong hộp theo cả chiều ngang và chiều dọc.",
+        "D": "Biến đường viền vuông góc thành đường viền bo tròn."
+      },
+      "answer": "B",
+      "explanation": "<code>box-sizing: border-box;</code> giữ kích thước tổng bằng đúng <code>width</code> và <code>height</code> đã đặt."
+    },
+    {
+      "no": 31,
+      "type": "mcq",
+      "points": 0.1,
+      "question": "<b>[Phần I – B. CSS]</b> Giá trị <code>border-radius: 50%;</code> áp dụng lên một hình ảnh hình vuông (<code>width: 100px; height: 100px;</code>) sẽ tạo ra kết quả nào sau đây?",
+      "options": {
+        "A": "Hình ảnh bị thu nhỏ lại còn một nửa kích thước ban đầu.",
+        "B": "Hình ảnh được bo tròn hoàn toàn thành hình tròn.",
+        "C": "Hình ảnh chỉ được bo tròn ở góc trên bên trái.",
+        "D": "Hình ảnh bị mờ đi 50%."
+      },
+      "answer": "B",
+      "explanation": "Khi hình là hình vuông và <code>border-radius: 50%</code>, 4 góc bo khít thành hình tròn hoàn chỉnh."
+    },
+    {
+      "no": 32,
+      "type": "mcq",
+      "points": 0.1,
+      "question": "<b>[Phần I – B. CSS]</b> Thuộc tính CSS nào sau đây dùng để gộp đường viền của các ô trong bảng (<code>&lt;table&gt;</code>) thành một nét đơn duy nhất?",
+      "options": {
+        "A": "<code>border-merge: true;</code>",
+        "B": "<code>border-style: single;</code>",
+        "C": "<code>border-collapse: collapse;</code>",
+        "D": "<code>table-border: single;</code>"
+      },
+      "answer": "C",
+      "explanation": "<code>border-collapse: collapse;</code> gộp đường viền kép giữa các ô liền kề thành một nét đơn."
+    },
+    {
+      "no": 33,
+      "type": "mcq",
+      "points": 0.1,
+      "question": "<b>[Phần I – B. CSS]</b> Thuộc tính <code>display: none;</code> có tác dụng nào sau đây đối với một phần tử HTML trên trang web?",
+      "options": {
+        "A": "Làm phần tử trở nên trong suốt nhưng vẫn chiếm khoảng trống trên trang.",
+        "B": "Ẩn hoàn toàn phần tử khỏi trang web và không chiếm không gian hiển thị.",
+        "C": "Chuyển phần tử dạng khối thành phần tử nằm trên cùng một dòng.",
+        "D": "Khóa phần tử không cho người dùng bấm chuột vào."
+      },
+      "answer": "B",
+      "explanation": "<code>display: none;</code> ẩn phần tử và giải phóng hoàn toàn chỗ trống mà nó chiếm."
+    },
+    {
+      "no": 34,
+      "type": "mcq",
+      "points": 0.1,
+      "question": "<b>[Phần I – B. CSS]</b> Khi sử dụng Flexbox (<code>display: flex;</code>) trên thẻ cha có hướng mặc định hàng ngang (<code>row</code>), thuộc tính nào sau đây căn chỉnh các phần tử con ra chính giữa theo chiều ngang?",
+      "options": {
+        "A": "<code>align-items: center;</code>",
+        "B": "<code>justify-content: center;</code>",
+        "C": "<code>flex-wrap: center;</code>",
+        "D": "<code>text-align: center;</code>"
+      },
+      "answer": "B",
+      "explanation": "Với trục chính nằm ngang (<code>row</code>), <code>justify-content: center;</code> căn giữa theo chiều ngang."
+    },
+    {
+      "no": 35,
+      "type": "mcq",
+      "points": 0.1,
+      "question": "<b>[Phần I – B. CSS]</b> Vẫn trong Flexbox hướng hàng ngang (<code>row</code>), thuộc tính nào sau đây giúp căn các phần tử con nằm giữa theo chiều dọc?",
+      "options": {
+        "A": "<code>justify-content: center;</code>",
+        "B": "<code>vertical-align: middle;</code>",
+        "C": "<code>align-items: center;</code>",
+        "D": "<code>align-content: space-between;</code>"
+      },
+      "answer": "C",
+      "explanation": "Với trục chính nằm ngang, trục phụ là chiều dọc nên dùng <code>align-items: center;</code>."
+    },
+    {
+      "no": 36,
+      "type": "mcq",
+      "points": 0.1,
+      "question": "<b>[Phần I – B. CSS]</b> Thuộc tính <code>gap: 15px;</code> khi dùng chung với <code>display: flex;</code> có tác dụng nào sau đây?",
+      "options": {
+        "A": "Tạo khoảng cách đều 15px giữa các phần tử con nằm bên trong khung Flex.",
+        "B": "Đẩy khung Flex cách lề trên và lề dưới của màn hình 15px.",
+        "C": "Tạo đường viền dày 15px xung quanh khung Flex.",
+        "D": "Tăng kích thước chữ bên trong khung Flex lên 15px."
+      },
+      "answer": "A",
+      "explanation": "<code>gap</code> quy định khoảng trống giữa các phần tử con trong Flexbox hoặc Grid."
+    },
+    {
+      "no": 37,
+      "type": "mcq",
+      "points": 0.1,
+      "question": "<b>[Phần I – B. CSS]</b> Giá trị <code>position: fixed;</code> thường được ứng dụng để thiết kế thành phần nào sau đây trên trang web?",
+      "options": {
+        "A": "Một đoạn văn bản bình thường tự trôi theo nội dung trang.",
+        "B": "Thanh điều hướng (menu) hoặc nút hỗ trợ luôn dính cố định tại một vị trí trên màn hình ngay cả khi cuộn trang.",
+        "C": "Một ô trong bảng dữ liệu có kích thước tự động co giãn.",
+        "D": "Dòng chữ tiêu đề chỉ xuất hiện khi người dùng di chuột qua."
+      },
+      "answer": "B",
+      "explanation": "<code>position: fixed;</code> giữ phần tử cố định theo khung nhìn trình duyệt khi người dùng cuộn trang."
+    },
+    {
+      "no": 38,
+      "type": "mcq",
+      "points": 0.1,
+      "question": "<b>[Phần I – B. CSS]</b> Thuộc tính CSS nào sau đây tạo hiệu ứng đổ bóng cho một khung hộp (<code>&lt;div&gt;</code>)?",
+      "options": {
+        "A": "<code>text-shadow</code>",
+        "B": "<code>box-shadow</code>",
+        "C": "<code>border-shadow</code>",
+        "D": "<code>frame-shadow</code>"
+      },
+      "answer": "B",
+      "explanation": "<code>box-shadow</code> tạo bóng đổ cho khung phần tử, còn <code>text-shadow</code> dành cho chữ."
+    },
+    {
+      "no": 39,
+      "type": "mcq",
+      "points": 0.1,
+      "question": "<b>[Phần I – B. CSS]</b> Để làm cho quá trình đổi màu nền của nút bấm khi di chuột qua (<code>:hover</code>) diễn ra mượt mà trong 0,3 giây thay vì đổi đột ngột, ta thêm thuộc tính nào sau đây?",
+      "options": {
+        "A": "<code>delay: 0.3s;</code>",
+        "B": "<code>transform: 0.3s;</code>",
+        "C": "<code>transition: 0.3s;</code>",
+        "D": "<code>smooth: 0.3s;</code>"
+      },
+      "answer": "C",
+      "explanation": "<code>transition: 0.3s;</code> tạo hiệu ứng chuyển đổi mượt trong 0,3 giây."
+    },
+    {
+      "no": 40,
+      "type": "mcq",
+      "points": 0.1,
+      "question": "<b>[Phần I – B. CSS]</b> Thuộc tính <code>cursor: pointer;</code> thay đổi hiển thị của con trỏ chuột khi di vào phần tử theo kiểu nào sau đây?",
+      "options": {
+        "A": "Biến thành hình mũi tên bốn chiều.",
+        "B": "Biến thành hình vòng tròn đang tải dữ liệu.",
+        "C": "Biến thành hình bàn tay chỉ ngón trỏ (báo hiệu có thể bấm được).",
+        "D": "Ẩn hoàn toàn con trỏ chuột."
+      },
+      "answer": "C",
+      "explanation": "<code>cursor: pointer;</code> đổi con trỏ thành hình bàn tay khi di chuột qua nút bấm hoặc liên kết."
+    },
+    {
+      "no": 41,
+      "type": "short_answer",
+      "points": 0.1,
+      "question": "<b>[Phần II – Câu 1]</b> Khai báo chuẩn HTML5 và mở thẻ gốc tài liệu:<pre><code>&lt;!_______ html&gt;\n&lt;_______&gt;</code></pre>",
+      "hint": "Điền 2 từ theo thứ tự cách nhau bằng dấu phẩy (ví dụ: DOCTYPE, html)",
+      "placeholder": "Ví dụ: DOCTYPE, html",
+      "answer": "DOCTYPE, html",
+      "accepted_answers": [
+        "DOCTYPE, html",
+        "DOCTYPE; html",
+        "DOCTYPE - html"
+      ],
+      "explanation": "Dòng đầu khai báo <code>&lt;!DOCTYPE html&gt;</code> và mở thẻ gốc <code>&lt;html&gt;</code>."
+    },
+    {
+      "no": 42,
+      "type": "short_answer",
+      "points": 0.1,
+      "question": "<b>[Phần II – Câu 2]</b> Thiết lập mã tiếng Việt UTF-8 và tiêu đề tab trình duyệt \"Đăng nhập hệ thống\":<pre><code>&lt;head&gt;\n  &lt;meta _______=\"UTF-8\"&gt;\n  &lt;_______&gt;Đăng nhập hệ thống&lt;/_______&gt;\n&lt;/head&gt;</code></pre>",
+      "hint": "Điền các từ còn thiếu theo thứ tự, cách nhau bằng dấu phẩy",
+      "placeholder": "Ví dụ: charset, title, title",
+      "answer": "charset, title, title",
+      "accepted_answers": [
+        "charset, title, title",
+        "charset, title",
+        "charset; title; title",
+        "charset; title"
+      ],
+      "explanation": "Dùng thuộc tính <code>charset=\"UTF-8\"</code> cho thẻ <code>&lt;meta&gt;</code> và cặp thẻ <code>&lt;title&gt;...&lt;/title&gt;</code>."
+    },
+    {
+      "no": 43,
+      "type": "short_answer",
+      "points": 0.1,
+      "question": "<b>[Phần II – Câu 3]</b> Mở phần thân hiển thị nội dung trang và tạo khối bao bọc form đăng nhập:<pre><code>&lt;_______&gt;\n  &lt;div _______=\"login-box\"&gt;</code></pre>",
+      "hint": "Điền 2 từ theo thứ tự, cách nhau bằng dấu phẩy",
+      "placeholder": "Ví dụ: body, class",
+      "answer": "body, class",
+      "accepted_answers": [
+        "body, class",
+        "body; class"
+      ],
+      "explanation": "Thẻ <code>&lt;body&gt;</code> chứa phần thân trang web và thuộc tính <code>class=\"login-box\"</code> đặt lớp cho khối <code>&lt;div&gt;</code>."
+    },
+    {
+      "no": 44,
+      "type": "short_answer",
+      "points": 0.1,
+      "question": "<b>[Phần II – Câu 4]</b> Tạo tiêu đề cấp 2 cho khung đăng nhập:<pre><code>&lt;_______&gt;ĐĂNG NHẬP&lt;/_______&gt;</code></pre>",
+      "hint": "Điền tên thẻ tiêu đề cấp 2",
+      "placeholder": "Ví dụ: h2",
+      "answer": "h2",
+      "accepted_answers": [
+        "h2",
+        "h2, h2",
+        "h2; h2"
+      ],
+      "explanation": "Tiêu đề cấp 2 viết bằng cặp thẻ <code>&lt;h2&gt;...&lt;/h2&gt;</code>."
+    },
+    {
+      "no": 45,
+      "type": "short_answer",
+      "points": 0.1,
+      "question": "<b>[Phần II – Câu 5]</b> Mở thẻ biểu mẫu và tạo nhãn tiêu đề liên kết với ô nhập có <code>id=\"username\"</code>:<pre><code>&lt;_______&gt;\n  &lt;label _______=\"username\"&gt;Tên đăng nhập:&lt;/label&gt;</code></pre>",
+      "hint": "Điền 2 từ theo thứ tự, cách nhau bằng dấu phẩy",
+      "placeholder": "Ví dụ: form, for",
+      "answer": "form, for",
+      "accepted_answers": [
+        "form, for",
+        "form; for"
+      ],
+      "explanation": "Mở biểu mẫu bằng <code>&lt;form&gt;</code> và gắn nhãn bằng thuộc tính <code>for=\"username\"</code>."
+    },
+    {
+      "no": 46,
+      "type": "short_answer",
+      "points": 0.1,
+      "question": "<b>[Phần II – Câu 6]</b> Tạo ô nhập văn bản thường, có chữ gợi ý mờ \"Nhập tài khoản\" và bắt buộc phải nhập:<pre><code>&lt;input type=\"_______\" id=\"username\" _______=\"Nhập tài khoản\" _______&gt;</code></pre>",
+      "hint": "Điền 3 từ theo thứ tự, cách nhau bằng dấu phẩy",
+      "placeholder": "Ví dụ: text, placeholder, required",
+      "answer": "text, placeholder, required",
+      "accepted_answers": [
+        "text, placeholder, required",
+        "text; placeholder; required"
+      ],
+      "explanation": "Dùng <code>type=\"text\"</code>, gợi ý <code>placeholder</code> và bắt buộc nhập <code>required</code>."
+    },
+    {
+      "no": 47,
+      "type": "short_answer",
+      "points": 0.1,
+      "question": "<b>[Phần II – Câu 7]</b> Tạo nhãn và ô nhập mật khẩu ẩn ký tự thành dấu chấm tròn:<pre><code>&lt;label for=\"pass\"&gt;Mật khẩu:&lt;/label&gt;\n&lt;input type=\"_______\" id=\"pass\" placeholder=\"Nhập mật khẩu\" required&gt;</code></pre>",
+      "hint": "Điền 1 giá trị cho type",
+      "placeholder": "Ví dụ: password",
+      "answer": "password",
+      "accepted_answers": [
+        "password"
+      ],
+      "explanation": "Ô nhập mật khẩu dùng <code>type=\"password\"</code>."
+    },
+    {
+      "no": 48,
+      "type": "short_answer",
+      "points": 0.1,
+      "question": "<b>[Phần II – Câu 8]</b> Tạo ô tích chọn \"Ghi nhớ đăng nhập\":<pre><code>&lt;input type=\"_______\" id=\"remember\"&gt;\n&lt;label for=\"remember\"&gt;Ghi nhớ đăng nhập&lt;/label&gt;</code></pre>",
+      "hint": "Điền 1 giá trị cho type",
+      "placeholder": "Ví dụ: checkbox",
+      "answer": "checkbox",
+      "accepted_answers": [
+        "checkbox"
+      ],
+      "explanation": "Ô tích chọn dùng <code>type=\"checkbox\"</code>."
+    },
+    {
+      "no": 49,
+      "type": "short_answer",
+      "points": 0.1,
+      "question": "<b>[Phần II – Câu 9]</b> Tạo nút bấm gửi biểu mẫu và đóng thẻ biểu mẫu:<pre><code>&lt;_______ type=\"submit\"&gt;Đăng nhập&lt;/_______&gt;\n&lt;/_______&gt;</code></pre>",
+      "hint": "Điền các tên thẻ theo thứ tự, cách nhau bằng dấu phẩy",
+      "placeholder": "Ví dụ: button, button, form",
+      "answer": "button, button, form",
+      "accepted_answers": [
+        "button, button, form",
+        "button, form",
+        "button; button; form",
+        "button; form"
+      ],
+      "explanation": "Nút gửi form dùng <code>&lt;button type=\"submit\"&gt;...&lt;/button&gt;</code> rồi đóng <code>&lt;/form&gt;</code>."
+    },
+    {
+      "no": 50,
+      "type": "short_answer",
+      "points": 0.1,
+      "question": "<b>[Phần II – Câu 10]</b> Tạo liên kết dẫn tới trang <code>quenmatkhau.html</code> và đóng các thẻ còn lại của trang:<pre><code>&lt;a _______=\"quenmatkhau.html\"&gt;Quên mật khẩu?&lt;/a&gt;\n  &lt;/div&gt;\n&lt;/body&gt;\n&lt;/html&gt;</code></pre>",
+      "hint": "Điền tên thuộc tính đường dẫn của thẻ a",
+      "placeholder": "Ví dụ: href",
+      "answer": "href",
+      "accepted_answers": [
+        "href"
+      ],
+      "explanation": "Thẻ liên kết <code>&lt;a&gt;</code> dùng thuộc tính <code>href</code> để chỉ đường dẫn trang đích."
+    },
+    {
+      "no": 51,
+      "type": "short_answer",
+      "points": 0.1,
+      "question": "<b>[Phần II – Câu 11]</b> Mở thẻ viết CSS nội bộ trong <code>&lt;head&gt;</code>, đặt phông chữ toàn trang là Arial và màu nền <code>#f0f2f5</code>:<pre><code>&lt;_______&gt;\n  body {\n    _______: Arial, sans-serif;\n    _______: #f0f2f5;\n  }</code></pre>",
+      "hint": "Điền 3 tên thẻ/thuộc tính theo thứ tự, cách nhau bằng dấu phẩy",
+      "placeholder": "Ví dụ: style, font-family, background-color",
+      "answer": "style, font-family, background-color",
+      "accepted_answers": [
+        "style, font-family, background-color",
+        "style, font-family, background",
+        "style; font-family; background-color",
+        "style; font-family; background"
+      ],
+      "explanation": "CSS nội bộ đặt trong thẻ <code>&lt;style&gt;</code>; phông chữ là <code>font-family</code>, màu nền là <code>background-color</code>."
+    },
+    {
+      "no": 52,
+      "type": "short_answer",
+      "points": 0.1,
+      "question": "<b>[Phần II – Câu 12]</b> Gọi bộ chọn của khối <code>&lt;div class=\"login-box\"&gt;</code>, đặt nền trắng và chiều rộng 360px:<pre><code>_______login-box {\n  background-color: white;\n  _______: 360px;\n}</code></pre>",
+      "hint": "Điền ký hiệu/bộ chọn và tên thuộc tính chiều rộng, cách nhau bằng dấu phẩy",
+      "placeholder": "Ví dụ: ., width",
+      "answer": "., width",
+      "accepted_answers": [
+        "., width",
+        ".; width",
+        ".login-box, width",
+        ".login-box; width"
+      ],
+      "explanation": "Bộ chọn class bắt đầu bằng dấu chấm (<code>.</code>) và thuộc tính chiều rộng là <code>width</code>."
+    },
+    {
+      "no": 53,
+      "type": "short_answer",
+      "points": 0.1,
+      "question": "<b>[Phần II – Câu 13]</b> Căn khung <code>.login-box</code> ra chính giữa màn hình theo chiều ngang và tạo khoảng đệm bên trong 25px:<pre><code>.login-box {\n  _______: 80px auto;\n  _______: 25px;\n}</code></pre>",
+      "hint": "Điền 2 thuộc tính CSS theo thứ tự, cách nhau bằng dấu phẩy",
+      "placeholder": "Ví dụ: margin, padding",
+      "answer": "margin, padding",
+      "accepted_answers": [
+        "margin, padding",
+        "margin; padding"
+      ],
+      "explanation": "<code>margin: 80px auto;</code> căn giữa theo chiều ngang và <code>padding: 25px;</code> tạo khoảng đệm bên trong."
+    },
+    {
+      "no": 54,
+      "type": "short_answer",
+      "points": 0.1,
+      "question": "<b>[Phần II – Câu 14]</b> Bo tròn 4 góc khung <code>.login-box</code> một đoạn 10px và tạo đổ bóng nhẹ:<pre><code>.login-box {\n  _______: 10px;\n  _______: 0 4px 10px rgba(0, 0, 0, 0.1);\n}</code></pre>",
+      "hint": "Điền 2 thuộc tính CSS theo thứ tự, cách nhau bằng dấu phẩy",
+      "placeholder": "Ví dụ: border-radius, box-shadow",
+      "answer": "border-radius, box-shadow",
+      "accepted_answers": [
+        "border-radius, box-shadow",
+        "border-radius; box-shadow"
+      ],
+      "explanation": "<code>border-radius</code> bo góc và <code>box-shadow</code> tạo bóng đổ cho khung hộp."
+    },
+    {
+      "no": 55,
+      "type": "short_answer",
+      "points": 0.1,
+      "question": "<b>[Phần II – Câu 15]</b> Căn chữ tiêu đề <code>&lt;h2&gt;</code> ra giữa khung và đổi màu chữ sang xanh dương <code>#1877f2</code>:<pre><code>h2 {\n  _______: center;\n  _______: #1877f2;\n}</code></pre>",
+      "hint": "Điền 2 thuộc tính CSS theo thứ tự, cách nhau bằng dấu phẩy",
+      "placeholder": "Ví dụ: text-align, color",
+      "answer": "text-align, color",
+      "accepted_answers": [
+        "text-align, color",
+        "text-align; color"
+      ],
+      "explanation": "<code>text-align: center;</code> căn giữa văn bản và <code>color</code> đổi màu chữ."
+    },
+    {
+      "no": 56,
+      "type": "short_answer",
+      "points": 0.1,
+      "question": "<b>[Phần II – Câu 16]</b> Định dạng hai ô nhập liệu rộng 100% khung chứa, <code>padding: 10px;</code> và không bị tràn khung:<pre><code>input[type=\"text\"], input[type=\"password\"] {\n  width: 100%;\n  padding: 10px;\n  _______: border-box;\n}</code></pre>",
+      "hint": "Điền 1 tên thuộc tính CSS",
+      "placeholder": "Ví dụ: box-sizing",
+      "answer": "box-sizing",
+      "accepted_answers": [
+        "box-sizing"
+      ],
+      "explanation": "Thuộc tính <code>box-sizing: border-box;</code> tính cả padding và viền vào bên trong 100% chiều rộng."
+    },
+    {
+      "no": 57,
+      "type": "short_answer",
+      "points": 0.1,
+      "question": "<b>[Phần II – Câu 17]</b> Tạo viền nét liền dày 1px màu <code>#ccc</code> và bo góc 5px cho hai ô nhập liệu:<pre><code>input[type=\"text\"], input[type=\"password\"] {\n  border: 1px _______ #ccc;\n  border-radius: 5px;\n}</code></pre>",
+      "hint": "Điền 1 từ khóa kiểu đường viền nét liền",
+      "placeholder": "Ví dụ: solid",
+      "answer": "solid",
+      "accepted_answers": [
+        "solid"
+      ],
+      "explanation": "Kiểu đường viền nét liền trong CSS là <code>solid</code>."
+    },
+    {
+      "no": 58,
+      "type": "short_answer",
+      "points": 0.1,
+      "question": "<b>[Phần II – Câu 18]</b> Tạo hiệu ứng khi người dùng bấm chuột vào bên trong ô nhập liệu thì viền đổi sang màu xanh <code>#1877f2</code>:<pre><code>input_______ {\n  border-color: #1877f2;\n  outline: none;\n}</code></pre>",
+      "hint": "Điền lớp giả khi ô đang được chọn nhập (bắt đầu bằng dấu :)",
+      "placeholder": "Ví dụ: :focus",
+      "answer": ":focus",
+      "accepted_answers": [
+        ":focus",
+        "focus"
+      ],
+      "explanation": "Lớp giả <code>:focus</code> kích hoạt khi con trỏ nhập đang nằm trong ô input."
+    },
+    {
+      "no": 59,
+      "type": "short_answer",
+      "points": 0.1,
+      "question": "<b>[Phần II – Câu 19]</b> Trang trí nút bấm <code>&lt;button&gt;</code>: bỏ viền mặc định, biến con trỏ chuột thành hình bàn tay và tạo độ mượt chuyển màu 0.3s:<pre><code>button {\n  width: 100%;\n  padding: 12px;\n  background-color: #1877f2;\n  color: white;\n  border: _______;\n  _______: pointer;\n  _______: 0.3s;\n}</code></pre>",
+      "hint": "Điền 3 từ theo thứ tự, cách nhau bằng dấu phẩy",
+      "placeholder": "Ví dụ: none, cursor, transition",
+      "answer": "none, cursor, transition",
+      "accepted_answers": [
+        "none, cursor, transition",
+        "0, cursor, transition",
+        "none; cursor; transition",
+        "0; cursor; transition"
+      ],
+      "explanation": "<code>border: none;</code> bỏ viền, <code>cursor: pointer;</code> đổi con trỏ bàn tay, <code>transition: 0.3s;</code> làm mượt hiệu ứng."
+    },
+    {
+      "no": 60,
+      "type": "short_answer",
+      "points": 0.1,
+      "question": "<b>[Phần II – Câu 20]</b> Tạo hiệu ứng đổi nền sang <code>#145dbf</code> khi di chuột qua nút bấm và đóng thẻ viết CSS:<pre><code>button_______ {\n  background-color: #145dbf;\n}\n&lt;/_______&gt;</code></pre>",
+      "hint": "Điền lớp giả di chuột và tên thẻ đóng CSS, cách nhau bằng dấu phẩy",
+      "placeholder": "Ví dụ: :hover, style",
+      "answer": ":hover, style",
+      "accepted_answers": [
+        ":hover, style",
+        "hover, style",
+        ":hover; style",
+        "hover; style"
+      ],
+      "explanation": "Dùng lớp giả <code>:hover</code> cho hiệu ứng di chuột và đóng bằng thẻ <code>&lt;/style&gt;</code>."
+    },
+    {
+      "no": 61,
+      "type": "essay",
+      "points": 1.0,
+      "question": "<b>[Phần III – Tìm và sửa lỗi mã nguồn (1,0 điểm)]</b> Đoạn mã HTML/CSS dưới đây có <b>4 lỗi sai</b>. Em hãy chỉ rõ từng lỗi và viết lại toàn bộ đoạn mã cho đúng:<pre><code>&lt;head&gt;\n  &lt;style&gt;\n    #btn-gui {\n      background-color: green\n      color: white;\n    }\n  &lt;/style&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;img href=\"banner.jpg\" alt=\"Ảnh bìa\"&gt;\n  &lt;a target=\"_blank\" src=\"https://hnue.edu.vn\"&gt;Trang chủ&lt;/a&gt;\n  &lt;button class=\"btn-gui\"&gt;Xác nhận&lt;/button&gt;\n&lt;/body&gt;</code></pre>",
+      "final_answer_hint": "Chỉ rõ 4 lỗi sai và viết lại đoạn mã hoàn chỉnh (hoặc chụp ảnh bài làm trong vở).",
+      "solution": "<b>4 lỗi sai cần sửa:</b><br>1. <code>#btn-gui</code>: Trong HTML dùng <code>class=\"btn-gui\"</code> nên trong CSS phải viết bộ chọn lớp <code>.btn-gui</code> (hoặc đổi HTML thành <code>id=\"btn-gui\"</code>).<br>2. <code>background-color: green</code>: Thiếu dấu chấm phẩy <code>;</code> ở cuối dòng.<br>3. <code>&lt;img href=\"banner.jpg\" alt=\"Ảnh bìa\"&gt;</code>: Thẻ ảnh dùng thuộc tính <code>src</code>, không dùng <code>href</code>.<br>4. <code>&lt;a target=\"_blank\" src=\"https://hnue.edu.vn\"&gt;</code>: Thẻ liên kết dùng thuộc tính <code>href</code>, không dùng <code>src</code>.<br><br><b>Mã nguồn sau khi sửa đúng:</b><pre><code>&lt;head&gt;\n  &lt;style&gt;\n    .btn-gui {\n      background-color: green;\n      color: white;\n    }\n  &lt;/style&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;img src=\"banner.jpg\" alt=\"Ảnh bìa\"&gt;\n  &lt;a target=\"_blank\" href=\"https://hnue.edu.vn\"&gt;Trang chủ&lt;/a&gt;\n  &lt;button class=\"btn-gui\"&gt;Xác nhận&lt;/button&gt;\n&lt;/body&gt;</code></pre>"
+    },
+    {
+      "no": 62,
+      "type": "essay",
+      "points": 3.0,
+      "question": "<b>[Phần IV – Tự luận thực hành code hoàn chỉnh (3,0 điểm)]</b><br>Em hãy tự tay viết mã nguồn hoàn chỉnh cho tệp <code>congthongtin.html</code> thiết kế <b>Cổng Thông Tin Học Sinh</b> đáp ứng đầy đủ các yêu cầu sau:<br><br><b>1. Cấu trúc &amp; Đầu trang (<code>&lt;header&gt;</code>) (0,5 điểm):</b><br>• Tiêu đề tab trình duyệt ghi: <i>Cổng thông tin học sinh</i>. Toàn trang dùng phông chữ <code>Arial</code>, màu nền <code>#eef2f7</code>.<br>• Thẻ <code>&lt;header&gt;</code> chứa tiêu đề lớn <code>&lt;h1&gt;</code> ghi <i>\"TRƯỜNG THCS ĐOÀN THỊ ĐIỂM\"</i> căn giữa, nền xanh đậm <code>#0d47a1</code>, chữ trắng, <code>padding: 15px</code>.<br><br><b>2. Khung Biểu mẫu Đăng nhập (1,5 điểm):</b><br>• Bên trong thẻ <code>&lt;main&gt;</code>, tạo khối <code>&lt;div class=\"login-box\"&gt;</code> rộng <code>380px</code>, nền trắng, căn giữa màn hình (<code>margin: 30px auto;</code>), <code>padding: 25px</code>, bo góc <code>12px</code>, đổ bóng nhẹ (<code>box-shadow</code>).<br>• Tiêu đề <code>&lt;h2&gt;</code> bên trong ghi <i>\"ĐĂNG NHẬP TÀI KHOẢN\"</i>, căn giữa, màu <code>#0d47a1</code>.<br>• Tạo thẻ <code>&lt;form&gt;</code> chứa đầy đủ các mục (có thẻ <code>&lt;label&gt;</code> liên kết <code>for</code>–<code>id</code>):<br>&nbsp;&nbsp;- <b>Tên đăng nhập:</b> Ô nhập <code>text</code>, có <code>placeholder</code> và <code>required</code>.<br>&nbsp;&nbsp;- <b>Mật khẩu:</b> Ô nhập <code>password</code>, có <code>placeholder</code> và <code>required</code>.<br>&nbsp;&nbsp;- <b>Vai trò:</b> Danh sách thả xuống (<code>&lt;select&gt;</code>) gồm 2 lựa chọn (<code>&lt;option&gt;</code>): <i>Học sinh</i> và <i>Giáo viên</i>.<br>&nbsp;&nbsp;- <b>Tùy chọn:</b> Ô tích chọn <code>checkbox</code> đi kèm nhãn <i>\"Ghi nhớ đăng nhập\"</i>.<br>&nbsp;&nbsp;- <b>Nút bấm:</b> Thẻ <code>&lt;button type=\"submit\"&gt;</code> ghi <i>\"Đăng nhập hệ thống\"</i>, rộng <code>100%</code>, nền <code>#1565c0</code>, chữ trắng in đậm, bỏ viền, bo góc <code>6px</code>, con trỏ hình bàn tay và đổi sang màu <code>#0d47a1</code> mượt mà trong <code>0.3s</code> khi di chuột qua (<code>:hover</code>).<br>• Tất cả các ô nhập <code>text</code>, <code>password</code> và <code>select</code> đều rộng <code>100%</code>, <code>padding: 10px</code>, bo góc <code>6px</code>, viền <code>1px solid #ccc</code> và dùng <code>box-sizing: border-box;</code>.<br><br><b>3. Bảng Lịch thi &amp; Chân trang (<code>&lt;footer&gt;</code>) (1,0 điểm):</b><br>• Ngay bên dưới khung đăng nhập, tạo một bảng <code>&lt;table&gt;</code> rộng <code>380px</code>, căn giữa màn hình, gộp viền đơn (<code>border-collapse: collapse;</code>), kẻ viền <code>1px solid #999</code> cho các ô. Bảng gồm 2 cột (<i>Môn thi</i>, <i>Ngày thi</i>) và 2 hàng dữ liệu tùy ý.<br>• Cuối trang dùng thẻ <code>&lt;footer&gt;</code> chứa đường kẻ ngang <code>&lt;hr&gt;</code> và dòng chữ bản quyền in nghiêng (<code>&lt;i&gt;</code>), căn giữa.",
+      "final_answer_hint": "Viết đầy đủ mã HTML + CSS vào ô trả lời bên trên hoặc viết ra giấy rồi chụp ảnh rõ nét gửi kèm.",
+      "solution": "<b>Mã nguồn chuẩn tham khảo (<code>congthongtin.html</code>):</b><pre><code>&lt;!DOCTYPE html&gt;\n&lt;html lang=\"vi\"&gt;\n&lt;head&gt;\n  &lt;meta charset=\"UTF-8\"&gt;\n  &lt;title&gt;Cổng thông tin học sinh&lt;/title&gt;\n  &lt;style&gt;\n    body {\n      margin: 0;\n      font-family: Arial, sans-serif;\n      background-color: #eef2f7;\n    }\n    header {\n      background-color: #0d47a1;\n      color: white;\n      text-align: center;\n      padding: 15px;\n    }\n    header h1 {\n      margin: 0;\n    }\n    .login-box {\n      width: 380px;\n      background-color: white;\n      margin: 30px auto;\n      padding: 25px;\n      border-radius: 12px;\n      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);\n      box-sizing: border-box;\n    }\n    .login-box h2 {\n      text-align: center;\n      color: #0d47a1;\n      margin-top: 0;\n    }\n    .form-group {\n      margin-bottom: 14px;\n    }\n    label {\n      display: block;\n      margin-bottom: 6px;\n      font-weight: bold;\n    }\n    input[type=\"text\"],\n    input[type=\"password\"],\n    select {\n      width: 100%;\n      padding: 10px;\n      border: 1px solid #ccc;\n      border-radius: 6px;\n      box-sizing: border-box;\n    }\n    .remember-row {\n      margin-bottom: 16px;\n    }\n    .remember-row label {\n      display: inline;\n      font-weight: normal;\n    }\n    button {\n      width: 100%;\n      padding: 12px;\n      background-color: #1565c0;\n      color: white;\n      font-weight: bold;\n      border: none;\n      border-radius: 6px;\n      cursor: pointer;\n      transition: 0.3s;\n    }\n    button:hover {\n      background-color: #0d47a1;\n    }\n    table {\n      width: 380px;\n      margin: 0 auto 30px;\n      border-collapse: collapse;\n      background-color: white;\n    }\n    th, td {\n      border: 1px solid #999;\n      padding: 8px 12px;\n      text-align: left;\n    }\n    footer {\n      text-align: center;\n      padding: 10px 20px 25px;\n      color: #555;\n    }\n  &lt;/style&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;header&gt;\n    &lt;h1&gt;TRƯỜNG THCS ĐOÀN THỊ ĐIỂM&lt;/h1&gt;\n  &lt;/header&gt;\n\n  &lt;main&gt;\n    &lt;div class=\"login-box\"&gt;\n      &lt;h2&gt;ĐĂNG NHẬP TÀI KHOẢN&lt;/h2&gt;\n      &lt;form&gt;\n        &lt;div class=\"form-group\"&gt;\n          &lt;label for=\"username\"&gt;Tên đăng nhập:&lt;/label&gt;\n          &lt;input type=\"text\" id=\"username\" placeholder=\"Nhập tên đăng nhập\" required&gt;\n        &lt;/div&gt;\n        &lt;div class=\"form-group\"&gt;\n          &lt;label for=\"password\"&gt;Mật khẩu:&lt;/label&gt;\n          &lt;input type=\"password\" id=\"password\" placeholder=\"Nhập mật khẩu\" required&gt;\n        &lt;/div&gt;\n        &lt;div class=\"form-group\"&gt;\n          &lt;label for=\"role\"&gt;Vai trò:&lt;/label&gt;\n          &lt;select id=\"role\"&gt;\n            &lt;option value=\"hoc-sinh\"&gt;Học sinh&lt;/option&gt;\n            &lt;option value=\"giao-vien\"&gt;Giáo viên&lt;/option&gt;\n          &lt;/select&gt;\n        &lt;/div&gt;\n        &lt;div class=\"remember-row\"&gt;\n          &lt;input type=\"checkbox\" id=\"remember\"&gt;\n          &lt;label for=\"remember\"&gt;Ghi nhớ đăng nhập&lt;/label&gt;\n        &lt;/div&gt;\n        &lt;button type=\"submit\"&gt;Đăng nhập hệ thống&lt;/button&gt;\n      &lt;/form&gt;\n    &lt;/div&gt;\n\n    &lt;table&gt;\n      &lt;tr&gt;\n        &lt;th&gt;Môn thi&lt;/th&gt;\n        &lt;th&gt;Ngày thi&lt;/th&gt;\n      &lt;/tr&gt;\n      &lt;tr&gt;\n        &lt;td&gt;Tin học 7&lt;/td&gt;\n        &lt;td&gt;15/12/2026&lt;/td&gt;\n      &lt;/tr&gt;\n      &lt;tr&gt;\n        &lt;td&gt;Toán 7&lt;/td&gt;\n        &lt;td&gt;16/12/2026&lt;/td&gt;\n      &lt;/tr&gt;\n    &lt;/table&gt;\n  &lt;/main&gt;\n\n  &lt;footer&gt;\n    &lt;hr&gt;\n    &lt;p&gt;&lt;i&gt;© 2026 Bản quyền thuộc về Trường THCS Đoàn Thị Điểm&lt;/i&gt;&lt;/p&gt;\n  &lt;/footer&gt;\n&lt;/body&gt;\n&lt;/html&gt;</code></pre>"
+    }
+  ]
+}
