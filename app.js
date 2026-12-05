@@ -144,7 +144,13 @@ const Utils = {
                 (child.tagName === "TD" || child.tagName === "TH") &&
                 (name === "colspan" || name === "rowspan") &&
                 /^\d+$/.test(attr.value);
-              if (!isTableSpan) {
+              const isTokenClass =
+                child.tagName === "SPAN" &&
+                name === "class" &&
+                /^tok-(tag|attr|str|blank|sel|prop|val|punct|comment)$/.test(
+                  attr.value.trim(),
+                );
+              if (!isTableSpan && !isTokenClass) {
                 child.removeAttribute(attr.name);
               }
             }

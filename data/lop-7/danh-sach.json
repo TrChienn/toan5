@@ -2,12 +2,12 @@
   "exams": [
     {
       "id": "tin-hoc-7-hk1-html-css",
-      "title": "Bộ đề ôn tập tổng hợp cuối HK I – Tin học 7 (HTML & CSS)",
+      "title": "Đề ôn tập tổng hợp Tin học TC – Lập trình Web (Bài 1–12)",
       "date": "2026-12-05",
       "duration": 0,
       "disable_timer": true,
       "term": "Học kỳ 1",
-      "topic": "Tin học 7: Thiết kế Web HTML & CSS",
+      "topic": "Tin học 7: Lập trình Web (Bài 1 đến Bài 12)",
       "file": "data/lop-7/tin-hoc-7.json"
     },
     {
