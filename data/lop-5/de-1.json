@@ -124,7 +124,7 @@
       "question": "Một thửa ruộng hình thang có tổng độ dài hai đáy là $80\\text{ m}$, chiều cao bằng trung bình cộng độ dài hai đáy. Diện tích thửa ruộng đó là:",
       "unit": "m²",
       "hint": "Chỉ nhập số (không cần gõ đơn vị m²)",
-      "placeholder": "Nhập diện tích (ví dụ: 1600)",
+      "placeholder": "Nhập diện tích (ví dụ: 450)",
       "answer": "1600",
       "accepted_answers": [
         "1600",
@@ -140,7 +140,7 @@
       "points": 0.5,
       "question": "Từ 5 thẻ: <code>[ 0 ]</code> <code>[ 1 ]</code> <code>[ 3 ]</code> <code>[ 7 ]</code> <code>[ , ]</code><br>• Số thập phân <b>nhỏ nhất</b> có $4$ chữ số khác nhau, trong đó phần nguyên gồm $1$ chữ số được lập từ các thẻ trên là: .............<br>• Số thập phân <b>lớn nhất</b> có $4$ chữ số khác nhau, trong đó phần nguyên gồm $1$ chữ số được lập từ các thẻ trên là: .............",
       "hint": "Nhập 2 số theo thứ tự (nhỏ nhất; lớn nhất), cách nhau bởi dấu chấm phẩy ;",
-      "placeholder": "Ví dụ: 0,137; 7,310",
+      "placeholder": "Ví dụ: 1,234; 9,876",
       "answer": "0,137; 7,310",
       "accepted_answers": [
         "0,137; 7,310",

@@ -1,0 +1,216 @@
+{
+  "id": "lop5-de-2",
+  "grade": 5,
+  "title": "Đề ôn tập Toán 5 – Phép chia số thập phân & Đơn vị đo lường",
+  "duration": 40,
+  "total_points": 10,
+  "questions": [
+    {
+      "no": 1,
+      "type": "mcq",
+      "points": 0.25,
+      "question": "<b>[Phần I]</b> Số thích hợp điền vào chỗ chấm để $56\\text{ g} = \\dots \\text{ kg}$ là:",
+      "options": {
+        "A": "$5{,}6$",
+        "B": "$0{,}56$",
+        "C": "$0{,}056$",
+        "D": "$56\\,000$"
+      },
+      "answer": "C",
+      "explanation": "Vì $1\\text{ kg} = 1000\\text{ g}$ nên $56\\text{ g} = \\dfrac{56}{1000}\\text{ kg} = 0{,}056\\text{ kg}$."
+    },
+    {
+      "no": 2,
+      "type": "mcq",
+      "points": 0.25,
+      "question": "<b>[Phần I]</b> Số thích hợp điền vào chỗ chấm của $13\\text{ dam} = \\dots \\text{ km}$ là:",
+      "options": {
+        "A": "$1{,}3$",
+        "B": "$0{,}013$",
+        "C": "$0{,}13$",
+        "D": "$1300$"
+      },
+      "answer": "C",
+      "explanation": "Vì $1\\text{ km} = 100\\text{ dam}$ nên $13\\text{ dam} = \\dfrac{13}{100}\\text{ km} = 0{,}13\\text{ km}$."
+    },
+    {
+      "no": 3,
+      "type": "mcq",
+      "points": 0.25,
+      "question": "<b>[Phần I]</b> Đổi $50\\,326\\text{ m}^2 = \\dots \\text{ ha } \\dots \\text{ m}^2$ ta được kết quả là:",
+      "options": {
+        "A": "$5\\text{ ha } 326\\text{ m}^2$",
+        "B": "$503\\text{ ha } 26\\text{ m}^2$",
+        "C": "$5\\text{ ha } 3260\\text{ m}^2$",
+        "D": "$50\\text{ ha } 326\\text{ m}^2$"
+      },
+      "answer": "A",
+      "explanation": "Vì $1\\text{ ha} = 10\\,000\\text{ m}^2$ nên $50\\,326\\text{ m}^2 = 50\\,000\\text{ m}^2 + 326\\text{ m}^2 = 5\\text{ ha } 326\\text{ m}^2$."
+    },
+    {
+      "no": 4,
+      "type": "mcq",
+      "points": 0.25,
+      "question": "<b>[Phần I]</b> Đổi $6\\text{ m}^3\\ 272\\text{ dm}^3$ sang đơn vị mét khối ta được kết quả là:",
+      "options": {
+        "A": "$62{,}72\\text{ m}^3$",
+        "B": "$6{,}0272\\text{ m}^3$",
+        "C": "$6{,}272\\text{ m}^3$",
+        "D": "$627{,}2\\text{ m}^3$"
+      },
+      "answer": "C",
+      "explanation": "Vì $1\\text{ m}^3 = 1000\\text{ dm}^3$ nên $272\\text{ dm}^3 = 0{,}272\\text{ m}^3$. Vậy $6\\text{ m}^3\\ 272\\text{ dm}^3 = 6{,}272\\text{ m}^3$."
+    },
+    {
+      "no": 5,
+      "type": "mcq",
+      "points": 0.25,
+      "question": "<b>[Phần I]</b> Phân số $\\dfrac{3}{5}\\text{ hm}^2$ bằng bao nhiêu mét vuông?",
+      "options": {
+        "A": "$600\\text{ m}^2$",
+        "B": "$6000\\text{ m}^2$",
+        "C": "$60\\text{ m}^2$",
+        "D": "$60\\,000\\text{ m}^2$"
+      },
+      "answer": "B",
+      "explanation": "Vì $1\\text{ hm}^2 = 10\\,000\\text{ m}^2$ nên $\\dfrac{3}{5}\\text{ hm}^2 = \\dfrac{3}{5} \\times 10\\,000 = 6000\\text{ m}^2$."
+    },
+    {
+      "no": 6,
+      "type": "mcq",
+      "points": 0.25,
+      "question": "<b>[Phần I]</b> Số thích hợp viết vào chỗ chấm để $276\\text{ phút} = \\dots \\text{ giờ}$ là:",
+      "options": {
+        "A": "$4{,}06$",
+        "B": "$2{,}36$",
+        "C": "$4{,}6$",
+        "D": "$4{,}36$"
+      },
+      "answer": "C",
+      "explanation": "Vì $1\\text{ giờ} = 60\\text{ phút}$ nên $276\\text{ phút} = 276 : 60 = 4{,}6\\text{ giờ}$."
+    },
+    {
+      "no": 7,
+      "type": "mcq",
+      "points": 0.25,
+      "question": "<b>[Phần I]</b> Đổi $3\\text{ kg } 125\\text{ g}$ sang đơn vị ki-lô-gam ta được kết quả là:",
+      "options": {
+        "A": "$31{,}25\\text{ kg}$",
+        "B": "$3{,}0125\\text{ kg}$",
+        "C": "$3{,}125\\text{ kg}$",
+        "D": "$312{,}5\\text{ kg}$"
+      },
+      "answer": "C",
+      "explanation": "Vì $125\\text{ g} = 0{,}125\\text{ kg}$ nên $3\\text{ kg } 125\\text{ g} = 3{,}125\\text{ kg}$."
+    },
+    {
+      "no": 8,
+      "type": "mcq",
+      "points": 0.25,
+      "question": "<b>[Phần I]</b> Số thích hợp điền vào chỗ chấm để $1\\text{ dm}^3\\ 9\\text{ cm}^3 = \\dots \\text{ cm}^3$ là:",
+      "options": {
+        "A": "$19$",
+        "B": "$109$",
+        "C": "$1009$",
+        "D": "$1900$"
+      },
+      "answer": "C",
+      "explanation": "Vì $1\\text{ dm}^3 = 1000\\text{ cm}^3$ nên $1\\text{ dm}^3\\ 9\\text{ cm}^3 = 1000 + 9 = 1009\\text{ cm}^3$."
+    },
+    {
+      "no": 9,
+      "type": "mcq",
+      "points": 0.25,
+      "question": "<b>[Phần I]</b> Đổi $0{,}4\\text{ giờ}$ sang đơn vị phút ta được kết quả là:",
+      "options": {
+        "A": "$40\\text{ phút}$",
+        "B": "$24\\text{ phút}$",
+        "C": "$4\\text{ phút}$",
+        "D": "$20\\text{ phút}$"
+      },
+      "answer": "B",
+      "explanation": "Ta có $0{,}4\\text{ giờ} = 0{,}4 \\times 60 = 24\\text{ phút}$."
+    },
+    {
+      "no": 10,
+      "type": "true_false",
+      "points": 1.0,
+      "question": "<b>[Phần II – Trắc nghiệm Đúng/Sai]</b> Xét tính đúng, sai của các khẳng định sau đây về đơn vị đo lường và phép chia số thập phân:",
+      "sub_items": [
+        {
+          "key": "a",
+          "text": "$2\\text{ giờ } 30\\text{ phút} = 2{,}3\\text{ giờ}$.",
+          "answer": false,
+          "explanation": "Vì $30\\text{ phút} = 0{,}5\\text{ giờ}$ nên $2\\text{ giờ } 30\\text{ phút} = 2{,}5\\text{ giờ}$ (không phải $2{,}3\\text{ giờ}$)."
+        },
+        {
+          "key": "b",
+          "text": "Năm $1010$ (năm Lý Thái Tổ dời đô ra Thăng Long) thuộc thế kỉ XI.",
+          "answer": true,
+          "explanation": "Thế kỉ XI tính từ năm $1001$ đến năm $1100$, nên năm $1010$ thuộc thế kỉ XI."
+        },
+        {
+          "key": "c",
+          "text": "Trong bảng đơn vị đo thể tích, đơn vị lớn gấp $100$ lần đơn vị bé hơn tiếp liền.",
+          "answer": false,
+          "explanation": "Trong bảng đơn vị đo thể tích, hai đơn vị tiếp liền hơn kém nhau $1000$ lần (không phải $100$ lần)."
+        },
+        {
+          "key": "d",
+          "text": "Kết quả của phép chia $0{,}3068 : 0{,}26$ là $1{,}18$.",
+          "answer": true,
+          "explanation": "Ta có $0{,}3068 : 0{,}26 = 30{,}68 : 26 = 1{,}18$."
+        }
+      ]
+    },
+    {
+      "no": 11,
+      "type": "short_answer",
+      "points": 0.5,
+      "question": "<b>[Phần III – Trả lời ngắn]</b> Một tấm bìa hình chữ nhật có diện tích là $75{,}52\\text{ dm}^2$ và chiều dài là $32\\text{ dm}$. Hỏi chiều rộng của tấm bìa đó bằng bao nhiêu mét?",
+      "unit": "m",
+      "hint": "Chỉ nhập số thập phân theo đơn vị mét (ví dụ: 1,45)",
+      "placeholder": "Nhập kết quả (ví dụ: 1,45)",
+      "answer": "0,236",
+      "accepted_answers": [
+        "0,236",
+        "0.236",
+        "0,236m",
+        "0.236m"
+      ],
+      "explanation": "Chiều rộng tấm bìa theo đề-xi-mét là $75{,}52 : 32 = 2{,}36\\text{ (dm)}$. Đổi $2{,}36\\text{ dm} = 0{,}236\\text{ m}$."
+    },
+    {
+      "no": 12,
+      "type": "short_answer",
+      "points": 0.5,
+      "question": "<b>[Phần III – Trả lời ngắn]</b> Một người đi xe đạp khởi hành từ A lúc $7\\text{ giờ } 45\\text{ phút}$ và đến B lúc $11\\text{ giờ}$. Biết dọc đường người đó nghỉ $25\\text{ phút}$. Hỏi thời gian người đó thực sự đạp xe trên đường là bao nhiêu phút?",
+      "unit": "phút",
+      "hint": "Chỉ nhập số phút (ví dụ: 120)",
+      "placeholder": "Nhập kết quả (ví dụ: 120)",
+      "answer": "170",
+      "accepted_answers": [
+        "170",
+        "170 phút",
+        "170 phut"
+      ],
+      "explanation": "Tổng thời gian từ lúc đi đến lúc đến là $11\\text{ giờ} - 7\\text{ giờ } 45\\text{ phút} = 3\\text{ giờ } 15\\text{ phút} = 195\\text{ phút}$. Trừ thời gian nghỉ $25\\text{ phút}$, thời gian thực sự đạp xe là $195 - 25 = 170\\text{ (phút)}$."
+    },
+    {
+      "no": 13,
+      "type": "essay",
+      "points": 2.75,
+      "question": "<b>[Phần IV – Bài 1 (2,75 điểm)]</b> Đặt tính rồi tính:<br>a) $75{,}52 : 32$ <i>(0,5 điểm)</i><br>b) $882 : 36$ <i>(0,75 điểm)</i><br>c) $702 : 7{,}2$ <i>(0,75 điểm)</i><br>d) $98{,}165 : 4{,}63$ <i>(0,75 điểm)</i>",
+      "final_answer_hint": "Đặt tính cẩn thận vào vở rồi chụp ảnh bài làm (có thể gõ thêm kết quả 4 ý a, b, c, d).",
+      "solution": "<b>Kết quả đặt tính rồi tính:</b><br>a) $75{,}52 : 32 = 2{,}36$<br>b) $882 : 36 = 24{,}5$<br>c) $702 : 7{,}2 = 7020 : 72 = 97{,}5$<br>d) $98{,}165 : 4{,}63 = 9816{,}5 : 463$: nếu lấy $2$ chữ số ở phần thập phân thì thương là $21{,}20$ (hay $21{,}2$) và số dư là $0{,}009$ (kiểm tra: $4{,}63 \\times 21{,}2 + 0{,}009 = 98{,}165$; chia tiếp được $\\approx 21{,}2019$)."
+    },
+    {
+      "no": 14,
+      "type": "essay",
+      "points": 3.0,
+      "question": "<b>[Phần IV – Bài 2 (3,0 điểm)]</b> Giải bài toán sau:<br>Biết $\\dfrac{2}{5}$ chiều dài của một mảnh đất hình chữ nhật là $10\\text{ m}$, chiều dài hơn chiều rộng $7\\text{ m}$.<br>a) Tính diện tích của mảnh đất hình chữ nhật đó theo đơn vị mét vuông và héc-ta.<br>b) Người ta dùng $\\dfrac{3}{4}$ diện tích mảnh đất để trồng rau, cứ mỗi mét vuông thu hoạch được $4{,}5\\text{ kg}$ rau. Hỏi trên cả mảnh đất đó người ta thu hoạch được bao nhiêu tạ rau?",
+      "final_answer_hint": "Trình bày đầy đủ lời giải hai câu a, b kèm đơn vị và chụp ảnh bài làm trong vở.",
+      "solution": "<b>Bài giải:</b><br>Chiều dài mảnh đất hình chữ nhật là:<br>$$10 : \\frac{2}{5} = 25\\text{ (m)}$$<br>Chiều rộng mảnh đất hình chữ nhật là:<br>$$25 - 7 = 18\\text{ (m)}$$<br><b>a)</b> Diện tích mảnh đất hình chữ nhật là:<br>$$25 \\times 18 = 450\\text{ (m}^2)$$<br>Đổi: $450\\text{ m}^2 = 0{,}045\\text{ ha}$.<br><b>b)</b> Diện tích phần đất trồng rau là:<br>$$450 \\times \\frac{3}{4} = 337{,}5\\text{ (m}^2)$$<br>Số ki-lô-gam rau thu hoạch được là:<br>$$337{,}5 \\times 4{,}5 = 1518{,}75\\text{ (kg)}$$<br>Đổi: $1518{,}75\\text{ kg} = 15{,}1875\\text{ tạ}$.<br><b>Đáp số:</b> a) $450\\text{ m}^2$; $0{,}045\\text{ ha}$; b) $15{,}1875\\text{ tạ rau}$."
+    }
+  ]
+}
