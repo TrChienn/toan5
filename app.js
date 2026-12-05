@@ -2382,25 +2382,17 @@ const UI = {
     }
   },
 
-  async handleCancelExamClick() {
+  handleCancelExamClick() {
     if (this.state.isSubmitting || !this.state.currentExam) return;
 
-    const confirmed = await this.openModal(
-      "Hủy không làm bài này nữa?",
-      "Bài sẽ KHÔNG được nộp, không gọi AI chấm điểm và bản nháp hiện tại sẽ bị xóa để quay về trang chọn đề.",
-      "Hủy bài làm",
-      "Làm tiếp",
-    );
-    if (!confirmed) return;
-
+    const exam = this.state.currentExam;
+    const studentName = this.state.studentName;
     Timer.stop();
-    Storage.clearDraft(
-      this.state.currentExam.grade,
-      this.state.currentExam.id,
-      this.state.studentName,
-    );
+    Storage.clearDraft(exam.grade, exam.id, studentName);
     this.state.currentExam = null;
     this.state.answers = {};
+    this.state.lastSubmittedPayload = null;
+    this.state.lastGradedResult = null;
     this.goHome();
   },
 
