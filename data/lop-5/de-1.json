@@ -1,0 +1,197 @@
+{
+  "id": "lop5-de-1",
+  "grade": 5,
+  "title": "Đề ôn tập Toán 5 – Số thập phân & Hình học (Thang điểm 10)",
+  "duration": 40,
+  "total_points": 10,
+  "questions": [
+    {
+      "no": 1,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Chữ số $7$ trong số thập phân $135{,}279$ thuộc hàng nào?",
+      "options": {
+        "A": "Hàng đơn vị",
+        "B": "Hàng phần mười",
+        "C": "Hàng phần trăm",
+        "D": "Hàng phần nghìn"
+      },
+      "answer": "C",
+      "explanation": "Trong số $135{,}279$, sau dấu phẩy lần lượt là hàng phần mười ($2$), hàng phần trăm ($7$), hàng phần nghìn ($9$). Vậy chữ số $7$ thuộc hàng phần trăm."
+    },
+    {
+      "no": 2,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Hỗn số $3\\dfrac{4}{5}$ được viết dưới dạng số thập phân là:",
+      "options": {
+        "A": "$3{,}4$",
+        "B": "$3{,}8$",
+        "C": "$3{,}45$",
+        "D": "$3{,}5$"
+      },
+      "answer": "B",
+      "explanation": "Ta có $\\dfrac{4}{5} = \\dfrac{8}{10} = 0{,}8$, nên $3\\dfrac{4}{5} = 3{,}8$."
+    },
+    {
+      "no": 3,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Kết quả của phép tính nhẩm $42{,}5 : 0{,}01$ là:",
+      "options": {
+        "A": "$0{,}425$",
+        "B": "$4{,}25$",
+        "C": "$425$",
+        "D": "$4250$"
+      },
+      "answer": "D",
+      "explanation": "Chia cho $0{,}01$ tức là nhân với $100$: $42{,}5 : 0{,}01 = 42{,}5 \\times 100 = 4250$."
+    },
+    {
+      "no": 4,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Một cửa hàng nhập về $1{,}5$ tấn gạo. Ngày thứ nhất cửa hàng bán được $450\\text{ kg}$ gạo. Số gạo còn lại chưa bán là:",
+      "options": {
+        "A": "$1{,}05$ tấn",
+        "B": "$10{,}5$ tấn",
+        "C": "$1{,}455$ tấn",
+        "D": "$0{,}05$ tấn"
+      },
+      "answer": "A",
+      "explanation": "Đổi $450\\text{ kg} = 0{,}45\\text{ tấn}$. Số gạo còn lại chưa bán là $1{,}5 - 0{,}45 = 1{,}05\\text{ (tấn)}$."
+    },
+    {
+      "no": 5,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Diện tích hình tam giác có độ dài đáy $a = 12\\text{ cm}$ và chiều cao $h = 0{,}8\\text{ dm}$ là:",
+      "options": {
+        "A": "$96\\text{ cm}^2$",
+        "B": "$48\\text{ cm}^2$",
+        "C": "$4{,}8\\text{ cm}^2$",
+        "D": "$96\\text{ dm}^2$"
+      },
+      "answer": "B",
+      "explanation": "Đổi $h = 0{,}8\\text{ dm} = 8\\text{ cm}$. Diện tích tam giác là $S = \\dfrac{12 \\times 8}{2} = 48\\text{ (cm}^2)$."
+    },
+    {
+      "no": 6,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Số thập phân thích hợp điền vào chỗ chấm $2{,}08 < \\dots\\dots\\dots < 2{,}09$ là:",
+      "options": {
+        "A": "$2{,}080$",
+        "B": "$2{,}085$",
+        "C": "$2{,}091$",
+        "D": "$2{,}85$"
+      },
+      "answer": "B",
+      "explanation": "Vì $2{,}08 = 2{,}080$ và $2{,}09 = 2{,}090$ nên số nằm giữa là $2{,}085$."
+    },
+    {
+      "no": 7,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Một biển báo giao thông hình tròn có bán kính $0{,}3\\text{ m}$. Diện tích của biển báo đó là:",
+      "options": {
+        "A": "$0{,}2826\\text{ m}^2$",
+        "B": "$1{,}884\\text{ m}^2$",
+        "C": "$0{,}942\\text{ m}^2$",
+        "D": "$0{,}09\\text{ m}^2$"
+      },
+      "answer": "A",
+      "explanation": "Diện tích hình tròn là $S = 0{,}3 \\times 0{,}3 \\times 3{,}14 = 0{,}09 \\times 3{,}14 = 0{,}2826\\text{ (m}^2)$."
+    },
+    {
+      "no": 8,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Phép tính nào dưới đây có kết quả <b>không đúng</b>?",
+      "options": {
+        "A": "$12{,}36 : 10 = 1{,}236$",
+        "B": "$2{,}098 : 0{,}01 = 209{,}8$",
+        "C": "$72{,}02 \\times 0{,}001 = 0{,}7202$",
+        "D": "$6{,}82 \\times 0{,}1 = 0{,}682$"
+      },
+      "answer": "C",
+      "explanation": "Khi nhân $72{,}02$ với $0{,}001$, ta dịch dấu phẩy sang trái $3$ chữ số được $0{,}07202$ (không phải $0{,}7202$)."
+    },
+    {
+      "no": 9,
+      "type": "short_answer",
+      "points": 0.5,
+      "question": "Một thửa ruộng hình thang có tổng độ dài hai đáy là $80\\text{ m}$, chiều cao bằng trung bình cộng độ dài hai đáy. Diện tích thửa ruộng đó là:",
+      "unit": "m²",
+      "hint": "Chỉ nhập số (không cần gõ đơn vị m²)",
+      "placeholder": "Nhập diện tích (ví dụ: 1600)",
+      "answer": "1600",
+      "accepted_answers": [
+        "1600",
+        "1.600",
+        "1600m2",
+        "1600m²"
+      ],
+      "explanation": "Chiều cao thửa ruộng là $80 : 2 = 40\\text{ (m)}$. Diện tích thửa ruộng là $\\dfrac{80 \\times 40}{2} = 1600\\text{ (m}^2)$."
+    },
+    {
+      "no": 10,
+      "type": "short_answer",
+      "points": 0.5,
+      "question": "Từ 5 thẻ: <code>[ 0 ]</code> <code>[ 1 ]</code> <code>[ 3 ]</code> <code>[ 7 ]</code> <code>[ , ]</code><br>• Số thập phân <b>nhỏ nhất</b> có $4$ chữ số khác nhau, trong đó phần nguyên gồm $1$ chữ số được lập từ các thẻ trên là: .............<br>• Số thập phân <b>lớn nhất</b> có $4$ chữ số khác nhau, trong đó phần nguyên gồm $1$ chữ số được lập từ các thẻ trên là: .............",
+      "hint": "Nhập 2 số theo thứ tự (nhỏ nhất; lớn nhất), cách nhau bởi dấu chấm phẩy ;",
+      "placeholder": "Ví dụ: 0,137; 7,310",
+      "answer": "0,137; 7,310",
+      "accepted_answers": [
+        "0,137; 7,310",
+        "0,137 - 7,310",
+        "0,137 / 7,310",
+        "0,137 và 7,310",
+        "0.137; 7.310",
+        "0,137; 7,31",
+        "0.137; 7.31"
+      ],
+      "explanation": "• Số nhỏ nhất có phần nguyên $1$ chữ số và $4$ chữ số khác nhau: chọn phần nguyên nhỏ nhất là $0$, phần thập phân xếp tăng dần $1, 3, 7$ được $0{,}137$.<br>• Số lớn nhất có phần nguyên $1$ chữ số và $4$ chữ số khác nhau: chọn phần nguyên lớn nhất là $7$, phần thập phân xếp giảm dần $3, 1, 0$ được $7{,}310$."
+    },
+    {
+      "no": 11,
+      "type": "essay",
+      "points": 1.0,
+      "question": "<b>[Phần II – Bài 1 (1,0 điểm)]</b> Đặt tính rồi tính:<br>a) $528{,}35 + 29{,}47$<br>b) $105{,}4 - 48{,}26$<br>c) $16{,}25 \\times 4{,}8$<br>d) $91{,}08 : 1{,}8$",
+      "final_answer_hint": "Đặt tính thẳng hàng vào vở rồi chụp ảnh bài làm (có thể gõ thêm kết quả 4 ý a, b, c, d).",
+      "solution": "<b>Kết quả:</b><br>a) $528{,}35 + 29{,}47 = 557{,}82$<br>b) $105{,}4 - 48{,}26 = 57{,}14$<br>c) $16{,}25 \\times 4{,}8 = 78$ (hay $78{,}000$)<br>d) $91{,}08 : 1{,}8 = 910{,}8 : 18 = 50{,}6$"
+    },
+    {
+      "no": 12,
+      "type": "essay",
+      "points": 1.0,
+      "question": "<b>[Phần II – Bài 2 (1,0 điểm)]</b> Viết số thập phân hoặc số thích hợp vào chỗ chấm:<br>a) $5\\text{ m } 8\\text{ cm} = \\dots\\dots\\dots\\text{ m}$<br>b) $2\\text{ tấn } 45\\text{ kg} = \\dots\\dots\\dots\\text{ tấn}$<br>c) $4{,}5\\text{ ha} = \\dots\\dots\\dots\\text{ m}^2$<br>d) $0{,}8\\text{ km}^2 = \\dots\\dots\\dots\\text{ ha}$",
+      "final_answer_hint": "Ghi đáp án đầy đủ 4 ý a, b, c, d hoặc chụp ảnh bài làm trong vở.",
+      "solution": "a) $5\\text{ m } 8\\text{ cm} = 5{,}08\\text{ m}$<br>b) $2\\text{ tấn } 45\\text{ kg} = 2{,}045\\text{ tấn}$<br>c) $4{,}5\\text{ ha} = 45\\,000\\text{ m}^2$<br>d) $0{,}8\\text{ km}^2 = 80\\text{ ha}$"
+    },
+    {
+      "no": 13,
+      "type": "essay",
+      "points": 1.0,
+      "question": "<b>[Phần II – Bài 3 (1,0 điểm)]</b> Hoàn thành bảng làm tròn các số thập phân dưới đây:<table><thead><tr><th>Số thập phân</th><th>Làm tròn đến số tự nhiên</th><th>Làm tròn đến hàng phần mười</th><th>Làm tròn đến hàng phần trăm</th></tr></thead><tbody><tr><td>$15{,}384$</td><td>……….</td><td>……….</td><td>……….</td></tr><tr><td>$8{,}726$</td><td>……….</td><td>……….</td><td>……….</td></tr><tr><td>$120{,}459$</td><td>……….</td><td>……….</td><td>……….</td></tr><tr><td>$0{,}695$</td><td>……….</td><td>……….</td><td>……….</td></tr></tbody></table>",
+      "final_answer_hint": "Kẻ bảng vào vở, điền đầy đủ kết quả làm tròn rồi chụp ảnh bài làm (hoặc nhập từng dòng vào ô trả lời).",
+      "solution": "<b>Bảng kết quả làm tròn đúng:</b><br>• $15{,}384$: Số tự nhiên: $15$ | Hàng phần mười: $15{,}4$ | Hàng phần trăm: $15{,}38$<br>• $8{,}726$: Số tự nhiên: $9$ | Hàng phần mười: $8{,}7$ | Hàng phần trăm: $8{,}73$<br>• $120{,}459$: Số tự nhiên: $120$ | Hàng phần mười: $120{,}5$ | Hàng phần trăm: $120{,}46$<br>• $0{,}695$: Số tự nhiên: $1$ | Hàng phần mười: $0{,}7$ | Hàng phần trăm: $0{,}70$ (hay $0{,}7$)"
+    },
+    {
+      "no": 14,
+      "type": "essay",
+      "points": 1.5,
+      "question": "<b>[Phần II – Bài 4 (1,5 điểm)]</b> Một mảnh đất hình thang có đáy lớn $50\\text{ m}$, đáy bé bằng $\\dfrac{3}{5}$ đáy lớn, chiều cao là $25\\text{ m}$.<br>a) Tính diện tích mảnh đất đó theo đơn vị mét vuông; theo đơn vị héc-ta.<br>b) Người ta dùng $\\dfrac{2}{5}$ diện tích mảnh đất để trồng rau. Tính diện tích phần đất trồng rau.",
+      "final_answer_hint": "Trình bày đầy đủ lời giải hai câu a, b kèm đơn vị và chụp ảnh bài làm trong vở.",
+      "solution": "<b>Bài giải:</b><br>Đáy bé của mảnh đất hình thang là:<br>$$50 \\times \\frac{3}{5} = 30\\text{ (m)}$$<br><b>a)</b> Diện tích mảnh đất hình thang là:<br>$$\\frac{(50 + 30) \\times 25}{2} = 1000\\text{ (m}^2)$$<br>Đổi: $1000\\text{ m}^2 = 0{,}1\\text{ ha}$.<br><b>b)</b> Diện tích phần đất trồng rau là:<br>$$1000 \\times \\frac{2}{5} = 400\\text{ (m}^2)\\text{ (hay } 0{,}04\\text{ ha)}$$<br><b>Đáp số:</b> a) $1000\\text{ m}^2$; $0{,}1\\text{ ha}$; b) $400\\text{ m}^2$ (hay $0{,}04\\text{ ha}$)."
+    },
+    {
+      "no": 15,
+      "type": "essay",
+      "points": 0.5,
+      "question": "<b>[Phần II – Bài 5 (0,5 điểm)]</b> Tính bằng cách thuận tiện nhất (yêu cầu trình bày rõ ràng):<br>$$3{,}6 \\times 4{,}25 + 3{,}6 \\times 6{,}75 - 3{,}6$$",
+      "final_answer_hint": "Trình bày đầy đủ các bước đặt thừa số chung $3{,}6$ và chụp ảnh bài làm trong vở.",
+      "solution": "<b>Bài giải:</b><br>$$3{,}6 \\times 4{,}25 + 3{,}6 \\times 6{,}75 - 3{,}6$$<br>$$= 3{,}6 \\times 4{,}25 + 3{,}6 \\times 6{,}75 - 3{,}6 \\times 1$$<br>$$= 3{,}6 \\times (4{,}25 + 6{,}75 - 1)$$<br>$$= 3{,}6 \\times (11 - 1)$$<br>$$= 3{,}6 \\times 10 = 36$$"
+    }
+  ]
+}
