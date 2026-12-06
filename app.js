@@ -6,7 +6,7 @@
  */
 const CONFIG = {
   GAS_URL:
-    "https://script.google.com/macros/s/AKfycbxWkAjI5YksRBPYXYaLMb_3-wMHstojwOhp413M_eDnGtJqYb2VvnCj0q7tefbym9R3hQ/exec",
+    "https://script.google.com/macros/s/AKfycbzfBvYLBibXj5Fa2Zae1Vro6v-NmRuHWwj4NN3-Ild6xYXoqIUJ2N-FgX0cQMh3-_WMZQ/exec",
   SECRET_TOKEN: "TOAN5_HANOI_2026",
   DATA_GRADES_PATH: "data/grades.json",
   SHOW_DISABLED_GRADES: false,
