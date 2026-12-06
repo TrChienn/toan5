@@ -4,11 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#1d4ed8" />
     <meta
       name="description"
       content="Hệ thống ôn tập và luyện đề Toán (Lớp 5, 6, 7, 8, 9) theo chương trình GDPT 2018, sẵn sàng mở rộng từ Lớp 1 đến Lớp 12."
     />
     <title>Ôn Tập Toán (Lớp 5 – 9) • Luyện Đề Hằng Ngày</title>
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="manifest.webmanifest" />
 
     <!-- Font chữ tiếng Việt rõ nét -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -35,8 +38,8 @@
       crossorigin="anonymous"
     ></script>
 
-    <link rel="stylesheet" href="style.css?v=20261205-1" />
-    <script defer src="app.js?v=20261205-1"></script>
+    <link rel="stylesheet" href="style.css?v=20261205-2" />
+    <script defer src="app.js?v=20261205-2"></script>
   </head>
   <body data-level="thcs">
     <a href="#main-content" class="skip-link">Bỏ qua tới nội dung chính</a>
@@ -54,6 +57,21 @@
         <div id="header-grade-badge" class="header-grade-badge hidden"></div>
       </div>
     </header>
+
+    <!-- Thanh thông báo khi đang ngoại tuyến -->
+    <div
+      id="offline-banner"
+      class="offline-banner hidden"
+      role="status"
+      aria-live="polite"
+    >
+      <div class="container offline-inner">
+        <span
+          >📡 Bạn đang ngoại tuyến (Offline). Bạn vẫn làm được các đề đã tải;
+          bài nộp sẽ lưu tạm trên máy và tự gửi khi có mạng.</span
+        >
+      </div>
+    </div>
 
     <!-- Thanh thông báo bài nộp chờ gửi lại khi có mạng -->
     <div

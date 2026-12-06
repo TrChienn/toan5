@@ -222,17 +222,42 @@ const Utils = {
     if (!rootElement || typeof window.renderMathInElement !== "function") {
       return;
     }
-    try {
-      window.renderMathInElement(rootElement, {
-        delimiters: [
-          { left: "$$", right: "$$", display: true },
-          { left: "$", right: "$", display: false },
-        ],
-        throwOnError: false,
-      });
-    } catch (err) {
-      console.warn("KaTeX render cảnh báo:", err);
+    const renderOptions = {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "$", right: "$", display: false },
+      ],
+      throwOnError: false,
+    };
+    const renderSingle = (target) => {
+      try {
+        window.renderMathInElement(target, renderOptions);
+      } catch (err) {
+        console.warn("KaTeX render cảnh báo:", err);
+      }
+    };
+
+    const cards =
+      typeof rootElement.querySelectorAll === "function"
+        ? Array.from(rootElement.querySelectorAll(".question-card"))
+        : [];
+    if (cards.length > 20 && typeof window.requestAnimationFrame === "function") {
+      const chunkSize = 10;
+      let idx = 0;
+      const runBatch = () => {
+        const end = Math.min(idx + chunkSize, cards.length);
+        for (; idx < end; idx++) {
+          renderSingle(cards[idx]);
+        }
+        if (idx < cards.length) {
+          window.requestAnimationFrame(runBatch);
+        }
+      };
+      window.requestAnimationFrame(runBatch);
+      return;
     }
+
+    renderSingle(rootElement);
   },
 
   formatPoints(num) {
@@ -339,6 +364,36 @@ const Storage = {
       localStorage.removeItem(this.getDraftKey(grade, examId, studentName));
     } catch {
       // Bỏ qua
+    }
+  },
+
+  pruneOldDrafts(maxAgeDays = 30) {
+    try {
+      if (
+        typeof localStorage.length !== "number" ||
+        typeof localStorage.key !== "function"
+      ) {
+        return 0;
+      }
+      const cutoff = Date.now() - maxAgeDays * 24 * 60 * 60 * 1000;
+      const toRemove = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (!key || !key.startsWith(this.KEY_DRAFT_PREFIX)) continue;
+        try {
+          const parsed = JSON.parse(localStorage.getItem(key) || "null");
+          const ts = parsed && Number(parsed.updatedAt || parsed.startTime || 0);
+          if (ts > 0 && ts < cutoff) {
+            toRemove.push(key);
+          }
+        } catch {
+          toRemove.push(key);
+        }
+      }
+      toRemove.forEach((k) => localStorage.removeItem(k));
+      return toRemove.length;
+    } catch {
+      return 0;
     }
   },
 
@@ -549,34 +604,60 @@ const Storage = {
  * === TẢI VÀ KIỂM TRA SCHEMA JSON ===
  */
 const ExamLoader = {
-  async fetchJson(relativePath) {
+  _cache: new Map(),
+  _ttlMs: 5 * 60 * 1000,
+
+  clearCache() {
+    this._cache.clear();
+  },
+
+  async fetchJson(relativePath, forceRefresh = false) {
+    const now = Date.now();
+    if (!forceRefresh) {
+      const cached = this._cache.get(relativePath);
+      if (cached && now - cached.ts < this._ttlMs) {
+        return cached.data;
+      }
+    }
+
+    const isOffline =
+      typeof navigator !== "undefined" && navigator.onLine === false;
     const sep = relativePath.includes("?") ? "&" : "?";
-    const url = `${relativePath}${sep}v=${Date.now()}`;
-    const res = await fetch(url, { cache: "no-store" });
+    const url =
+      forceRefresh || !isOffline
+        ? `${relativePath}${sep}v=${now}`
+        : relativePath;
+
+    const res = await fetch(url, {
+      cache: forceRefresh ? "no-store" : "default",
+    });
     if (!res.ok) {
       throw new Error(
         `Không tải được tệp "${relativePath}" (mã lỗi ${res.status}).`,
       );
     }
+    let parsed;
     try {
-      return await res.json();
+      parsed = await res.json();
     } catch {
       throw new Error(
         `Tệp "${relativePath}" bị lỗi cú pháp JSON. Giáo viên vui lòng kiểm tra lại dấu phẩy hoặc dấu \\\\.`,
       );
     }
+    this._cache.set(relativePath, { ts: now, data: parsed });
+    return parsed;
   },
 
-  async loadGradesConfig() {
-    const data = await this.fetchJson(CONFIG.DATA_GRADES_PATH);
+  async loadGradesConfig(forceRefresh = false) {
+    const data = await this.fetchJson(CONFIG.DATA_GRADES_PATH, forceRefresh);
     if (!data || !Array.isArray(data.levels) || !Array.isArray(data.grades)) {
       throw new Error('Tệp grades.json phải có mảng "levels" và "grades".');
     }
     return data;
   },
 
-  async loadExamList(gradeConfig) {
-    const data = await this.fetchJson(gradeConfig.examListPath);
+  async loadExamList(gradeConfig, forceRefresh = false) {
+    const data = await this.fetchJson(gradeConfig.examListPath, forceRefresh);
     if (!data || !Array.isArray(data.exams)) {
       throw new Error(
         `Tệp "${gradeConfig.examListPath}" phải có mảng "exams".`,
@@ -598,10 +679,10 @@ const ExamLoader = {
       .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
   },
 
-  async loadStudentList(gradeConfig) {
+  async loadStudentList(gradeConfig, forceRefresh = false) {
     if (!gradeConfig || !gradeConfig.studentsPath) return [];
     try {
-      const list = await this.fetchJson(gradeConfig.studentsPath);
+      const list = await this.fetchJson(gradeConfig.studentsPath, forceRefresh);
       if (!Array.isArray(list)) return [];
       return list
         .map((name) => Utils.normalizeStudentName(name))
@@ -611,8 +692,8 @@ const ExamLoader = {
     }
   },
 
-  async loadExam(filePath) {
-    const exam = await this.fetchJson(filePath);
+  async loadExam(filePath, forceRefresh = false) {
+    const exam = await this.fetchJson(filePath, forceRefresh);
     const errors = this.validateExam(exam);
     if (errors.length > 0) {
       throw new Error(`Đề thi có lỗi cấu trúc:\n- ${errors.join("\n- ")}`);
@@ -1355,15 +1436,52 @@ const UI = {
 
   init() {
     this.cacheElements();
+    Storage.pruneOldDrafts();
     this.debouncedSaveDraft = Utils.debounce(
       () => this.persistDraft(),
       CONFIG.DRAFT_DEBOUNCE_MS,
     );
     this.setRouteHash("home", false);
     this.bindEvents();
+    this.refreshNetworkStatus();
+    this.registerServiceWorker();
     this.loadInitialData();
     this.refreshPendingBanner();
     this.tryFlushPendingQueue();
+  },
+
+  refreshNetworkStatus() {
+    const banner = this.els["offline-banner"];
+    if (!banner) return;
+    const isOffline =
+      typeof navigator !== "undefined" && navigator.onLine === false;
+    banner.classList.toggle("hidden", !isOffline);
+  },
+
+  registerServiceWorker() {
+    try {
+      if (
+        typeof navigator === "undefined" ||
+        !("serviceWorker" in navigator) ||
+        typeof window === "undefined" ||
+        !window.location
+      ) {
+        return;
+      }
+      const proto = window.location.protocol;
+      const host = window.location.hostname;
+      if (
+        proto === "https:" ||
+        host === "localhost" ||
+        host === "127.0.0.1"
+      ) {
+        navigator.serviceWorker.register("./sw.js").catch((err) => {
+          console.warn("Không đăng ký được Service Worker:", err);
+        });
+      }
+    } catch {
+      // Bỏ qua nếu môi trường không hỗ trợ
+    }
   },
 
   setRouteHash(hashName, usePush = false) {
@@ -1413,6 +1531,7 @@ const UI = {
       "header-title",
       "header-subtitle",
       "header-grade-badge",
+      "offline-banner",
       "screen-home",
       "screen-exam",
       "screen-result",
@@ -1506,7 +1625,7 @@ const UI = {
     );
     this.els["btn-reload-exams"].addEventListener("click", () => {
       if (this.state.selectedGradeConfig) {
-        this.loadExamsForGrade(this.state.selectedGradeConfig);
+        this.loadExamsForGrade(this.state.selectedGradeConfig, true);
       }
     });
     this.els["btn-start-exam"].addEventListener("click", () =>
@@ -1574,7 +1693,12 @@ const UI = {
     });
 
     window.addEventListener("online", () => {
+      this.refreshNetworkStatus();
       this.tryFlushPendingQueue();
+    });
+
+    window.addEventListener("offline", () => {
+      this.refreshNetworkStatus();
     });
 
     window.addEventListener("load", () => {
@@ -1983,7 +2107,7 @@ const UI = {
     return "";
   },
 
-  async loadExamsForGrade(gradeCfg) {
+  async loadExamsForGrade(gradeCfg, forceRefresh = false) {
     const statusEl = this.els["exam-list-status"];
     const listEl = this.els["exam-list"];
     const filtersEl = this.els["exam-filters"];
@@ -1997,7 +2121,7 @@ const UI = {
     this.updateStartButtonState();
 
     try {
-      const exams = await ExamLoader.loadExamList(gradeCfg);
+      const exams = await ExamLoader.loadExamList(gradeCfg, forceRefresh);
       this.state.exams = exams;
 
       if (exams.length === 0) {
@@ -2434,6 +2558,8 @@ const UI = {
   renderExamQuestions(exam) {
     const container = this.els["questions-container"];
     container.innerHTML = "";
+    const useFragment = typeof document.createDocumentFragment === "function";
+    const fragment = useFragment ? document.createDocumentFragment() : container;
 
     const typeLabels = {
       mcq: "Trắc nghiệm",
@@ -2500,9 +2626,12 @@ const UI = {
         card.appendChild(this.buildEssayInput(q));
       }
 
-      container.appendChild(card);
+      fragment.appendChild(card);
     });
 
+    if (useFragment) {
+      container.appendChild(fragment);
+    }
     Utils.renderMath(container);
   },
 

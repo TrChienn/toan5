@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Ôn Tập Toán">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f766e" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bgGrad)" />
+  <polygon points="28,96 28,34 98,96" fill="none" stroke="#ffffff" stroke-width="8" stroke-linejoin="round" />
+  <line x1="42" y1="84" x2="42" y2="62" stroke="#93c5fd" stroke-width="5" stroke-linecap="round" />
+  <line x1="42" y1="84" x2="66" y2="84" stroke="#93c5fd" stroke-width="5" stroke-linecap="round" />
+  <text x="74" y="54" fill="#ffffff" font-family="Arial, sans-serif" font-size="30" font-weight="700">π</text>
+</svg>

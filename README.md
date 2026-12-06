@@ -1,26 +1,30 @@
-# Hệ thống Ôn Tập Toán THCS (Lớp 6 – 9) & Sẵn sàng mở rộng Lớp 1 – 12
+# Hệ thống Ôn Tập Toán (Lớp 5 – 9) & Sẵn sàng mở rộng Lớp 1 – 12
 
-Ứng dụng web tĩnh (HTML + CSS + Vanilla JS + KaTeX), miễn phí 100%, chạy tốt trên điện thoại/máy tính bảng qua **GitHub Pages + Google Apps Script + Google Sheets**.
+Ứng dụng web tĩnh (HTML + CSS + Vanilla JS + KaTeX), miễn phí 100%, chạy tốt trên điện thoại/máy tính bảng (hỗ trợ lưu ngoại tuyến qua Service Worker) với **GitHub Pages + Google Apps Script + Google Sheets**.
 
-Hiện tại dự án **kích hoạt sẵn khối THCS (Lớp 6, 7, 8, 9)** và đã thiết kế sẵn cấu trúc để mở rộng thêm **Tiểu học (Lớp 1–5)** và **THPT (Lớp 10–12)** mà không cần sửa code lõi.
+Hiện tại dự án **kích hoạt sẵn Lớp 5 và khối THCS (Lớp 6, 7, 8, 9)** và đã thiết kế sẵn cấu trúc để mở rộng thêm các lớp khác (**Lớp 1–4**, **THPT 10–12**) mà không cần sửa code lõi.
 
 ---
 
 ## 1. Cấu trúc thư mục
 
 ```text
-on-tap-toan/
-├── index.html                  # Giao diện chính (Chọn lớp/tên/đề -> Làm bài -> Kết quả)
-├── style.css                   # Giao diện mobile-first, chủ đề màu theo cấp học
-├── app.js                      # Logic tải đề, đồng hồ, chấm điểm, lưu nháp, gửi GAS
+toan5/
+├── index.html                  # Giao diện chính (Chọn lớp/tên/đề -> Làm bài -> Kết quả & Phân tích)
+├── style.css                   # Giao diện mobile-first, chủ đề màu theo cấp học, WCAG AA
+├── app.js                      # Logic tải đề (có cache phiên), đồng hồ, chấm điểm, phân tích kết quả, lưu nháp, gửi GAS
+├── sw.js                       # Service Worker hỗ trợ ngoại tuyến (Network-first cho HTML/JS/CSS/JSON đề)
+├── manifest.webmanifest        # Cấu hình PWA để cài đặt như ứng dụng trên điện thoại
 ├── gas/
 │   └── Code.gs                 # Backend Google Apps Script (NhatKy_LamBai, TienDo_HocSinh, ThongKe_GiaoVien & AI Gemini)
 ├── assets/
-│   └── lop-6..9/*.svg          # Hình vẽ minh họa hình học
+│   ├── icon.svg                # Biểu tượng ứng dụng PWA
+│   └── lop-5..9/*.svg          # Hình vẽ minh họa hình học
 ├── scripts/
 │   └── validate-data.mjs       # Script kiểm tra toàn bộ JSON trước khi push
 └── data/
     ├── grades.json             # Bật/tắt các khối lớp 1-12
+    ├── lop-5/                  # Đề và danh sách học sinh Lớp 5
     ├── lop-6/
     │   ├── danh-sach.json      # Danh sách đề lớp 6 (có bộ sách, học kỳ, chuyên đề)
     │   ├── hoc-sinh.json       # Danh sách học sinh (tùy chọn)
@@ -36,14 +40,14 @@ on-tap-toan/
 
 1. `mcq`: Trắc nghiệm 2–4 đáp án (`A, B, C, D`).
 2. `true_false`: Câu Đúng/Sai nhiều ý (hỗ trợ cả chấm chia đều và `"scoring_mode": "thpt_2025"`).
-3. `short_answer`: Điền đáp án ngắn / số (tự chuẩn hóa dấu phẩy `,` và dấu chấm `.`).
-4. `essay`: Tự luận (nhập tóm tắt + chụp/tải ảnh bài làm trong vở).
+3. `short_answer`: Điền đáp án ngắn / số (tự chuẩn hóa dấu phẩy `,`, dấu chấm `.`, phân số `3/4`, dấu trừ Unicode).
+4. `essay`: Tự luận (nhập tóm tắt + chụp/tải ảnh bài làm trong vở, hỗ trợ AI chấm gợi ý 2 bước độc lập).
 
-Mọi dạng câu hỏi đều hỗ trợ công thức **KaTeX** (`$...$`, `$$...$$`), bảng biểu `<table>` và hình vẽ minh họa qua trường `"image": "assets/lop-X/ten-hinh.svg"`.
+Mọi dạng câu hỏi đều hỗ trợ công thức **KaTeX** (`$...$`, `$$...$$`), bảng biểu `<table>` và hình vẽ minh họa qua trường `"image": "assets/lop-X/ten-hinh.svg"`. Sau khi nộp bài, học sinh có bảng phân tích kết quả, bộ lọc câu sai, chế độ tự luyện lại câu chưa đúng tại chỗ và xem lại bài cũ từ Lịch sử.
 
 ---
 
-## 3. Cách thêm đề mới cho Lớp 6 – 9
+## 3. Cách thêm đề mới cho Lớp 5 – 9
 
 1. Tạo file đề mới trong thư mục lớp tương ứng, ví dụ `data/lop-8/de-2.json`.
 2. Khai báo đề mới vào mảng `"exams"` trong `data/lop-8/danh-sach.json`:
