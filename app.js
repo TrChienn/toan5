@@ -6,7 +6,7 @@
  */
 const CONFIG = {
   GAS_URL:
-    "https://script.google.com/macros/s/AKfycbzfBvYLBibXj5Fa2Zae1Vro6v-NmRuHWwj4NN3-Ild6xYXoqIUJ2N-FgX0cQMh3-_WMZQ/exec",
+    "https://script.google.com/macros/s/AKfycbxWkAjI5YksRBPYXYaLMb_3-wMHstojwOhp413M_eDnGtJqYb2VvnCj0q7tefbym9R3hQ/exec",
   SECRET_TOKEN: "TOAN5_HANOI_2026",
   DATA_GRADES_PATH: "data/grades.json",
   SHOW_DISABLED_GRADES: false,
@@ -2827,13 +2827,21 @@ const UI = {
       this.refreshPendingBanner();
 
       const existingAi = result && result.aiGrading;
-      if (existingAi && existingAi.status === "ok") {
+      if (existingAi && existingAi.status) {
         this.applyAiGradingResult(existingAi, payload);
         this.updateHistoryFromAiResult(payload.submissionId, existingAi);
         this.renderHistorySection();
-        box.className = "sync-status sync-ok";
-        textEl.textContent =
-          "✅ Đã lưu kết quả và chấm gợi ý phần tự luận thành công!";
+        if (existingAi.status === "ok") {
+          box.className = "sync-status sync-ok";
+          textEl.textContent =
+            "✅ Đã lưu kết quả và chấm gợi ý phần tự luận thành công!";
+        } else if (existingAi.status === "error") {
+          box.className = "sync-status sync-warn";
+          textEl.textContent = `✅ Bài làm đã được lưu thành công! ⚠️ AI tạm thời chưa chấm được (${existingAi.error || "lỗi kết nối"}).`;
+        } else {
+          box.className = "sync-status sync-ok";
+          textEl.textContent = "✅ Đã lưu kết quả thành công!";
+        }
         return;
       }
 
@@ -2990,8 +2998,9 @@ const UI = {
         });
 
         let finalAi = res && res.aiGrading;
+        const hasResolvedAi = Boolean(finalAi && finalAi.status);
         const needsAi =
-          (!finalAi || finalAi.status !== "ok") &&
+          !hasResolvedAi &&
           ((res && res.needsAi === true) ||
             ((!res || res.needsAi !== false) && Number(payload.essayMaxScore) > 0));
 
