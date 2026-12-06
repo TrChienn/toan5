@@ -39,6 +39,7 @@
     <script defer src="app.js?v=20261205-1"></script>
   </head>
   <body data-level="thcs">
+    <a href="#main-content" class="skip-link">Bỏ qua tới nội dung chính</a>
     <header class="site-header">
       <div class="container header-inner">
         <div class="brand">
@@ -73,7 +74,7 @@
       </div>
     </div>
 
-    <main class="container main-content">
+    <main id="main-content" class="container main-content" tabindex="-1">
       <!-- ==================== MÀN HÌNH 1: CHỌN LỚP, TÊN & ĐỀ ==================== -->
       <section id="screen-home" class="screen" aria-labelledby="home-heading">
         <h2 id="home-heading" class="visually-hidden">
@@ -242,8 +243,11 @@
                 aria-live="off"
                 aria-label="Thời gian còn lại"
               >
-                <span class="timer-icon" aria-hidden="true">⏱</span>
+                <span id="timer-icon" class="timer-icon" aria-hidden="true">⏱</span>
                 <span id="timer-display">45:00</span>
+                <span id="timer-warning-tag" class="timer-warning-tag hidden"
+                  >Sắp hết giờ</span
+                >
               </div>
               <button
                 type="button"
@@ -252,14 +256,6 @@
                 title="Tạm dừng hoặc tiếp tục đồng hồ"
               >
                 ⏸ Dừng giờ
-              </button>
-              <button
-                type="button"
-                id="btn-cancel-exam-top"
-                class="btn btn-danger-outline btn-sm"
-                title="Hủy bài làm và quay về trang chọn đề"
-              >
-                ✕ Hủy bài
               </button>
             </div>
           </div>
@@ -290,9 +286,10 @@
           <button
             type="button"
             id="btn-cancel-exam"
-            class="btn btn-danger-outline btn-lg"
+            class="btn btn-danger btn-lg"
+            title="Hủy bài làm và quay về trang chọn đề"
           >
-            Hủy không làm nữa
+            ✕ Hủy bài
           </button>
           <button
             type="button"
@@ -371,11 +368,15 @@
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
+      aria-describedby="modal-message"
     >
       <div class="modal-box">
         <h3 id="modal-title" class="modal-title">Xác nhận</h3>
         <p id="modal-message" class="modal-message"></p>
-        <div class="modal-actions">
+        <div id="modal-actions" class="modal-actions">
+          <button type="button" id="modal-btn-extra" class="btn btn-outline hidden">
+            Quay lại câu chưa làm
+          </button>
           <button type="button" id="modal-btn-cancel" class="btn btn-outline">
             Hủy
           </button>

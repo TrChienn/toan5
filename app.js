@@ -65,6 +65,7 @@ const Utils = {
   normalizeShortAnswer(raw) {
     let val = String(raw || "")
       .trim()
+      .replace(/[\u2212\u2013\uFF0D]/g, "-")
       .toLowerCase()
       .replace(/\s+/g, "");
     // Chuyển dấu phẩy thập phân thành dấu chấm để so khớp 2,5 và 2.5
@@ -73,9 +74,62 @@ const Utils = {
     }
     // Chuẩn hóa số thập phân kết thúc bằng .0 hoặc số 0 thừa (vd 2.50 -> 2.5)
     if (/^-?\d+\.\d+$/.test(val)) {
-      val = String(Number(val));
+      const n = Number(val);
+      if (Number.isFinite(n)) val = String(n);
     }
+    if (val === "-0") val = "0";
     return val;
+  },
+
+  parseNumericAnswer(raw) {
+    const cleaned = String(raw || "")
+      .trim()
+      .replace(/[\u2212\u2013\uFF0D]/g, "-")
+      .replace(/\s+/g, "");
+    if (!cleaned) return null;
+
+    if (/^[+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(cleaned)) {
+      const num = Number(cleaned.replace(",", "."));
+      return Number.isFinite(num) ? num : null;
+    }
+
+    const fracMatch = cleaned.match(
+      /^([+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+))\/([+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+))$/,
+    );
+    if (fracMatch) {
+      const num = Number(fracMatch[1].replace(",", "."));
+      const den = Number(fracMatch[2].replace(",", "."));
+      if (Number.isFinite(num) && Number.isFinite(den) && den !== 0) {
+        const val = num / den;
+        return Number.isFinite(val) ? val : null;
+      }
+    }
+    return null;
+  },
+
+  isThousandsGroupedVariant(raw, primaryNumeric) {
+    if (primaryNumeric === null || Math.abs(primaryNumeric) < 1000) return false;
+    const cleaned = String(raw || "").trim();
+    return /^\d{1,3}(?:\.\d{3})+$/.test(cleaned);
+  },
+
+  prefersReducedMotion() {
+    try {
+      return Boolean(
+        window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+      );
+    } catch {
+      return false;
+    }
+  },
+
+  scrollIntoViewSafe(el, block = "start") {
+    if (!el || typeof el.scrollIntoView !== "function") return;
+    el.scrollIntoView({
+      behavior: this.prefersReducedMotion() ? "auto" : "smooth",
+      block,
+    });
   },
 
   generateUUID() {
@@ -217,7 +271,9 @@ const Storage = {
   KEY_PENDING: "toan_k12_pending_submissions",
   KEY_HISTORY: "toan_k12_history",
   KEY_HISTORY_LOG: "toan_k12_history_log_v1",
+  KEY_SAVED_REVIEWS: "toan_k12_saved_reviews_v1",
   MAX_HISTORY_LOGS: 50,
+  MAX_SAVED_REVIEWS: 10,
 
   getLastGrade() {
     try {
@@ -367,10 +423,67 @@ const Storage = {
     }
   },
 
+  getSavedReviews() {
+    try {
+      const raw = localStorage.getItem(this.KEY_SAVED_REVIEWS);
+      const list = raw ? JSON.parse(raw) : [];
+      return Array.isArray(list) ? list : [];
+    } catch {
+      return [];
+    }
+  },
+
+  getSavedReview(submissionId) {
+    if (!submissionId) return null;
+    return (
+      this.getSavedReviews().find(
+        (item) => item && item.submissionId === submissionId,
+      ) || null
+    );
+  },
+
+  saveReviewRecord(record) {
+    if (!record || !record.submissionId) return;
+    const list = this.getSavedReviews().filter(
+      (item) => item && item.submissionId !== record.submissionId,
+    );
+    list.unshift(record);
+    let trimmed = list.slice(0, this.MAX_SAVED_REVIEWS);
+    while (trimmed.length > 0) {
+      try {
+        localStorage.setItem(this.KEY_SAVED_REVIEWS, JSON.stringify(trimmed));
+        return;
+      } catch {
+        trimmed = trimmed.slice(0, trimmed.length - 1);
+      }
+    }
+  },
+
+  updateSavedReviewAi(submissionId, aiGrading) {
+    if (!submissionId || !aiGrading) return;
+    try {
+      const list = this.getSavedReviews();
+      let changed = false;
+      const updated = list.map((item) => {
+        if (item && item.submissionId === submissionId) {
+          changed = true;
+          return { ...item, aiGrading };
+        }
+        return item;
+      });
+      if (changed) {
+        localStorage.setItem(this.KEY_SAVED_REVIEWS, JSON.stringify(updated));
+      }
+    } catch {
+      // Bỏ qua
+    }
+  },
+
   clearAllHistory() {
     try {
       localStorage.removeItem(this.KEY_HISTORY_LOG);
       localStorage.removeItem(this.KEY_HISTORY);
+      localStorage.removeItem(this.KEY_SAVED_REVIEWS);
     } catch {
       // Bỏ qua
     }
@@ -941,13 +1054,44 @@ const Grader = {
           Array.isArray(q.accepted_answers) && q.accepted_answers.length > 0
             ? q.accepted_answers
             : [q.answer];
+        const primarySource =
+          q.answer !== undefined && q.answer !== null && String(q.answer).trim() !== ""
+            ? q.answer
+            : acceptedRaw[0];
+        const primaryNumeric = Utils.parseNumericAnswer(primarySource);
+
         const acceptedNormalized = acceptedRaw.map((item) =>
-          Utils.normalizeShortAnswer(item),
+          Utils.isThousandsGroupedVariant(item, primaryNumeric)
+            ? String(item || "").trim().toLowerCase().replace(/\s+/g, "")
+            : Utils.normalizeShortAnswer(item),
         );
 
-        const isCorrect =
+        const rawCompact = rawInput.trim().toLowerCase().replace(/\s+/g, "");
+        const stringMatch =
           Boolean(normalizedInput) &&
-          acceptedNormalized.includes(normalizedInput);
+          (acceptedNormalized.includes(normalizedInput) ||
+            (Utils.isThousandsGroupedVariant(rawInput, primaryNumeric) &&
+              acceptedNormalized.includes(rawCompact)));
+
+        let numericMatch = false;
+
+        if (primaryNumeric !== null) {
+          const inputNumeric = Utils.parseNumericAnswer(rawInput);
+          if (inputNumeric !== null) {
+            const numericTargets = [primaryNumeric];
+            acceptedRaw.forEach((item) => {
+              if (Utils.isThousandsGroupedVariant(item, primaryNumeric)) return;
+              const parsed = Utils.parseNumericAnswer(item);
+              if (parsed !== null) numericTargets.push(parsed);
+            });
+            numericMatch = numericTargets.some((target) => {
+              const tol = 1e-9 * Math.max(1, Math.abs(inputNumeric), Math.abs(target));
+              return Math.abs(inputNumeric - target) <= tol;
+            });
+          }
+        }
+
+        const isCorrect = stringMatch || numericMatch;
         if (isCorrect) autoScore += q.points;
 
         detailParts.push(`C${q.no}:${rawInput || "-"}`);
@@ -1104,15 +1248,20 @@ const UI = {
     studentName: "",
     startTime: 0,
     answers: {},
+    flaggedQuestions: {},
     isExamActive: false,
     isSubmitting: false,
     currentQuestionNo: 1,
+    activeScreen: "screen-home",
+    isHandlingBackConfirm: false,
     lastSubmittedPayload: null,
+    lastGradedResult: null,
   },
 
   els: {},
   debouncedSaveDraft: null,
   modalResolve: null,
+  lastFocusedBeforeModal: null,
 
   init() {
     this.cacheElements();
@@ -1120,10 +1269,53 @@ const UI = {
       () => this.persistDraft(),
       CONFIG.DRAFT_DEBOUNCE_MS,
     );
+    this.setRouteHash("home", false);
     this.bindEvents();
     this.loadInitialData();
     this.refreshPendingBanner();
     this.tryFlushPendingQueue();
+  },
+
+  setRouteHash(hashName, usePush = false) {
+    try {
+      const targetHash = `#${String(hashName || "home").replace(/^#/, "")}`;
+      const url = new URL(window.location.href);
+      if (url.hash === targetHash) return;
+      url.hash = targetHash;
+      if (usePush) {
+        window.history.pushState({ screen: targetHash }, "", url.toString());
+      } else {
+        window.history.replaceState({ screen: targetHash }, "", url.toString());
+      }
+    } catch {
+      // Bỏ qua nếu môi trường không hỗ trợ
+    }
+  },
+
+  async handlePopState() {
+    if (this.state.isExamActive && !this.state.isSubmitting) {
+      this.setRouteHash("exam", true);
+      if (!this.state.isHandlingBackConfirm && !this.modalResolve) {
+        this.state.isHandlingBackConfirm = true;
+        try {
+          await this.handleCancelExamClick();
+        } finally {
+          this.state.isHandlingBackConfirm = false;
+        }
+      }
+      return;
+    }
+
+    const currentHash = window.location.hash || "#home";
+    if (this.modalResolve) {
+      this.closeModal(false);
+    }
+    if (
+      this.state.activeScreen === "screen-result" &&
+      (currentHash === "#home" || currentHash === "")
+    ) {
+      this.goHome({ skipHashUpdate: true });
+    }
   },
 
   cacheElements() {
@@ -1163,9 +1355,10 @@ const UI = {
       "exam-title-heading",
       "exam-student-label",
       "timer-box",
+      "timer-icon",
       "timer-display",
+      "timer-warning-tag",
       "btn-toggle-timer",
-      "btn-cancel-exam-top",
       "timer-sr-alert",
       "question-nav-list",
       "draft-photo-notice",
@@ -1187,6 +1380,8 @@ const UI = {
       "modal-overlay",
       "modal-title",
       "modal-message",
+      "modal-actions",
+      "modal-btn-extra",
       "modal-btn-cancel",
       "modal-btn-confirm",
     ];
@@ -1228,9 +1423,6 @@ const UI = {
     this.els["btn-toggle-timer"].addEventListener("click", () =>
       this.handleToggleTimer(),
     );
-    this.els["btn-cancel-exam-top"].addEventListener("click", () =>
-      this.handleCancelExamClick(),
-    );
     this.els["btn-cancel-exam"].addEventListener("click", () =>
       this.handleCancelExamClick(),
     );
@@ -1239,7 +1431,7 @@ const UI = {
     );
     this.els["btn-back-home"].addEventListener("click", () => this.goHome());
     this.els["btn-scroll-review"].addEventListener("click", () => {
-      this.els["review-container"].scrollIntoView({ behavior: "smooth" });
+      Utils.scrollIntoViewSafe(this.els["review-container"], "start");
     });
     this.els["btn-resend-current"].addEventListener("click", () =>
       this.resendCurrentSubmission(),
@@ -1251,12 +1443,25 @@ const UI = {
       this.tryFlushPendingQueue(true),
     );
 
+    if (this.els["modal-btn-extra"]) {
+      this.els["modal-btn-extra"].addEventListener("click", () =>
+        this.closeModal("extra"),
+      );
+    }
     this.els["modal-btn-cancel"].addEventListener("click", () =>
       this.closeModal(false),
     );
     this.els["modal-btn-confirm"].addEventListener("click", () =>
       this.closeModal(true),
     );
+    this.els["modal-overlay"].addEventListener("click", (e) => {
+      if (e.target === this.els["modal-overlay"]) {
+        this.closeModal(false);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => this.handleModalKeydown(e));
+    window.addEventListener("popstate", () => this.handlePopState());
 
     window.addEventListener("beforeunload", (e) => {
       if (this.state.isExamActive && !this.state.isSubmitting) {
@@ -1271,6 +1476,98 @@ const UI = {
 
     window.addEventListener("load", () => {
       Utils.renderMath(document.body);
+    });
+  },
+
+  handleModalKeydown(e) {
+    const overlay = this.els["modal-overlay"];
+    if (!overlay || overlay.classList.contains("hidden")) return;
+
+    if (e.key === "Escape") {
+      e.preventDefault();
+      this.closeModal(false);
+      return;
+    }
+
+    if (e.key === "Tab") {
+      const focusables = [
+        this.els["modal-btn-extra"],
+        this.els["modal-btn-cancel"],
+        this.els["modal-btn-confirm"],
+      ].filter(
+        (el) => el && !el.classList.contains("hidden") && !el.disabled,
+      );
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey) {
+        if (document.activeElement === first || !overlay.contains(document.activeElement)) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else if (document.activeElement === last || !overlay.contains(document.activeElement)) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  },
+
+  setupRovingRadioGroup(container, itemSelector, onActivate) {
+    if (!container) return;
+    const items = Array.from(container.querySelectorAll(itemSelector)).filter(
+      (el) => !el.disabled,
+    );
+    if (items.length === 0) return;
+
+    const checkedIndex = items.findIndex(
+      (el) =>
+        el.getAttribute("aria-checked") === "true" ||
+        el.getAttribute("aria-selected") === "true",
+    );
+    const activeIndex = checkedIndex >= 0 ? checkedIndex : 0;
+    items.forEach((el, idx) => {
+      el.setAttribute("tabindex", idx === activeIndex ? "0" : "-1");
+    });
+
+    if (container.dataset.rovingBound === "1") return;
+    container.dataset.rovingBound = "1";
+    container.addEventListener("keydown", (e) => {
+      const key = e.key;
+      if (
+        !["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp", "Home", "End"].includes(
+          key,
+        )
+      ) {
+        return;
+      }
+      const enabled = Array.from(
+        container.querySelectorAll(itemSelector),
+      ).filter((el) => !el.disabled);
+      if (enabled.length === 0) return;
+
+      const curIdx = enabled.indexOf(document.activeElement);
+      let nextIdx = curIdx >= 0 ? curIdx : 0;
+      if (key === "ArrowRight" || key === "ArrowDown") {
+        nextIdx = (nextIdx + 1) % enabled.length;
+      } else if (key === "ArrowLeft" || key === "ArrowUp") {
+        nextIdx = (nextIdx - 1 + enabled.length) % enabled.length;
+      } else if (key === "Home") {
+        nextIdx = 0;
+      } else if (key === "End") {
+        nextIdx = enabled.length - 1;
+      }
+
+      e.preventDefault();
+      enabled.forEach((el, i) =>
+        el.setAttribute("tabindex", i === nextIdx ? "0" : "-1"),
+      );
+      const target = enabled[nextIdx];
+      target.focus();
+      if (typeof onActivate === "function") {
+        onActivate(target);
+      } else {
+        target.click();
+      }
     });
   },
 
@@ -1323,6 +1620,9 @@ const UI = {
   renderLevelTabs() {
     const visibleLevels = this.getVisibleLevels();
     const tabsEl = this.els["level-tabs"];
+    const hadFocus = Boolean(
+      document.activeElement && tabsEl.contains(document.activeElement),
+    );
     tabsEl.innerHTML = "";
 
     // Chỉ hiện tab chuyển cấp khi có >= 2 cấp học được bật
@@ -1332,16 +1632,16 @@ const UI = {
     }
 
     tabsEl.classList.remove("hidden");
+    let activeBtn = null;
     visibleLevels.forEach((lvl) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = `level-tab${lvl.id === this.state.activeLevelId ? " active" : ""}`;
+      const isActive = lvl.id === this.state.activeLevelId;
+      btn.className = `level-tab${isActive ? " active" : ""}`;
       btn.setAttribute("role", "tab");
-      btn.setAttribute(
-        "aria-selected",
-        String(lvl.id === this.state.activeLevelId),
-      );
+      btn.setAttribute("aria-selected", String(isActive));
       btn.textContent = lvl.name;
+      if (isActive) activeBtn = btn;
       btn.addEventListener("click", () => {
         this.state.activeLevelId = lvl.id;
         this.renderLevelTabs();
@@ -1355,6 +1655,8 @@ const UI = {
       });
       tabsEl.appendChild(btn);
     });
+    this.setupRovingRadioGroup(tabsEl, ".level-tab");
+    if (hadFocus && activeBtn) activeBtn.focus();
   },
 
   renderGradeButtons() {
@@ -1365,6 +1667,9 @@ const UI = {
     }
 
     const gradeGrid = this.els["grade-grid"];
+    const hadFocus = Boolean(
+      document.activeElement && gradeGrid.contains(document.activeElement),
+    );
     gradeGrid.innerHTML = "";
 
     const levelGrades = grades.filter((g) => {
@@ -1372,6 +1677,7 @@ const UI = {
       return CONFIG.SHOW_DISABLED_GRADES ? true : g.enabled;
     });
 
+    let selectedBtn = null;
     levelGrades.forEach((gradeCfg) => {
       const btn = document.createElement("button");
       btn.type = "button";
@@ -1385,6 +1691,7 @@ const UI = {
         this.state.selectedGradeConfig.grade === gradeCfg.grade;
       btn.classList.toggle("selected", Boolean(isSelected));
       btn.setAttribute("aria-checked", String(Boolean(isSelected)));
+      if (isSelected) selectedBtn = btn;
 
       const title = document.createElement("span");
       title.className = "grade-btn-title";
@@ -1404,6 +1711,8 @@ const UI = {
       }
       gradeGrid.appendChild(btn);
     });
+    this.setupRovingRadioGroup(gradeGrid, ".grade-btn");
+    if (hadFocus && selectedBtn) selectedBtn.focus();
   },
 
   async selectGrade(gradeCfg) {
@@ -1655,6 +1964,9 @@ const UI = {
   renderExamList(exams) {
     const statusEl = this.els["exam-list-status"];
     const listEl = this.els["exam-list"];
+    const prevSelectedId = this.state.selectedExamMeta
+      ? this.state.selectedExamMeta.id
+      : null;
     listEl.innerHTML = "";
     this.state.selectedExamMeta = null;
 
@@ -1671,7 +1983,7 @@ const UI = {
       ? this.state.selectedGradeConfig.grade
       : 6;
 
-    exams.forEach((exam, index) => {
+    exams.forEach((exam) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "exam-card";
@@ -1733,11 +2045,12 @@ const UI = {
       btn.addEventListener("click", () => this.selectExam(exam, btn));
       listEl.appendChild(btn);
 
-      if (index === 0) {
+      if (prevSelectedId && exam.id === prevSelectedId) {
         this.selectExam(exam, btn);
       }
     });
 
+    this.setupRovingRadioGroup(listEl, ".exam-card");
     this.updateStartButtonState();
   },
 
@@ -1747,9 +2060,11 @@ const UI = {
     allCards.forEach((el) => {
       el.classList.remove("selected");
       el.setAttribute("aria-checked", "false");
+      el.setAttribute("tabindex", "-1");
     });
     cardEl.classList.add("selected");
     cardEl.setAttribute("aria-checked", "true");
+    cardEl.setAttribute("tabindex", "0");
     this.updateStartButtonState();
   },
 
@@ -1793,6 +2108,7 @@ const UI = {
             : CONFIG.DEFAULT_DURATION_MIN;
       exam.id = exam.id || examMeta.id;
       exam.grade = Number(exam.grade || gradeCfg.grade);
+      exam._file = examMeta.file;
 
       Storage.saveLastStudent(studentName);
 
@@ -1803,6 +2119,7 @@ const UI = {
       );
       let startTime = Date.now();
       let initialAnswers = {};
+      let initialFlagged = [];
       let resumedFromDraft = false;
 
       if (existingDraft && existingDraft.startTime) {
@@ -1814,20 +2131,66 @@ const UI = {
         );
 
         if (wantResume) {
-          if (
+          const hasPausedRemaining =
             !exam.disable_timer &&
             exam.duration > 0 &&
             existingDraft.isPaused &&
-            Number(existingDraft.pausedRemainingMs) > 0
-          ) {
+            Number(existingDraft.pausedRemainingMs) > 0;
+
+          if (hasPausedRemaining) {
             const totalMs = exam.duration * 60 * 1000;
-            const elapsedMs = Math.max(0, totalMs - Number(existingDraft.pausedRemainingMs));
+            const elapsedMs = Math.max(
+              0,
+              totalMs - Number(existingDraft.pausedRemainingMs),
+            );
             startTime = Date.now() - elapsedMs;
+            initialAnswers = existingDraft.answers || {};
+            initialFlagged = Array.isArray(existingDraft.flagged)
+              ? existingDraft.flagged
+              : [];
+            resumedFromDraft = true;
+          } else if (!exam.disable_timer && exam.duration > 0) {
+            const deadlineMs =
+              Number(existingDraft.startTime) + exam.duration * 60 * 1000;
+            if (deadlineMs <= Date.now()) {
+              const submitExpired = await this.openModal(
+                "Đề này đã hết giờ",
+                `Đề này đã hết giờ làm bài cho "${exam.title}" theo mốc thời gian trước đó.\nBạn muốn nộp bài đã làm hay làm lại từ đầu?`,
+                "Nộp bài đã làm",
+                "Làm lại từ đầu",
+              );
+              if (submitExpired) {
+                this.state.currentExam = exam;
+                this.state.studentName = studentName;
+                this.state.startTime = Number(existingDraft.startTime);
+                this.state.answers = existingDraft.answers || {};
+                this.state.flaggedQuestions = {};
+                this.state.isExamActive = false;
+                this.state.isSubmitting = false;
+                Timer.startTime = Number(existingDraft.startTime);
+                Timer.endTime = deadlineMs;
+                Timer.isPaused = false;
+                Timer.isUntimed = false;
+                await this.submitExam(true);
+                return;
+              }
+              Storage.clearDraft(exam.grade, exam.id, studentName);
+            } else {
+              startTime = existingDraft.startTime;
+              initialAnswers = existingDraft.answers || {};
+              initialFlagged = Array.isArray(existingDraft.flagged)
+                ? existingDraft.flagged
+                : [];
+              resumedFromDraft = true;
+            }
           } else {
             startTime = existingDraft.startTime;
+            initialAnswers = existingDraft.answers || {};
+            initialFlagged = Array.isArray(existingDraft.flagged)
+              ? existingDraft.flagged
+              : [];
+            resumedFromDraft = true;
           }
-          initialAnswers = existingDraft.answers || {};
-          resumedFromDraft = true;
         } else {
           Storage.clearDraft(exam.grade, exam.id, studentName);
         }
@@ -1840,6 +2203,7 @@ const UI = {
         startTime,
         initialAnswers,
         resumedFromDraft,
+        initialFlagged,
       );
     } catch (err) {
       this.els["exam-list-status"].className = "status-box error";
@@ -1859,11 +2223,18 @@ const UI = {
     startTime,
     initialAnswers,
     resumedFromDraft,
+    initialFlagged = [],
   ) {
     this.state.currentExam = exam;
     this.state.studentName = studentName;
     this.state.startTime = startTime;
     this.state.answers = initialAnswers;
+    this.state.flaggedQuestions = {};
+    if (Array.isArray(initialFlagged)) {
+      initialFlagged.forEach((no) => {
+        this.state.flaggedQuestions[Number(no)] = true;
+      });
+    }
     this.state.isExamActive = true;
     this.state.isSubmitting = false;
     this.state.currentQuestionNo = exam.questions[0].no;
@@ -1880,12 +2251,17 @@ const UI = {
 
     this.renderExamQuestions(exam);
     this.renderQuestionNav(exam);
+    this.setRouteHash("exam", true);
     this.showScreen("screen-exam");
     this.persistDraft();
 
     const timerDisabled = Boolean(exam.disable_timer || exam.duration <= 0);
     this.els["timer-box"].classList.toggle("hidden", timerDisabled);
     this.els["timer-box"].classList.remove("warning", "is-paused");
+    if (this.els["timer-icon"]) this.els["timer-icon"].textContent = "⏱";
+    if (this.els["timer-warning-tag"]) {
+      this.els["timer-warning-tag"].classList.add("hidden");
+    }
     this.els["btn-toggle-timer"].classList.toggle("hidden", timerDisabled);
     this.els["btn-toggle-timer"].textContent = "⏸ Dừng giờ";
     this.els["timer-sr-alert"].textContent = "";
@@ -1899,6 +2275,12 @@ const UI = {
         (remainingSec, isWarning, justEnteredWarning) => {
           this.els["timer-display"].textContent = Timer.formatMMSS(remainingSec);
           this.els["timer-box"].classList.toggle("warning", isWarning);
+          if (this.els["timer-icon"]) {
+            this.els["timer-icon"].textContent = isWarning ? "⚠️" : "⏱";
+          }
+          if (this.els["timer-warning-tag"]) {
+            this.els["timer-warning-tag"].classList.toggle("hidden", !isWarning);
+          }
           if (justEnteredWarning) {
             this.els["timer-sr-alert"].textContent = "Còn dưới 5 phút làm bài.";
           }
@@ -1956,6 +2338,9 @@ const UI = {
       const header = document.createElement("div");
       header.className = "question-header";
 
+      const headerLeft = document.createElement("div");
+      headerLeft.className = "question-header-left";
+
       const badge = document.createElement("span");
       badge.className = "question-badge";
       badge.textContent = `Câu ${q.no}`;
@@ -1964,8 +2349,25 @@ const UI = {
       pts.className = "question-points";
       pts.textContent = `${typeLabels[q.type] || q.type} • ${Utils.formatPoints(q.points)} điểm`;
 
-      header.appendChild(badge);
-      header.appendChild(pts);
+      headerLeft.appendChild(badge);
+      headerLeft.appendChild(pts);
+
+      const flagBtn = document.createElement("button");
+      flagBtn.type = "button";
+      flagBtn.id = `flag-btn-${q.no}`;
+      flagBtn.className = "flag-btn";
+      const isFlagged = Boolean(this.state.flaggedQuestions[q.no]);
+      flagBtn.classList.toggle("flagged", isFlagged);
+      flagBtn.setAttribute("aria-pressed", String(isFlagged));
+      flagBtn.setAttribute("aria-label", `Đánh dấu câu ${q.no} để xem lại`);
+      flagBtn.textContent = isFlagged ? "🚩 Đã đánh dấu" : "🏳️ Xem lại";
+      flagBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        this.toggleFlagQuestion(q.no);
+      });
+
+      header.appendChild(headerLeft);
+      header.appendChild(flagBtn);
       card.appendChild(header);
 
       const qText = document.createElement("div");
@@ -2114,6 +2516,7 @@ const UI = {
     input.className = "short-answer-input";
     input.maxLength = 120;
     input.autocomplete = "off";
+    input.inputMode = this.inferShortAnswerInputMode(q);
     input.placeholder = q.placeholder || "Nhập kết quả (ví dụ: 12 hoặc -3/4)";
     input.value =
       typeof this.state.answers[q.no] === "string"
@@ -2272,6 +2675,47 @@ const UI = {
     return wrap;
   },
 
+  inferShortAnswerInputMode(q) {
+    if (q && typeof q.inputmode === "string" && q.inputmode.trim()) {
+      return q.inputmode.trim();
+    }
+    const acceptedRaw =
+      Array.isArray(q && q.accepted_answers) && q.accepted_answers.length > 0
+        ? q.accepted_answers
+        : [q && q.answer];
+    const cleanedList = acceptedRaw
+      .map((item) => String(item === undefined || item === null ? "" : item).trim())
+      .filter(Boolean);
+    if (cleanedList.length === 0) return "text";
+    if (cleanedList.every((s) => /^\d+$/.test(s))) {
+      return "numeric";
+    }
+    if (
+      cleanedList.every((s) => /^\d+(?:[.,]\d+)?$/.test(s)) &&
+      !(q && q.hint && /phân số/i.test(q.hint))
+    ) {
+      return "decimal";
+    }
+    return "text";
+  },
+
+  toggleFlagQuestion(questionNo) {
+    const next = !this.state.flaggedQuestions[questionNo];
+    if (next) {
+      this.state.flaggedQuestions[questionNo] = true;
+    } else {
+      delete this.state.flaggedQuestions[questionNo];
+    }
+    const flagBtn = document.getElementById(`flag-btn-${questionNo}`);
+    if (flagBtn) {
+      flagBtn.classList.toggle("flagged", next);
+      flagBtn.setAttribute("aria-pressed", String(next));
+      flagBtn.textContent = next ? "🚩 Đã đánh dấu" : "🏳️ Xem lại";
+    }
+    this.updateNavItemState(questionNo);
+    this.debouncedSaveDraft();
+  },
+
   renderQuestionNav(exam) {
     const navList = this.els["question-nav-list"];
     navList.innerHTML = "";
@@ -2286,7 +2730,7 @@ const UI = {
       btn.addEventListener("click", () => {
         this.setCurrentQuestion(q.no);
         const card = document.getElementById(`question-card-${q.no}`);
-        if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+        Utils.scrollIntoViewSafe(card, "start");
       });
       navList.appendChild(btn);
       this.updateNavItemState(q.no);
@@ -2323,11 +2767,18 @@ const UI = {
     const btn = document.getElementById(`nav-item-${questionNo}`);
     if (!q || !btn) return;
 
-    btn.classList.toggle("answered", this.isQuestionAnswered(q));
-    btn.classList.toggle(
-      "current",
-      this.state.currentQuestionNo === questionNo,
-    );
+    const answered = this.isQuestionAnswered(q);
+    const flagged = Boolean(this.state.flaggedQuestions[questionNo]);
+    const isCurrent = this.state.currentQuestionNo === questionNo;
+
+    btn.classList.toggle("answered", answered);
+    btn.classList.toggle("flagged", flagged);
+    btn.classList.toggle("current", isCurrent);
+
+    const tags = [];
+    tags.push(answered ? "đã làm" : "chưa làm");
+    if (flagged) tags.push("đã đánh dấu xem lại");
+    btn.setAttribute("aria-label", `Câu ${questionNo} (${tags.join(", ")})`);
   },
 
   setCurrentQuestion(questionNo) {
@@ -2353,6 +2804,10 @@ const UI = {
       }
     });
 
+    const flaggedList = Object.keys(this.state.flaggedQuestions)
+      .filter((k) => this.state.flaggedQuestions[k])
+      .map((k) => Number(k));
+
     Storage.saveDraft(
       this.state.currentExam.grade,
       this.state.currentExam.id,
@@ -2365,6 +2820,7 @@ const UI = {
         isPaused: Timer.isPaused,
         pausedRemainingMs: Timer.isPaused ? Timer.pausedRemainingMs : 0,
         answers: answersWithoutImages,
+        flagged: flaggedList,
         updatedAt: Date.now(),
       },
     );
@@ -2381,6 +2837,10 @@ const UI = {
         this.els["timer-display"].textContent = `${Timer.formatMMSS(remSec)} (Dừng)`;
         this.els["timer-box"].classList.add("is-paused");
         this.els["timer-box"].classList.remove("warning");
+        if (this.els["timer-icon"]) this.els["timer-icon"].textContent = "⏸";
+        if (this.els["timer-warning-tag"]) {
+          this.els["timer-warning-tag"].classList.add("hidden");
+        }
         this.els["btn-toggle-timer"].textContent = "▶ Tiếp tục";
         this.els["timer-sr-alert"].textContent = "Đã tạm dừng đồng hồ.";
         this.persistDraft();
@@ -2394,8 +2854,16 @@ const UI = {
     }
   },
 
-  handleCancelExamClick() {
-    if (this.state.isSubmitting || !this.state.currentExam) return;
+  async handleCancelExamClick() {
+    if (this.state.isSubmitting || !this.state.currentExam) return false;
+
+    const confirmed = await this.openModal(
+      "Hủy bài đang làm?",
+      "Nếu hủy bây giờ, toàn bộ bài đang làm sẽ bị xóa khỏi bản nháp trên thiết bị này.\nBạn có chắc chắn muốn hủy không?",
+      "Xóa bài đang làm",
+      "Tiếp tục làm",
+    );
+    if (confirmed !== true) return false;
 
     const exam = this.state.currentExam;
     const studentName = this.state.studentName;
@@ -2403,9 +2871,11 @@ const UI = {
     Storage.clearDraft(exam.grade, exam.id, studentName);
     this.state.currentExam = null;
     this.state.answers = {};
+    this.state.flaggedQuestions = {};
     this.state.lastSubmittedPayload = null;
     this.state.lastGradedResult = null;
     this.goHome();
+    return true;
   },
 
   async handleManualSubmitClick() {
@@ -2414,18 +2884,50 @@ const UI = {
     const unanswered = this.state.currentExam.questions.filter(
       (q) => !this.isQuestionAnswered(q),
     );
-    const msg =
-      unanswered.length > 0
-        ? `Bạn còn ${unanswered.length} câu chưa làm (Câu ${unanswered.map((q) => q.no).join(", ")}).\nBạn có chắc chắn muốn nộp bài không?`
-        : "Bạn đã làm đủ các câu. Bạn muốn nộp bài ngay bây giờ chứ?";
+    const flagged = this.state.currentExam.questions.filter((q) =>
+      Boolean(this.state.flaggedQuestions[q.no]),
+    );
 
-    const confirmed = await this.openModal(
+    const lines = [];
+    if (unanswered.length > 0) {
+      lines.push(
+        `• Còn ${unanswered.length} câu chưa làm: Câu ${unanswered.map((q) => q.no).join(", ")}.`,
+      );
+    }
+    if (flagged.length > 0) {
+      lines.push(
+        `• Có ${flagged.length} câu đang đánh dấu xem lại: Câu ${flagged.map((q) => q.no).join(", ")}.`,
+      );
+    }
+    if (lines.length === 0) {
+      lines.push("Bạn đã làm đủ các câu. Bạn muốn nộp bài ngay bây giờ chứ?");
+    } else {
+      lines.push("Bạn có chắc chắn muốn nộp bài không?");
+    }
+
+    const choice = await this.openModal(
       "Xác nhận nộp bài",
-      msg,
+      lines.join("\n"),
       "Nộp bài ngay",
       "Làm tiếp",
+      unanswered.length > 0 ? "Quay lại câu chưa làm" : "",
     );
-    if (confirmed) {
+
+    if (choice === "extra" && unanswered.length > 0) {
+      const firstNo = unanswered[0].no;
+      this.setCurrentQuestion(firstNo);
+      const card = document.getElementById(`question-card-${firstNo}`);
+      if (card) {
+        Utils.scrollIntoViewSafe(card, "start");
+        const firstInput = card.querySelector("input, textarea, button");
+        if (firstInput && typeof firstInput.focus === "function") {
+          firstInput.focus();
+        }
+      }
+      return;
+    }
+
+    if (choice === true) {
       this.submitExam(false);
     }
   },
@@ -2472,6 +2974,23 @@ const UI = {
     return list;
   },
 
+  buildAnswersWithoutImages(exam, answers) {
+    const out = {};
+    if (!exam || !Array.isArray(exam.questions)) return out;
+    exam.questions.forEach((q) => {
+      const ans = answers[q.no];
+      if (q.type === "essay") {
+        out[q.no] = {
+          text: ans && ans.text ? String(ans.text) : "",
+          images: [],
+        };
+      } else if (ans !== undefined) {
+        out[q.no] = ans;
+      }
+    });
+    return out;
+  },
+
   async submitExam(isAutoSubmit) {
     if (this.state.isSubmitting || !this.state.currentExam) return;
 
@@ -2479,6 +2998,9 @@ const UI = {
     const essayQuestions = this.collectEssayQuestions();
     const durationUsedMin = Timer.getElapsedMinutes();
     const graded = Grader.grade(this.state.currentExam, this.state.answers);
+    const examFile =
+      this.state.currentExam._file ||
+      (this.state.selectedExamMeta ? this.state.selectedExamMeta.file : "");
 
     const payload = {
       action: "submit",
@@ -2528,19 +3050,40 @@ const UI = {
         studentName: this.state.studentName,
       },
     );
+    const submittedAt = Date.now();
     Storage.addHistoryLog({
       submissionId: payload.submissionId,
-      submittedAt: Date.now(),
+      submittedAt,
       grade: payload.grade,
       studentName: payload.studentName,
       examId: payload.examId,
       examTitle: payload.examTitle,
+      examFile,
       durationUsedMin,
       autoScore: graded.autoScore,
       autoMaxScore: graded.autoMaxScore,
       essayMaxScore: graded.essayMaxScore,
       aiStatus: graded.essayMaxScore > 0 ? "pending" : "none",
       syncStatus: "Đang gửi...",
+    });
+    Storage.saveReviewRecord({
+      submissionId: payload.submissionId,
+      submittedAt,
+      grade: payload.grade,
+      studentName: payload.studentName,
+      examId: payload.examId,
+      examTitle: payload.examTitle,
+      examFile,
+      durationUsedMin,
+      isAutoSubmit: Boolean(isAutoSubmit),
+      autoScore: graded.autoScore,
+      autoMaxScore: graded.autoMaxScore,
+      essayMaxScore: graded.essayMaxScore,
+      answers: this.buildAnswersWithoutImages(
+        this.state.currentExam,
+        this.state.answers,
+      ),
+      aiGrading: null,
     });
     this.state.lastSubmittedPayload = payload;
     this.state.lastGradedResult = graded;
@@ -2551,6 +3094,7 @@ const UI = {
       durationUsedMin,
       isAutoSubmit,
     );
+    this.setRouteHash("result", false);
     this.showScreen("screen-result");
 
     this.sendPayloadToServer(payload);
@@ -2796,6 +3340,7 @@ const UI = {
         aiFeedback: aiGrading.feedback || "",
         aiError: "",
       });
+      Storage.updateSavedReviewAi(submissionId, aiGrading);
     } else {
       Storage.updateHistoryLog(submissionId, {
         syncStatus: "Đã lưu",
@@ -3078,6 +3623,107 @@ const UI = {
     return `${dd}/${mm}/${yyyy} ${hh}:${min}`;
   },
 
+  async resolveExamFileForHistory(grade, examId, hintFile) {
+    if (hintFile) return hintFile;
+    if (this.state.exams && this.state.selectedGradeConfig && Number(this.state.selectedGradeConfig.grade) === Number(grade)) {
+      const found = this.state.exams.find((e) => e.id === examId);
+      if (found && found.file) return found.file;
+    }
+    if (this.state.gradesConfig && Array.isArray(this.state.gradesConfig.grades)) {
+      const gradeCfg = this.state.gradesConfig.grades.find(
+        (g) => Number(g.grade) === Number(grade),
+      );
+      if (gradeCfg) {
+        const list = await ExamLoader.loadExamList(gradeCfg);
+        const found = list.find((e) => e.id === examId);
+        if (found && found.file) return found.file;
+      }
+    }
+    return "";
+  },
+
+  async openHistoryReview(historyItem, savedReview, triggerBtn) {
+    if (!savedReview) return;
+    if (triggerBtn) {
+      triggerBtn.disabled = true;
+      triggerBtn.textContent = "Đang tải lời giải...";
+    }
+    try {
+      const examFile = await this.resolveExamFileForHistory(
+        savedReview.grade || historyItem.grade,
+        savedReview.examId || historyItem.examId,
+        savedReview.examFile || historyItem.examFile,
+      );
+      if (!examFile) {
+        throw new Error("Không tìm thấy tệp đề thi để dựng lại lời giải.");
+      }
+      const exam = await ExamLoader.loadExam(examFile);
+      exam.id = exam.id || savedReview.examId;
+      exam.grade = Number(exam.grade || savedReview.grade || historyItem.grade || 5);
+
+      const graded = Grader.grade(exam, savedReview.answers || {});
+      this.state.studentName = savedReview.studentName || historyItem.studentName || "";
+      this.state.lastGradedResult = graded;
+      this.state.lastSubmittedPayload = null;
+
+      this.renderResultScreen(
+        exam,
+        graded,
+        savedReview.durationUsedMin || historyItem.durationUsedMin || 0,
+        Boolean(savedReview.isAutoSubmit),
+      );
+
+      if (savedReview.aiGrading && savedReview.aiGrading.status === "ok") {
+        this.applyAiGradingResult(savedReview.aiGrading, {
+          autoScore: graded.autoScore,
+          autoMaxScore: graded.autoMaxScore,
+          essayMaxScore: graded.essayMaxScore,
+          essayQuestions: [],
+        });
+      } else if (graded.essayMaxScore > 0) {
+        this.applyAiGradingResult(
+          {
+            status: historyItem.aiStatus || "teacher_grade",
+            error: historyItem.aiError || "",
+            message: "Bài đã lưu, thầy/cô sẽ chấm phần tự luận.",
+          },
+          {
+            autoScore: graded.autoScore,
+            autoMaxScore: graded.autoMaxScore,
+            essayMaxScore: graded.essayMaxScore,
+            essayQuestions: exam.questions.filter((q) => q.type === "essay"),
+          },
+        );
+      }
+
+      const box = this.els["sync-status-box"];
+      const textEl = this.els["sync-status-text"];
+      const resendBtn = this.els["btn-resend-current"];
+      const retryAiBtn = this.els["btn-retry-ai"];
+      if (box && textEl) {
+        box.className = "sync-status sync-ok";
+        textEl.textContent = `📖 Đang xem lại bài làm lúc ${this.formatHistoryTimestamp(savedReview.submittedAt || historyItem.submittedAt)}.`;
+      }
+      if (resendBtn) resendBtn.classList.add("hidden");
+      if (retryAiBtn) retryAiBtn.classList.add("hidden");
+
+      this.setRouteHash("result", true);
+      this.showScreen("screen-result");
+    } catch (err) {
+      await this.openModal(
+        "Không mở được bài xem lại",
+        err.message || "Không thể tải dữ liệu đề thi để xem lại lời giải.",
+        "Đã hiểu",
+        "Đóng",
+      );
+    } finally {
+      if (triggerBtn) {
+        triggerBtn.disabled = false;
+        triggerBtn.textContent = "Xem lại bài";
+      }
+    }
+  },
+
   renderHistorySection() {
     const listEl = this.els["history-list"];
     const emptyEl = this.els["history-empty"];
@@ -3155,6 +3801,21 @@ const UI = {
         row.appendChild(sub);
       }
 
+      const savedReview = Storage.getSavedReview(item.submissionId);
+      if (savedReview) {
+        const actions = document.createElement("div");
+        actions.className = "history-item-actions";
+        const reviewBtn = document.createElement("button");
+        reviewBtn.type = "button";
+        reviewBtn.className = "btn btn-sm btn-outline";
+        reviewBtn.textContent = "Xem lại bài";
+        reviewBtn.addEventListener("click", () =>
+          this.openHistoryReview(item, savedReview, reviewBtn),
+        );
+        actions.appendChild(reviewBtn);
+        row.appendChild(actions);
+      }
+
       if (item.aiStatus === "ok" && item.aiFeedback) {
         const details = document.createElement("details");
         details.className = "history-ai-details";
@@ -3190,10 +3851,13 @@ const UI = {
     this.applyExamFilters();
   },
 
-  goHome() {
+  goHome(options = {}) {
     Timer.stop();
     this.state.isExamActive = false;
     this.state.isSubmitting = false;
+    if (!options.skipHashUpdate) {
+      this.setRouteHash("home", false);
+    }
     this.showScreen("screen-home");
     this.refreshPendingBanner();
     this.renderHistorySection();
@@ -3202,17 +3866,42 @@ const UI = {
   },
 
   showScreen(screenId) {
+    this.state.activeScreen = screenId;
     ["screen-home", "screen-exam", "screen-result"].forEach((id) => {
       this.els[id].classList.toggle("hidden", id !== screenId);
     });
     window.scrollTo({ top: 0, behavior: "instant" });
   },
 
-  openModal(title, message, confirmLabel = "Đồng ý", cancelLabel = "Hủy") {
+  openModal(
+    title,
+    message,
+    confirmLabel = "Đồng ý",
+    cancelLabel = "Hủy",
+    extraLabel = "",
+  ) {
+    this.lastFocusedBeforeModal = document.activeElement;
     this.els["modal-title"].textContent = title;
     this.els["modal-message"].textContent = message;
     this.els["modal-btn-confirm"].textContent = confirmLabel;
     this.els["modal-btn-cancel"].textContent = cancelLabel;
+
+    const extraBtn = this.els["modal-btn-extra"];
+    const actionsEl = this.els["modal-actions"];
+    if (extraBtn && actionsEl) {
+      if (extraLabel) {
+        extraBtn.textContent = extraLabel;
+        extraBtn.classList.remove("hidden");
+        actionsEl.classList.add("has-extra");
+      } else {
+        extraBtn.classList.add("hidden");
+        actionsEl.classList.remove("has-extra");
+      }
+    }
+
+    if (document.body && document.body.classList) {
+      document.body.classList.add("modal-open");
+    }
     this.els["modal-overlay"].classList.remove("hidden");
     this.els["modal-btn-confirm"].focus();
 
@@ -3223,6 +3912,18 @@ const UI = {
 
   closeModal(result) {
     this.els["modal-overlay"].classList.add("hidden");
+    if (document.body && document.body.classList) {
+      document.body.classList.remove("modal-open");
+    }
+    const prevFocus = this.lastFocusedBeforeModal;
+    this.lastFocusedBeforeModal = null;
+    if (
+      prevFocus &&
+      typeof prevFocus.focus === "function" &&
+      (!document.contains || document.contains(prevFocus))
+    ) {
+      prevFocus.focus();
+    }
     if (typeof this.modalResolve === "function") {
       const fn = this.modalResolve;
       this.modalResolve = null;
