@@ -21,6 +21,7 @@ const CONFIG = {
   MAX_RAW_IMAGE_MB: 15,
   MAX_TOTAL_PAYLOAD_BYTES: 6 * 1024 * 1024,
   FETCH_TIMEOUT_MS: 60000,
+  AI_GRADE_TIMEOUT_MS: 120000,
   RETRY_DELAYS_MS: [2000, 5000, 10000],
   DRAFT_DEBOUNCE_MS: 500,
   TIMER_TICK_MS: 300,
@@ -1002,11 +1003,12 @@ const Api = {
     }
   },
 
-  async postOnce(payload) {
+  async postOnce(payload, timeoutMs = CONFIG.FETCH_TIMEOUT_MS) {
     const bodyStr = JSON.stringify(payload);
     const hasAbort = typeof AbortController === "function";
     const controller = hasAbort ? new AbortController() : null;
     let timeoutId = null;
+    const effectiveTimeout = Number(timeoutMs) > 0 ? Number(timeoutMs) : CONFIG.FETCH_TIMEOUT_MS;
 
     const fetchPromise = fetch(CONFIG.GAS_URL, {
       method: "POST",
@@ -1021,8 +1023,8 @@ const Api = {
     const timeoutPromise = new Promise((_, reject) => {
       timeoutId = setTimeout(() => {
         if (controller) controller.abort();
-        reject(new Error("Hết thời gian chờ máy chủ (60 giây)."));
-      }, CONFIG.FETCH_TIMEOUT_MS);
+        reject(new Error(`Hết thời gian chờ máy chủ (${Math.round(effectiveTimeout / 1000)} giây).`));
+      }, effectiveTimeout);
     });
 
     try {
@@ -1178,6 +1180,7 @@ const UI = {
       "sync-status-box",
       "sync-status-text",
       "btn-resend-current",
+      "btn-retry-ai",
       "btn-back-home",
       "btn-scroll-review",
       "review-container",
@@ -1240,6 +1243,9 @@ const UI = {
     });
     this.els["btn-resend-current"].addEventListener("click", () =>
       this.resendCurrentSubmission(),
+    );
+    this.els["btn-retry-ai"].addEventListener("click", () =>
+      this.retryAiGrading(),
     );
     this.els["btn-retry-pending"].addEventListener("click", () =>
       this.tryFlushPendingQueue(true),
@@ -2452,15 +2458,6 @@ const UI = {
     this.state.currentExam.questions.forEach((q) => {
       if (q.type === "essay") {
         const ans = this.state.answers[q.no];
-        const qImages =
-          ans && Array.isArray(ans.images)
-            ? ans.images.map((img, idx) => ({
-                questionNo: q.no,
-                index: idx + 1,
-                sizeKB: img.sizeKB,
-                dataUrl: img.dataUrl,
-              }))
-            : [];
         list.push({
           no: q.no,
           points: q.points,
@@ -2468,7 +2465,7 @@ const UI = {
           question: q.question,
           solution: q.solution || "",
           studentText: ans && ans.text ? String(ans.text).trim() : "",
-          images: qImages,
+          images: [],
         });
       }
     });
@@ -2484,6 +2481,7 @@ const UI = {
     const graded = Grader.grade(this.state.currentExam, this.state.answers);
 
     const payload = {
+      action: "submit",
       token: CONFIG.SECRET_TOKEN,
       submissionId: Utils.generateUUID(),
       grade: this.state.currentExam.grade,
@@ -2501,13 +2499,7 @@ const UI = {
       images,
     };
 
-    const payloadBytes = Api.calculatePayloadBytes({
-      ...payload,
-      essayQuestions: essayQuestions.map((q) => ({
-        ...q,
-        images: q.images.map((img) => ({ index: img.index, sizeKB: img.sizeKB })),
-      })),
-    });
+    const payloadBytes = Api.calculatePayloadBytes(payload);
     if (!isAutoSubmit && payloadBytes > CONFIG.MAX_TOTAL_PAYLOAD_BYTES) {
       await this.openModal(
         "Tổng dung lượng ảnh hơi lớn",
@@ -2790,55 +2782,77 @@ const UI = {
     }
   },
 
+  updateHistoryFromAiResult(submissionId, aiGrading) {
+    if (aiGrading && aiGrading.status === "ok") {
+      Storage.updateHistoryLog(submissionId, {
+        syncStatus: "Đã lưu",
+        aiStatus: "ok",
+        aiEssayScore: aiGrading.essayScore,
+        aiTotalScore: aiGrading.totalScore,
+        aiTotalMaxScore: aiGrading.totalMaxScore,
+        aiFeedback: aiGrading.feedback || "",
+        aiError: "",
+      });
+    } else {
+      Storage.updateHistoryLog(submissionId, {
+        syncStatus: "Đã lưu",
+        aiStatus: aiGrading && aiGrading.status ? aiGrading.status : "none",
+        aiError: aiGrading && aiGrading.error ? aiGrading.error : "",
+      });
+    }
+  },
+
   async sendPayloadToServer(payload) {
     const box = this.els["sync-status-box"];
     const textEl = this.els["sync-status-text"];
     const resendBtn = this.els["btn-resend-current"];
+    const retryAiBtn = this.els["btn-retry-ai"];
 
     box.className = "sync-status sync-loading";
-    textEl.textContent =
-      payload.essayMaxScore > 0
-        ? "⏳ Đang lưu bài làm & chấm tự luận bằng AI..."
-        : "⏳ Đang lưu kết quả lên hệ thống...";
+    textEl.textContent = "⏳ Đang lưu kết quả lên hệ thống...";
     resendBtn.classList.add("hidden");
+    if (retryAiBtn) retryAiBtn.classList.add("hidden");
 
     try {
-      const result = await Api.submitWithRetry(payload, (attempt, maxRetries) => {
+      const submitBody = { action: "submit", ...payload };
+      const result = await Api.submitWithRetry(submitBody, (attempt, maxRetries) => {
         box.className = "sync-status sync-warn";
         textEl.textContent = `⚠️ Mạng yếu, đang thử gửi lại lần ${attempt}/${maxRetries}...`;
       });
 
       Storage.removePendingSubmission(payload.submissionId);
       this.refreshPendingBanner();
-      const aiGrading = result && result.aiGrading;
-      this.applyAiGradingResult(aiGrading, payload);
 
-      if (aiGrading && aiGrading.status === "ok") {
-        Storage.updateHistoryLog(payload.submissionId, {
-          syncStatus: "Đã lưu",
-          aiStatus: "ok",
-          aiEssayScore: aiGrading.essayScore,
-          aiTotalScore: aiGrading.totalScore,
-          aiTotalMaxScore: aiGrading.totalMaxScore,
-          aiFeedback: aiGrading.feedback || "",
-        });
-      } else {
-        Storage.updateHistoryLog(payload.submissionId, {
-          syncStatus: "Đã lưu",
-          aiStatus: aiGrading && aiGrading.status ? aiGrading.status : "none",
-          aiError: aiGrading && aiGrading.error ? aiGrading.error : "",
-        });
-      }
-      this.renderHistorySection();
-
-      box.className = "sync-status sync-ok";
-      if (aiGrading && aiGrading.status === "ok") {
+      const existingAi = result && result.aiGrading;
+      if (existingAi && existingAi.status === "ok") {
+        this.applyAiGradingResult(existingAi, payload);
+        this.updateHistoryFromAiResult(payload.submissionId, existingAi);
+        this.renderHistorySection();
+        box.className = "sync-status sync-ok";
         textEl.textContent =
           "✅ Đã lưu kết quả và chấm gợi ý phần tự luận thành công!";
-      } else {
-        textEl.textContent = "✅ Đã lưu kết quả thành công!";
+        return;
       }
-      resendBtn.classList.add("hidden");
+
+      const needsAi =
+        (result && result.needsAi === true) ||
+        ((!result || result.needsAi !== false) && Number(payload.essayMaxScore) > 0);
+
+      if (needsAi) {
+        Storage.updateHistoryLog(payload.submissionId, {
+          syncStatus: "Đã lưu",
+          aiStatus: "pending",
+        });
+        this.renderHistorySection();
+        await this.requestAiGrading(payload);
+        return;
+      }
+
+      this.applyAiGradingResult(existingAi, payload);
+      this.updateHistoryFromAiResult(payload.submissionId, existingAi);
+      this.renderHistorySection();
+      box.className = "sync-status sync-ok";
+      textEl.textContent = "✅ Đã lưu kết quả thành công!";
     } catch (err) {
       const saveInfo = Storage.savePendingSubmission(payload);
       Storage.updateHistoryLog(payload.submissionId, {
@@ -2854,9 +2868,86 @@ const UI = {
     }
   },
 
+  async requestAiGrading(payload) {
+    const box = this.els["sync-status-box"];
+    const textEl = this.els["sync-status-text"];
+    const resendBtn = this.els["btn-resend-current"];
+    const retryAiBtn = this.els["btn-retry-ai"];
+
+    box.className = "sync-status sync-loading";
+    textEl.textContent =
+      "✅ Đã lưu bài làm lên hệ thống! 🤖 AI đang chấm phần tự luận...";
+    resendBtn.classList.add("hidden");
+    if (retryAiBtn) {
+      retryAiBtn.classList.add("hidden");
+      retryAiBtn.disabled = false;
+    }
+
+    try {
+      let aiRes = null;
+      const maxPollAttempts = 4;
+      for (let i = 0; i < maxPollAttempts; i++) {
+        aiRes = await Api.postOnce(
+          {
+            action: "gradeEssay",
+            token: CONFIG.SECRET_TOKEN,
+            submissionId: payload.submissionId,
+          },
+          CONFIG.AI_GRADE_TIMEOUT_MS,
+        );
+        if (!aiRes || aiRes.pending !== true) {
+          break;
+        }
+        if (i < maxPollAttempts - 1) {
+          await Utils.sleep(3000);
+        }
+      }
+
+      if (aiRes && aiRes.pending === true) {
+        throw new Error("AI đang xử lý hơi lâu, vui lòng bấm thử lại sau vài giây.");
+      }
+
+      const aiGrading = aiRes && aiRes.aiGrading;
+      this.applyAiGradingResult(aiGrading, payload);
+      this.updateHistoryFromAiResult(payload.submissionId, aiGrading);
+      this.renderHistorySection();
+
+      if (aiGrading && aiGrading.status === "ok") {
+        box.className = "sync-status sync-ok";
+        textEl.textContent =
+          "✅ Đã lưu kết quả và chấm gợi ý phần tự luận thành công!";
+      } else if (aiGrading && aiGrading.status === "error") {
+        box.className = "sync-status sync-warn";
+        textEl.textContent = `✅ Bài làm đã được lưu thành công! ⚠️ AI tạm thời chưa chấm được (${aiGrading.error || "lỗi kết nối"}). Bạn có thể thử lại hoặc chờ thầy/cô chấm.`;
+        if (retryAiBtn) retryAiBtn.classList.remove("hidden");
+      } else {
+        box.className = "sync-status sync-ok";
+        textEl.textContent = "✅ Đã lưu kết quả thành công!";
+      }
+    } catch (err) {
+      const aiErr = { status: "error", error: err.message };
+      this.applyAiGradingResult(aiErr, payload);
+      Storage.updateHistoryLog(payload.submissionId, {
+        syncStatus: "Đã lưu",
+        aiStatus: "error",
+        aiError: err.message,
+      });
+      this.renderHistorySection();
+      box.className = "sync-status sync-warn";
+      textEl.textContent = `✅ Bài làm đã được lưu thành công! ⚠️ AI chưa chấm được (${err.message}). Bạn vẫn có thể xem lời giải hoặc bấm thử chấm AI lại.`;
+      if (retryAiBtn) retryAiBtn.classList.remove("hidden");
+    }
+  },
+
+  retryAiGrading() {
+    if (this.state.lastSubmittedPayload) {
+      return this.requestAiGrading(this.state.lastSubmittedPayload);
+    }
+  },
+
   resendCurrentSubmission() {
     if (this.state.lastSubmittedPayload) {
-      this.sendPayloadToServer(this.state.lastSubmittedPayload);
+      return this.sendPayloadToServer(this.state.lastSubmittedPayload);
     }
   },
 
@@ -2882,19 +2973,48 @@ const UI = {
 
     for (const payload of pending) {
       try {
-        const res = await Api.postOnce(payload);
+        const res = await Api.postOnce({ action: "submit", ...payload });
         Storage.removePendingSubmission(payload.submissionId);
-        const ai = res && res.aiGrading;
         Storage.updateHistoryLog(payload.submissionId, {
           syncStatus: "Đã lưu",
-          aiStatus: ai && ai.status ? ai.status : "none",
-          aiEssayScore: ai && ai.status === "ok" ? ai.essayScore : undefined,
-          aiTotalScore: ai && ai.status === "ok" ? ai.totalScore : undefined,
-          aiTotalMaxScore: ai && ai.status === "ok" ? ai.totalMaxScore : undefined,
-          aiFeedback: ai && ai.status === "ok" ? ai.feedback || "" : undefined,
+          aiStatus: Number(payload.essayMaxScore) > 0 ? "pending" : "none",
         });
+
+        let finalAi = res && res.aiGrading;
+        const needsAi =
+          (!finalAi || finalAi.status !== "ok") &&
+          ((res && res.needsAi === true) ||
+            ((!res || res.needsAi !== false) && Number(payload.essayMaxScore) > 0));
+
+        if (needsAi) {
+          try {
+            const aiRes = await Api.postOnce(
+              {
+                action: "gradeEssay",
+                token: CONFIG.SECRET_TOKEN,
+                submissionId: payload.submissionId,
+              },
+              CONFIG.AI_GRADE_TIMEOUT_MS,
+            );
+            if (aiRes && aiRes.aiGrading) {
+              finalAi = aiRes.aiGrading;
+            }
+          } catch (aiErr) {
+            finalAi = { status: "error", error: aiErr.message };
+          }
+        }
+
+        if (finalAi) {
+          this.updateHistoryFromAiResult(payload.submissionId, finalAi);
+          if (
+            this.state.lastSubmittedPayload &&
+            this.state.lastSubmittedPayload.submissionId === payload.submissionId
+          ) {
+            this.applyAiGradingResult(finalAi, payload);
+          }
+        }
       } catch {
-        // Giữ lại trong hàng đợi
+        // Giữ lại trong hàng đợi nếu Bước 1 chưa lưu được
       }
     }
 
