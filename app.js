@@ -1601,6 +1601,15 @@ const UI = {
       "modal-btn-extra",
       "modal-btn-cancel",
       "modal-btn-confirm",
+      // Giao diện linh vật & huy hiệu bước (tùy chọn, luôn kiểm tra null)
+      "home-mascot-hero",
+      "mascot-greeting-title",
+      "mascot-greeting-text",
+      "quest-badge-1",
+      "quest-badge-2",
+      "quest-badge-3",
+      "result-mascot-wrap",
+      "result-mascot-cheer",
     ];
     ids.forEach((id) => {
       this.els[id] = document.getElementById(id);
@@ -1966,11 +1975,11 @@ const UI = {
     document.title = `Ôn Tập Toán ${gradeCfg.name} • Luyện Đề Hằng Ngày`;
     this.els["header-title"].textContent = `Ôn Tập Toán ${gradeCfg.name}`;
     this.els["header-subtitle"].textContent =
-      `${levelTitle} • Chương trình GDPT 2018 • Luyện đề hằng ngày`;
+      `${levelTitle} • Mỗi ngày một đề, tiến bộ từng chút!`;
     this.els["header-grade-badge"].textContent = gradeCfg.name;
     this.els["header-grade-badge"].classList.remove("hidden");
     this.els["exam-list-heading"].textContent =
-      `3. Chọn đề luyện tập (${gradeCfg.name})`;
+      `Chọn đề luyện tập (${gradeCfg.name})`;
 
     this.renderGradeButtons();
 
@@ -2240,14 +2249,32 @@ const UI = {
       if (history) {
         const doneTag = document.createElement("span");
         doneTag.className = "exam-tag exam-tag-done";
-        doneTag.textContent = `✓ Đã làm (${Utils.formatPoints(history.bestAutoScore)}/${Utils.formatPoints(history.autoMaxScore)} đ)`;
+        const bestPct =
+          Number(history.autoMaxScore) > 0
+            ? Number(history.bestAutoScore) / Number(history.autoMaxScore)
+            : 0;
+        const medal = bestPct >= 0.8 ? "🏆" : "⭐";
+        doneTag.textContent = `${medal} Đã làm (${Utils.formatPoints(history.bestAutoScore)}/${Utils.formatPoints(history.autoMaxScore)} đ)`;
         tagsWrap.appendChild(doneTag);
+      } else if (this.isRecentExam(exam)) {
+        const newTag = document.createElement("span");
+        newTag.className = "exam-tag exam-tag-new";
+        newTag.textContent = "✨ Đề mới";
+        tagsWrap.appendChild(newTag);
       }
 
-      topRow.appendChild(tagsWrap);
-      if (tagsWrap.childElementCount > 0) {
-        btn.appendChild(topRow);
+      // Huy hiệu "Đang làm dở" (cập nhật lại khi đổi học sinh, không dựng lại danh sách)
+      const draftTag = document.createElement("span");
+      draftTag.className = "exam-tag exam-tag-draft";
+      draftTag.textContent = "✏️ Đang làm dở";
+      if (!this.hasDraftForExam(gradeNum, exam.id)) {
+        draftTag.classList.add("hidden");
       }
+      tagsWrap.appendChild(draftTag);
+      btn.dataset.examId = exam.id;
+
+      topRow.appendChild(tagsWrap);
+      btn.appendChild(topRow);
 
       const titleEl = document.createElement("div");
       titleEl.className = "exam-card-title";
@@ -2301,6 +2328,108 @@ const UI = {
       name && this.state.selectedExamMeta && this.state.selectedGradeConfig,
     );
     this.els["btn-start-exam"].disabled = !ready;
+    this.updateHomeQuestUi(name);
+  },
+
+  // === GIAO DIỆN: huy hiệu bước, lời chào linh vật, huy hiệu thẻ đề ===
+  isRecentExam(exam, days = 14) {
+    if (!exam || !exam.date) return false;
+    const ts = new Date(exam.date).getTime();
+    if (!Number.isFinite(ts)) return false;
+    const ageMs = Date.now() - ts;
+    return ageMs >= -86400000 && ageMs <= days * 86400000;
+  },
+
+  hasDraftForExam(gradeNum, examId, studentName) {
+    const name =
+      studentName !== undefined ? studentName : this.getSelectedStudentName();
+    if (!name || !examId) return false;
+    return Boolean(Storage.loadDraft(gradeNum, examId, name));
+  },
+
+  refreshExamDraftBadges(studentName) {
+    const listEl = this.els["exam-list"];
+    if (!listEl || typeof listEl.querySelectorAll !== "function") return;
+    const gradeNum = this.state.selectedGradeConfig
+      ? this.state.selectedGradeConfig.grade
+      : 6;
+    listEl.querySelectorAll(".exam-card").forEach((card) => {
+      const examId = card.dataset ? card.dataset.examId : "";
+      const tag =
+        typeof card.querySelector === "function"
+          ? card.querySelector(".exam-tag-draft")
+          : null;
+      if (!tag || !examId) return;
+      tag.classList.toggle(
+        "hidden",
+        !this.hasDraftForExam(gradeNum, examId, studentName),
+      );
+    });
+  },
+
+  updateHomeQuestUi(studentName) {
+    const name = studentName || "";
+    const hasGrade = Boolean(this.state.selectedGradeConfig);
+    const hasExam = Boolean(this.state.selectedExamMeta);
+    const steps = [hasGrade, Boolean(name), hasExam];
+    steps.forEach((done, idx) => {
+      const badge = this.els[`quest-badge-${idx + 1}`];
+      if (badge && badge.classList) badge.classList.toggle("is-done", done);
+    });
+
+    // Chỉ quét lại nháp khi tên học sinh thay đổi (tránh đọc localStorage thừa)
+    if (this._questStudentKey !== name) {
+      this._questStudentKey = name;
+      this.refreshExamDraftBadges(name);
+    }
+
+    const titleEl = this.els["mascot-greeting-title"];
+    const textEl = this.els["mascot-greeting-text"];
+    if (!titleEl || !textEl) return;
+    const givenName = name ? name.split(/\s+/).filter(Boolean).pop() : "";
+    titleEl.textContent = givenName
+      ? `Chào ${givenName}! 👋`
+      : "Chào bạn! Mình là Cú Toán 🦉";
+    let text;
+    if (!hasGrade) text = "Bắt đầu bằng việc chọn khối lớp của bạn nhé!";
+    else if (!name)
+      text = "Giờ hãy chọn tên của bạn để mình ghi nhớ tiến bộ nha.";
+    else if (!hasExam)
+      text = "Chọn một đề bên dưới, Cú Toán sẽ đồng hành cùng bạn!";
+    else text = "Sẵn sàng rồi! Bấm “Bắt đầu làm bài” thôi nào 🚀";
+    textEl.textContent = text;
+  },
+
+  updateResultMascot(score, maxScore, options = {}) {
+    const wrap = this.els["result-mascot-wrap"];
+    if (!wrap || !wrap.classList) return;
+    const max = Number(maxScore) || 0;
+    const pct = max > 0 ? Math.max(0, Number(score) || 0) / max : 0;
+    const celebrate = max > 0 && pct >= 0.8 - 1e-9;
+
+    wrap.classList.remove("mood-celebrate", "mood-encourage");
+    // Đọc offsetWidth để khởi động lại hiệu ứng pháo giấy khi điểm được cập nhật
+    if (celebrate && typeof wrap.offsetWidth === "number") {
+      void wrap.offsetWidth;
+    }
+    wrap.classList.add(celebrate ? "mood-celebrate" : "mood-encourage");
+    if (wrap.dataset) wrap.dataset.mood = celebrate ? "celebrate" : "encourage";
+
+    const cheerEl = this.els["result-mascot-cheer"];
+    if (!cheerEl) return;
+    const pctText = Math.round(pct * 100);
+    if (max <= 0) {
+      cheerEl.textContent =
+        "Bài làm đã được ghi nhận. Cú Toán cùng bạn chờ thầy/cô chấm nhé!";
+    } else if (celebrate) {
+      cheerEl.textContent = options.isPractice
+        ? `Xuất sắc! Lượt luyện lại đạt ${pctText}% số điểm 🎉`
+        : `Tuyệt vời! Bạn đạt ${pctText}% số điểm — Cú Toán tự hào về bạn! 🎉`;
+    } else if (pct >= 0.5) {
+      cheerEl.textContent = `Khá lắm! Bạn đạt ${pctText}%. Ôn thêm chút nữa là chạm mốc 80% rồi 💪`;
+    } else {
+      cheerEl.textContent = `Bạn đạt ${pctText}%. Đừng nản nhé — mỗi lần luyện là một lần tiến bộ! 🌱`;
+    }
   },
 
   async handleStartClick() {
@@ -2658,7 +2787,7 @@ const UI = {
 
       const keySpan = document.createElement("span");
       keySpan.className = "mcq-key";
-      keySpan.textContent = `${key}.`;
+      keySpan.textContent = key;
 
       const contentSpan = document.createElement("span");
       contentSpan.className = "mcq-content";
@@ -3427,6 +3556,9 @@ const UI = {
     }
 
     this.renderResultBreakdown(exam, graded);
+    this.updateResultMascot(graded.autoScore, graded.autoMaxScore, {
+      isPractice: isPracticeResult,
+    });
 
     const reviewContainer = this.els["review-container"];
     reviewContainer.innerHTML = "";
@@ -3652,18 +3784,30 @@ const UI = {
     const needsWorkCount = wrongOrBlankCount + (counts.partial || 0);
 
     const chips = [
-      { label: `✅ Đúng hết: ${counts.correct}`, cls: "breakdown-chip breakdown-chip-correct", show: counts.correct > 0 },
-      { label: `📝 Đúng một phần: ${counts.partial}`, cls: "breakdown-chip breakdown-chip-partial", show: counts.partial > 0 },
-      { label: `❌ Chưa đúng: ${counts.wrong}`, cls: "breakdown-chip breakdown-chip-wrong", show: counts.wrong > 0 },
-      { label: `⚪ Chưa làm: ${counts.unanswered}`, cls: "breakdown-chip", show: counts.unanswered > 0 },
-      { label: `✍️ Tự luận: ${counts.essay}`, cls: "breakdown-chip breakdown-chip-essay", show: counts.essay > 0 },
+      { icon: "✅", num: counts.correct, text: "Đúng hết", cls: "breakdown-chip breakdown-chip-correct", show: counts.correct > 0 },
+      { icon: "📝", num: counts.partial, text: "Đúng một phần", cls: "breakdown-chip breakdown-chip-partial", show: counts.partial > 0 },
+      { icon: "❌", num: counts.wrong, text: "Chưa đúng", cls: "breakdown-chip breakdown-chip-wrong", show: counts.wrong > 0 },
+      { icon: "⚪", num: counts.unanswered, text: "Chưa làm", cls: "breakdown-chip", show: counts.unanswered > 0 },
+      { icon: "✍️", num: counts.essay, text: "Tự luận", cls: "breakdown-chip breakdown-chip-essay", show: counts.essay > 0 },
     ];
     chips
       .filter((c) => c.show)
       .forEach((c) => {
         const span = document.createElement("span");
         span.className = c.cls;
-        span.textContent = c.label;
+        const iconEl = document.createElement("span");
+        iconEl.className = "breakdown-chip-icon";
+        iconEl.setAttribute("aria-hidden", "true");
+        iconEl.textContent = c.icon;
+        const numEl = document.createElement("strong");
+        numEl.className = "breakdown-chip-num";
+        numEl.textContent = String(c.num);
+        const textEl = document.createElement("span");
+        textEl.className = "breakdown-chip-label";
+        textEl.textContent = c.text;
+        span.appendChild(iconEl);
+        span.appendChild(numEl);
+        span.appendChild(textEl);
         overviewEl.appendChild(span);
       });
 
@@ -3675,15 +3819,23 @@ const UI = {
     listEl.innerHTML = "";
     const buckets = bd.byTopic && bd.byTopic.length > 0 ? bd.byTopic : bd.byType;
     buckets.forEach((b) => {
+      const level = b.pct >= 80 ? "is-good" : b.pct >= 50 ? "is-mid" : "is-low";
       const row = document.createElement("div");
-      row.className = "breakdown-row";
+      row.className = `breakdown-row ${level}`;
 
       const top = document.createElement("div");
       top.className = "breakdown-row-top";
 
       const labelEl = document.createElement("span");
       labelEl.className = "breakdown-row-label";
-      labelEl.textContent = b.label;
+      const medalEl = document.createElement("span");
+      medalEl.className = "breakdown-row-medal";
+      medalEl.setAttribute("aria-hidden", "true");
+      medalEl.textContent = b.pct >= 80 ? "🏅" : b.pct >= 50 ? "💪" : "📚";
+      const labelTextEl = document.createElement("span");
+      labelTextEl.textContent = b.label;
+      labelEl.appendChild(medalEl);
+      labelEl.appendChild(labelTextEl);
 
       const metaEl = document.createElement("span");
       metaEl.className = "breakdown-row-meta";
@@ -3695,7 +3847,7 @@ const UI = {
       const track = document.createElement("div");
       track.className = "breakdown-bar-track";
       const fill = document.createElement("div");
-      fill.className = `breakdown-bar-fill ${b.pct >= 80 ? "is-good" : b.pct >= 50 ? "is-mid" : "is-low"}`;
+      fill.className = `breakdown-bar-fill ${level}`;
       fill.style.width = `${Math.max(0, Math.min(100, b.pct))}%`;
       track.appendChild(fill);
 
@@ -3823,6 +3975,7 @@ const UI = {
       this.els["score-note"].textContent =
         `Trắc nghiệm & Điền số: ${Utils.formatPoints(autoScore)}/${Utils.formatPoints(autoMaxScore)} đ • Tự luận (AI gợi ý): ${Utils.formatPoints(aiGrading.essayScore)}/${Utils.formatPoints(aiGrading.essayMaxScore)} đ (Thầy/cô sẽ kiểm tra lại trên bảng điểm).`;
       this.els["score-note"].classList.remove("hidden");
+      this.updateResultMascot(aiGrading.totalScore, aiGrading.totalMaxScore);
 
       if (Array.isArray(aiGrading.questions)) {
         aiGrading.questions.forEach((qRes) => {
@@ -4339,23 +4492,38 @@ const UI = {
 
     summaryEl.classList.remove("hidden");
     summaryEl.innerHTML = "";
+    const trendUp = /Tiến bộ/.test(String(stats.trendText || ""));
+    const trendDown = /Giảm|giảm/.test(String(stats.trendText || ""));
     const pills = [
-      { label: "Số lượt làm", value: `${stats.attempts} bài` },
-      { label: "Trung bình đạt", value: stats.avgPct !== null ? `${stats.avgPct}%` : "—" },
-      { label: "Cao nhất", value: stats.bestPct !== null ? `${stats.bestPct}%` : "—" },
-      { label: "Xu hướng", value: stats.trendText },
+      { icon: "📝", tone: "attempts", label: "Số lượt làm", value: `${stats.attempts} bài` },
+      { icon: "📊", tone: "avg", label: "Trung bình đạt", value: stats.avgPct !== null ? `${stats.avgPct}%` : "—" },
+      { icon: "🏆", tone: "best", label: "Cao nhất", value: stats.bestPct !== null ? `${stats.bestPct}%` : "—" },
+      {
+        icon: trendUp ? "🚀" : trendDown ? "🌱" : "📈",
+        tone: trendUp ? "trend-up" : trendDown ? "trend-down" : "trend",
+        label: "Xu hướng",
+        value: stats.trendText,
+      },
     ];
     pills.forEach((p) => {
       const card = document.createElement("div");
-      card.className = "history-stat-pill";
+      card.className = `history-stat-pill stat-${p.tone}`;
+      const icon = document.createElement("span");
+      icon.className = "history-stat-icon";
+      icon.setAttribute("aria-hidden", "true");
+      icon.textContent = p.icon;
+      const textWrap = document.createElement("div");
+      textWrap.className = "history-stat-text";
       const lbl = document.createElement("span");
       lbl.className = "history-stat-label";
       lbl.textContent = p.label;
       const val = document.createElement("span");
       val.className = "history-stat-value";
       val.textContent = p.value;
-      card.appendChild(lbl);
-      card.appendChild(val);
+      textWrap.appendChild(lbl);
+      textWrap.appendChild(val);
+      card.appendChild(icon);
+      card.appendChild(textWrap);
       summaryEl.appendChild(card);
     });
   },
@@ -4509,6 +4677,9 @@ const UI = {
     ["screen-home", "screen-exam", "screen-result"].forEach((id) => {
       this.els[id].classList.toggle("hidden", id !== screenId);
     });
+    if (document.body && typeof document.body.setAttribute === "function") {
+      document.body.setAttribute("data-screen", screenId);
+    }
     window.scrollTo({ top: 0, behavior: "instant" });
   },
 

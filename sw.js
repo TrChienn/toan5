@@ -1,9 +1,9 @@
-const CACHE_VERSION = "on-tap-toan-v20261205-2";
+const CACHE_VERSION = "on-tap-toan-v20261205-3";
 const CORE_SHELL_URLS = [
   "./",
   "./index.html",
-  "./style.css?v=20261205-2",
-  "./app.js?v=20261205-2",
+  "./style.css?v=20261205-3",
+  "./app.js?v=20261205-3",
   "./manifest.webmanifest",
   "./assets/icon.svg",
   "./data/grades.json",

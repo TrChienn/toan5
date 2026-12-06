@@ -38,19 +38,79 @@
       crossorigin="anonymous"
     ></script>
 
-    <link rel="stylesheet" href="style.css?v=20261205-2" />
-    <script defer src="app.js?v=20261205-2"></script>
+    <link rel="stylesheet" href="style.css?v=20261205-3" />
+    <script defer src="app.js?v=20261205-3"></script>
   </head>
-  <body data-level="thcs">
+  <body data-level="thcs" data-screen="screen-home">
+    <!-- Sprite SVG linh vật "Cú Toán" dùng chung (trang trí, ẩn với trình đọc màn hình) -->
+    <svg
+      class="svg-sprite"
+      width="0"
+      height="0"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        <symbol id="owl-base" viewBox="0 0 120 120">
+          <path d="M30 34 L36 8 L52 28 Z" style="fill: var(--owl-dark, #4338ca)" />
+          <path d="M90 34 L84 8 L68 28 Z" style="fill: var(--owl-dark, #4338ca)" />
+          <ellipse cx="60" cy="68" rx="40" ry="44" style="fill: var(--owl-body, #14b8a6)" />
+          <ellipse cx="60" cy="86" rx="25" ry="23" style="fill: var(--owl-belly, #f0fdfa)" />
+          <path
+            d="M49 80 q5.5 5 11 0 q5.5 5 11 0 M52 91 q4 4 8 0 q4 4 8 0"
+            fill="none"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            style="stroke: var(--owl-body, #14b8a6)"
+          />
+          <ellipse cx="47" cy="111" rx="8" ry="4" fill="#f59e0b" />
+          <ellipse cx="73" cy="111" rx="8" ry="4" fill="#f59e0b" />
+          <circle cx="44" cy="54" r="15" fill="#ffffff" />
+          <circle cx="76" cy="54" r="15" fill="#ffffff" />
+        </symbol>
+        <symbol id="owl-face" viewBox="0 0 120 120">
+          <circle cx="44" cy="54" r="16" fill="none" stroke="#1e293b" stroke-width="4" />
+          <circle cx="76" cy="54" r="16" fill="none" stroke="#1e293b" stroke-width="4" />
+          <path
+            d="M57 51 q3 -4 6 0 M28 51 L21 47 M92 51 L99 47"
+            fill="none"
+            stroke="#1e293b"
+            stroke-width="4"
+            stroke-linecap="round"
+          />
+          <path
+            d="M54.5 66 h11 l-5.5 8.5 z"
+            fill="#f59e0b"
+            stroke="#b45309"
+            stroke-width="1.6"
+            stroke-linejoin="round"
+          />
+          <circle cx="31" cy="72" r="4.5" fill="#fda4af" opacity="0.85" />
+          <circle cx="89" cy="72" r="4.5" fill="#fda4af" opacity="0.85" />
+        </symbol>
+      </defs>
+    </svg>
     <a href="#main-content" class="skip-link">Bỏ qua tới nội dung chính</a>
     <header class="site-header">
       <div class="container header-inner">
         <div class="brand">
-          <span class="brand-icon" aria-hidden="true">📐</span>
+          <svg
+            class="brand-mascot"
+            viewBox="0 0 120 120"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <ellipse cx="22" cy="74" rx="9" ry="20" style="fill: var(--owl-dark, #4338ca)" />
+            <ellipse cx="98" cy="74" rx="9" ry="20" style="fill: var(--owl-dark, #4338ca)" />
+            <use href="#owl-base" />
+            <circle cx="46" cy="56" r="6.5" fill="#0f172a" />
+            <circle cx="78" cy="56" r="6.5" fill="#0f172a" />
+            <use href="#owl-face" />
+          </svg>
           <div>
             <h1 id="header-title" class="brand-title">Ôn Tập Toán</h1>
             <p id="header-subtitle" class="brand-subtitle">
-              Chương trình GDPT 2018 • Luyện đề hằng ngày
+              Mỗi ngày một đề • Tiến bộ từng chút!
             </p>
           </div>
         </div>
@@ -99,10 +159,48 @@
           Chọn khối lớp, học sinh và đề ôn tập
         </h2>
 
+        <!-- Linh vật đồng hành + bong bóng lời chào -->
+        <div id="home-mascot-hero" class="mascot-hero">
+          <svg
+            class="mascot mascot-home"
+            viewBox="0 0 120 120"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <g class="owl-wing owl-wing-left">
+              <ellipse cx="22" cy="74" rx="9" ry="20" style="fill: var(--owl-dark, #4338ca)" />
+            </g>
+            <g class="owl-wing owl-wing-right">
+              <ellipse cx="98" cy="74" rx="9" ry="20" style="fill: var(--owl-dark, #4338ca)" />
+            </g>
+            <use href="#owl-base" />
+            <g class="owl-eyes-open">
+              <circle cx="46" cy="56" r="6.5" fill="#0f172a" />
+              <circle cx="48.3" cy="53.6" r="2.2" fill="#ffffff" />
+              <circle cx="78" cy="56" r="6.5" fill="#0f172a" />
+              <circle cx="80.3" cy="53.6" r="2.2" fill="#ffffff" />
+            </g>
+            <use href="#owl-face" />
+          </svg>
+          <div class="speech-bubble">
+            <p id="mascot-greeting-title" class="speech-title">
+              Chào bạn! Mình là Cú Toán 🦉
+            </p>
+            <p id="mascot-greeting-text" class="speech-text">
+              Chọn lớp, chọn tên rồi cùng mình luyện một đề thật vui nhé!
+            </p>
+          </div>
+        </div>
+
         <!-- Bước 1: Chọn khối lớp -->
         <div class="card grade-card">
           <div class="card-header-row">
-            <h3 class="card-title">1. Chọn khối lớp</h3>
+            <div class="card-title-wrap">
+              <span id="quest-badge-1" class="quest-badge" aria-hidden="true"
+                >1</span
+              >
+              <h3 class="card-title">Chọn khối lớp</h3>
+            </div>
             <span id="active-level-label" class="level-pill">Đang tải...</span>
           </div>
 
@@ -125,7 +223,12 @@
 
         <!-- Bước 2: Chọn tên học sinh -->
         <div class="card student-card">
-          <h3 class="card-title">2. Chọn tên học sinh</h3>
+          <div class="card-title-wrap card-title-solo">
+            <span id="quest-badge-2" class="quest-badge" aria-hidden="true"
+              >2</span
+            >
+            <h3 class="card-title">Chọn tên học sinh</h3>
+          </div>
           <div id="student-select-wrap" class="form-group">
             <label for="student-select" class="form-label">Danh sách lớp</label>
             <select id="student-select" class="form-control">
@@ -157,7 +260,12 @@
         <!-- Bước 3: Chọn đề luyện tập -->
         <div class="card exam-list-card">
           <div class="card-header-row">
-            <h3 id="exam-list-heading" class="card-title">3. Chọn đề luyện tập</h3>
+            <div class="card-title-wrap">
+              <span id="quest-badge-3" class="quest-badge" aria-hidden="true"
+                >3</span
+              >
+              <h3 id="exam-list-heading" class="card-title">Chọn đề luyện tập</h3>
+            </div>
             <button
               type="button"
               id="btn-reload-exams"
@@ -216,7 +324,12 @@
         <!-- Lịch sử làm bài gần đây -->
         <div id="history-card" class="card history-card">
           <div class="card-header-row">
-            <h3 class="card-title">4. Lịch sử làm bài</h3>
+            <div class="card-title-wrap">
+              <span class="quest-badge quest-badge-history" aria-hidden="true"
+                >4</span
+              >
+              <h3 class="card-title">Lịch sử làm bài</h3>
+            </div>
             <div class="history-header-actions">
               <select
                 id="history-filter-grade"
@@ -339,6 +452,48 @@
         aria-labelledby="result-heading"
       >
         <div class="card result-summary-card">
+          <div id="result-mascot-wrap" class="result-mascot-wrap mood-encourage">
+            <div class="confetti-layer" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+              ><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <svg
+              class="mascot mascot-result"
+              viewBox="0 0 120 120"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <g class="owl-wing owl-wing-left">
+                <ellipse cx="22" cy="74" rx="9" ry="20" style="fill: var(--owl-dark, #4338ca)" />
+              </g>
+              <g class="owl-wing owl-wing-right">
+                <ellipse cx="98" cy="74" rx="9" ry="20" style="fill: var(--owl-dark, #4338ca)" />
+              </g>
+              <use href="#owl-base" />
+              <g class="owl-eyes-open">
+                <circle cx="46" cy="56" r="6.5" fill="#0f172a" />
+                <circle cx="48.3" cy="53.6" r="2.2" fill="#ffffff" />
+                <circle cx="78" cy="56" r="6.5" fill="#0f172a" />
+                <circle cx="80.3" cy="53.6" r="2.2" fill="#ffffff" />
+              </g>
+              <g class="owl-eyes-happy">
+                <path
+                  d="M36 58 q8 -11 16 0 M68 58 q8 -11 16 0"
+                  fill="none"
+                  stroke="#0f172a"
+                  stroke-width="4.5"
+                  stroke-linecap="round"
+                />
+              </g>
+              <use href="#owl-face" />
+              <g class="owl-sparkles">
+                <path d="M12 22 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 z" fill="#facc15" />
+                <path d="M104 14 l2.4 5.6 5.6 2.4 -5.6 2.4 -2.4 5.6 -2.4 -5.6 -5.6 -2.4 5.6 -2.4 z" fill="#f472b6" />
+                <path d="M108 92 l2 4.6 4.6 2 -4.6 2 -2 4.6 -2 -4.6 -4.6 -2 4.6 -2 z" fill="#38bdf8" />
+              </g>
+            </svg>
+            <p id="result-mascot-cheer" class="result-cheer"></p>
+          </div>
           <h2 id="result-heading" class="result-title">Hoàn thành bài làm!</h2>
           <p id="result-meta" class="result-meta"></p>
 
