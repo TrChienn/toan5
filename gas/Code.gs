@@ -14,9 +14,10 @@ const SPREADSHEET_ID = 'DÁN_SPREADSHEET_ID_VÀO_ĐÂY';
 const DRIVE_FOLDER_ID = 'DÁN_DRIVE_FOLDER_ID_VÀO_ĐÂY';
 const SECRET_TOKEN = 'TOAN5_HANOI_2026';
 
-// Tên 2 sheet chuẩn của hệ thống
+// Tên các sheet chuẩn của hệ thống
 const SHEET_LOG = 'NhatKy_LamBai';
 const SHEET_PROGRESS = 'TienDo_HocSinh';
+const SHEET_AI_CONTEXT = 'AI_NguCanh';
 const TIMEZONE = 'Asia/Ho_Chi_Minh';
 
 // Cấu hình AI chấm tự luận (Gemini) - danh sách mặc định, có thể ghi đè qua Script Property GEMINI_MODELS
@@ -36,10 +37,10 @@ const MAX_MCQ_DETAILS_LEN = 5000;
 const RATE_LIMIT_WINDOW_SEC = 60;
 const RATE_LIMIT_MAX_SUBMISSIONS = 3;
 const AI_CONTEXT_CACHE_TTL_SEC = 21600;
+const AI_CONTEXT_RETENTION_MS = 7 * 24 * 60 * 60 * 1000;
+const MAX_SHEET_CELL_CHARS = 48000;
 const AI_INFLIGHT_TTL_SEC = 120;
 const MODEL_404_CACHE_TTL_SEC = 21600;
-const PROP_AI_CONTEXT_KEY = 'PENDING_AI_CONTEXTS_V1';
-const MAX_STORED_AI_CONTEXTS = 25;
 
 function extractGoogleId(raw) {
   const val = String(raw || '').trim();
@@ -355,25 +356,16 @@ function handleSubmitExam(payload, sheetId) {
   const now = new Date();
   const timestampStr = Utilities.formatDate(now, TIMEZONE, 'dd/MM/yyyy HH:mm:ss');
   const fileTimeStamp = Utilities.formatDate(now, TIMEZONE, 'yyyyMMdd-HHmmss');
-  const imageLinks = saveEssayImagesToDrive(
+  const driveResult = saveEssayImagesToDrive(
     data.images,
     data.examId,
     data.studentName,
     fileTimeStamp
   );
+  const imageLinks = driveResult.links;
+  const uploadedFileIds = driveResult.fileIds;
 
-  // Lưu ngữ cảnh đề tự luận (chỉ text, không ảnh) để Bước 2 dùng
-  if (needsAi) {
-    saveAiContext(data.submissionId, {
-      grade: data.gradeNum,
-      autoScore: data.autoScore,
-      autoMaxScore: data.autoMaxScore,
-      essayMaxScore: data.essayMaxScore,
-      essayQuestions: data.essayQuestions
-    });
-  }
-
-  // Chỉ giữ khóa ngắn cho phần đọc kiểm tra duplicate + ghi Sheet + cập nhật TienDo
+  // Chỉ giữ khóa ngắn cho phần kiểm tra duplicate lại + ghi Sheet + cập nhật TienDo
   const lock = LockService.getScriptLock();
   let lockAcquired = false;
   try {
@@ -391,9 +383,13 @@ function handleSubmitExam(payload, sheetId) {
       ensureExtraLogColumns(logSheet);
     }
 
-    const dupRow = findSubmissionRowIndex(logSheet, data.submissionId);
-    if (dupRow !== -1) {
-      const existingAi = readAiGradingFromRow(logSheet, dupRow, data.autoMaxScore, data.essayMaxScore);
+    // Kiểm tra lại duplicate sau khi giữ khóa để hai request đồng thời không ghi trùng
+    if (isDuplicateSubmission(logSheet, data.submissionId)) {
+      trashDriveFilesSafe(uploadedFileIds);
+      const dupRow = findSubmissionRowIndex(logSheet, data.submissionId);
+      const existingAi = dupRow !== -1
+        ? readAiGradingFromRow(logSheet, dupRow, data.autoMaxScore, data.essayMaxScore)
+        : null;
       return createJsonResponse({
         ok: true,
         saved: true,
@@ -437,6 +433,18 @@ function handleSubmitExam(payload, sheetId) {
     logSheet.getRange(nextRow, 12).setWrap(true);
 
     updateProgressSheet(progressSheet, safeStudentName, safeExamId);
+
+    // Lưu ngữ cảnh đề tự luận (chỉ text) để Bước 2 dùng; mọi lỗi tuyệt đối không làm hỏng Bước 1
+    if (needsAi) {
+      saveAiContext(ss, data.submissionId, {
+        grade: data.gradeNum,
+        autoScore: data.autoScore,
+        autoMaxScore: data.autoMaxScore,
+        essayMaxScore: data.essayMaxScore,
+        essayQuestions: data.essayQuestions
+      });
+    }
+
     SpreadsheetApp.flush();
   } finally {
     if (lockAcquired) {
@@ -493,7 +501,7 @@ function handleGradeEssay(payload, sheetId) {
       return createJsonResponse({ ok: false, error: 'Không tìm thấy bài nộp để chấm tự luận.' });
     }
 
-    aiContext = loadAiContext(submissionId);
+    aiContext = loadAiContext(ss, submissionId);
     const autoMaxFromCtx = aiContext ? Number(aiContext.autoMaxScore) || 0 : 0;
     const essayMaxFromCtx = aiContext ? Number(aiContext.essayMaxScore) || 0 : 0;
 
@@ -544,8 +552,8 @@ function handleGradeEssay(payload, sheetId) {
     if (essayQuestions.length === 0 || essayMaxScore <= 0) {
       aiGrading = {
         enabled: false,
-        status: 'error',
-        error: 'Không còn thông tin đề tự luận để chấm lại (đã quá hạn bộ nhớ tạm).'
+        status: 'teacher_grade',
+        message: 'Bài đã lưu, thầy/cô sẽ chấm phần tự luận.'
       };
     } else {
       const driveImages = loadImagesFromDriveLinks(rowInfo.imageLinksText);
@@ -574,7 +582,7 @@ function handleGradeEssay(payload, sheetId) {
           logSheet.getRange(rowIdx, 12).setValue(sanitizeForSheet('[AI gợi ý]\n' + aiGrading.feedback));
           SpreadsheetApp.flush();
           cacheAiResult(submissionId, aiGrading);
-          deleteAiContext(submissionId);
+          deleteAiContext(ss, submissionId);
         } else if (aiGrading && aiGrading.status === 'error' && aiGrading.error) {
           logSheet.getRange(rowIdx, 12).setValue(sanitizeForSheet('[AI chưa chấm được] ' + aiGrading.error));
           SpreadsheetApp.flush();
@@ -638,70 +646,158 @@ function setAiGradingInflight(submissionId, active) {
   }
 }
 
-function saveAiContext(submissionId, ctx) {
-  const jsonStr = JSON.stringify(ctx);
-  try {
-    CacheService.getScriptCache().put('ai_ctx_' + submissionId, jsonStr, AI_CONTEXT_CACHE_TTL_SEC);
-  } catch (e) {
-    // Bỏ qua
+function getOrCreateAiContextSheet(ss) {
+  let sheet = ss.getSheetByName(SHEET_AI_CONTEXT);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_AI_CONTEXT);
+    sheet.getRange(1, 1, 1, 3).setValues([
+      ['Submission ID', 'Ngữ cảnh AI (JSON)', 'Thời gian tạo (ms)']
+    ]);
+    sheet.setFrozenRows(1);
+    try {
+      sheet.hideSheet();
+    } catch (e) {
+      // Bỏ qua nếu không ẩn được sheet
+    }
   }
+  return sheet;
+}
 
+function cleanupOldAiContextRows(ctxSheet) {
   try {
-    const props = PropertiesService.getScriptProperties();
-    const rawMap = props.getProperty(PROP_AI_CONTEXT_KEY);
-    const map = rawMap ? JSON.parse(rawMap) : {};
-    map[submissionId] = { ctx: ctx, ts: Date.now() };
-    const keys = Object.keys(map);
-    if (keys.length > MAX_STORED_AI_CONTEXTS) {
-      keys.sort(function (a, b) {
-        return (map[a].ts || 0) - (map[b].ts || 0);
-      });
-      while (keys.length > MAX_STORED_AI_CONTEXTS) {
-        const oldest = keys.shift();
-        delete map[oldest];
+    const lastRow = ctxSheet.getLastRow();
+    if (lastRow < 2) return;
+    const nowMs = Date.now();
+    const tsValues = ctxSheet.getRange(2, 3, lastRow - 1, 1).getValues();
+    for (let i = tsValues.length - 1; i >= 0; i--) {
+      const ts = Number(tsValues[i][0]);
+      if (!isFinite(ts) || ts <= 0 || (nowMs - ts) > AI_CONTEXT_RETENTION_MS) {
+        ctxSheet.deleteRow(i + 2);
       }
     }
-    props.setProperty(PROP_AI_CONTEXT_KEY, JSON.stringify(map));
   } catch (e) {
-    console.warn('Không lưu được ngữ cảnh AI vào ScriptProperties:', e);
+    console.warn('Không dọn được dòng cũ trong AI_NguCanh:', e);
   }
 }
 
-function loadAiContext(submissionId) {
+function compactAiContextForCell(ctx) {
+  const jsonStr = JSON.stringify(ctx);
+  if (jsonStr.length <= MAX_SHEET_CELL_CHARS) {
+    return jsonStr;
+  }
+  const questions = Array.isArray(ctx.essayQuestions) ? ctx.essayQuestions : [];
+  const trimmed = {
+    grade: ctx.grade,
+    autoScore: ctx.autoScore,
+    autoMaxScore: ctx.autoMaxScore,
+    essayMaxScore: ctx.essayMaxScore,
+    essayQuestions: questions.map(function (q) {
+      return {
+        no: q.no,
+        points: q.points,
+        question: String(q.question || '').slice(0, 1500),
+        solution: String(q.solution || '').slice(0, 1500),
+        studentText: String(q.studentText || '').slice(0, 1500)
+      };
+    })
+  };
+  const compactStr = JSON.stringify(trimmed);
+  if (compactStr.length <= MAX_SHEET_CELL_CHARS) {
+    return compactStr;
+  }
+  throw new Error('Ngữ cảnh AI vượt quá giới hạn ô Google Sheet.');
+}
+
+function saveAiContext(ss, submissionId, ctx) {
+  try {
+    const cacheStr = JSON.stringify(ctx);
+    CacheService.getScriptCache().put('ai_ctx_' + submissionId, cacheStr, AI_CONTEXT_CACHE_TTL_SEC);
+  } catch (e) {
+    console.warn('Không lưu được ngữ cảnh AI vào CacheService:', e);
+  }
+
+  try {
+    if (!ss) return;
+    const cellJson = compactAiContextForCell(ctx);
+    const ctxSheet = getOrCreateAiContextSheet(ss);
+    cleanupOldAiContextRows(ctxSheet);
+
+    const lastRow = ctxSheet.getLastRow();
+    let targetRow = -1;
+    if (lastRow >= 2) {
+      const ids = ctxSheet.getRange(2, 1, lastRow - 1, 1).getValues();
+      for (let i = 0; i < ids.length; i++) {
+        if (String(ids[i][0]).trim() === submissionId) {
+          targetRow = i + 2;
+          break;
+        }
+      }
+    }
+    if (targetRow === -1) {
+      targetRow = ctxSheet.getLastRow() + 1;
+    }
+    ctxSheet.getRange(targetRow, 1, 1, 3).setValues([
+      [submissionId, cellJson, Date.now()]
+    ]);
+  } catch (e) {
+    console.warn('Không lưu được ngữ cảnh AI vào sheet AI_NguCanh:', e);
+  }
+}
+
+function loadAiContext(ss, submissionId) {
   try {
     const cached = CacheService.getScriptCache().get('ai_ctx_' + submissionId);
     if (cached) return JSON.parse(cached);
   } catch (e) {
-    // Tiếp tục thử PropertiesService
+    // Tiếp tục thử đọc từ sheet AI_NguCanh
   }
 
   try {
-    const rawMap = PropertiesService.getScriptProperties().getProperty(PROP_AI_CONTEXT_KEY);
-    if (!rawMap) return null;
-    const map = JSON.parse(rawMap);
-    return map[submissionId] && map[submissionId].ctx ? map[submissionId].ctx : null;
+    if (!ss) return null;
+    const ctxSheet = ss.getSheetByName(SHEET_AI_CONTEXT);
+    if (!ctxSheet) return null;
+    const lastRow = ctxSheet.getLastRow();
+    if (lastRow < 2) return null;
+
+    const nowMs = Date.now();
+    const rows = ctxSheet.getRange(2, 1, lastRow - 1, 3).getValues();
+    for (let i = 0; i < rows.length; i++) {
+      if (String(rows[i][0]).trim() === submissionId) {
+        const ts = Number(rows[i][2]);
+        if (isFinite(ts) && ts > 0 && (nowMs - ts) > AI_CONTEXT_RETENTION_MS) {
+          return null;
+        }
+        return rows[i][1] ? JSON.parse(String(rows[i][1])) : null;
+      }
+    }
+    return null;
   } catch (e) {
+    console.warn('Không đọc được ngữ cảnh AI từ sheet AI_NguCanh:', e);
     return null;
   }
 }
 
-function deleteAiContext(submissionId) {
+function deleteAiContext(ss, submissionId) {
   try {
     CacheService.getScriptCache().remove('ai_ctx_' + submissionId);
   } catch (e) {
     // Bỏ qua
   }
   try {
-    const props = PropertiesService.getScriptProperties();
-    const rawMap = props.getProperty(PROP_AI_CONTEXT_KEY);
-    if (!rawMap) return;
-    const map = JSON.parse(rawMap);
-    if (map[submissionId]) {
-      delete map[submissionId];
-      props.setProperty(PROP_AI_CONTEXT_KEY, JSON.stringify(map));
+    if (!ss) return;
+    const ctxSheet = ss.getSheetByName(SHEET_AI_CONTEXT);
+    if (!ctxSheet) return;
+    const lastRow = ctxSheet.getLastRow();
+    if (lastRow < 2) return;
+    const ids = ctxSheet.getRange(2, 1, lastRow - 1, 1).getValues();
+    for (let i = ids.length - 1; i >= 0; i--) {
+      if (String(ids[i][0]).trim() === submissionId) {
+        ctxSheet.deleteRow(i + 2);
+      }
     }
+    cleanupOldAiContextRows(ctxSheet);
   } catch (e) {
-    // Bỏ qua
+    console.warn('Không xóa được ngữ cảnh AI khỏi sheet AI_NguCanh:', e);
   }
 }
 
@@ -1295,11 +1391,11 @@ function isDuplicateSubmission(logSheet, submissionId) {
 }
 
 /**
- * Lưu mảng ảnh Base64 lên Google Drive và trả về danh sách link kèm file ID
+ * Lưu mảng ảnh Base64 lên Google Drive và trả về { links, fileIds }
  */
 function saveEssayImagesToDrive(images, examId, studentName, fileTimeStamp) {
   if (!Array.isArray(images) || images.length === 0) {
-    return [];
+    return { links: [], fileIds: [] };
   }
 
   const driveFolderId = extractGoogleId(DRIVE_FOLDER_ID);
@@ -1311,6 +1407,7 @@ function saveEssayImagesToDrive(images, examId, studentName, fileTimeStamp) {
   const slugName = toSlug(studentName);
   const safeExam = toSlug(examId);
   const links = [];
+  const fileIds = [];
 
   for (let i = 0; i < images.length; i++) {
     const item = images[i];
@@ -1333,15 +1430,33 @@ function saveEssayImagesToDrive(images, examId, studentName, fileTimeStamp) {
     const bytes = Utilities.base64Decode(base64Data);
     const blob = Utilities.newBlob(bytes, mimeType, fileName);
     const file = folder.createFile(blob);
+    const fileId = file.getId();
+    fileIds.push(fileId);
     try {
       file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
     } catch (shareErr) {
       console.warn('Không set được quyền chia sẻ link Drive:', shareErr);
     }
-    links.push(`Câu ${questionNo} (ảnh ${indexInQuestion}): ${file.getUrl()} [id:${file.getId()}]`);
+    links.push(`Câu ${questionNo} (ảnh ${indexInQuestion}): ${file.getUrl()} [id:${fileId}]`);
   }
 
-  return links;
+  return { links: links, fileIds: fileIds };
+}
+
+/**
+ * Xóa (chuyển vào thùng rác) các file Drive vừa upload nếu phát hiện bài nộp trùng sau khi giữ khóa
+ */
+function trashDriveFilesSafe(fileIds) {
+  if (!Array.isArray(fileIds) || fileIds.length === 0) return;
+  for (let i = 0; i < fileIds.length; i++) {
+    const fileId = fileIds[i];
+    if (!fileId) continue;
+    try {
+      DriveApp.getFileById(fileId).setTrashed(true);
+    } catch (err) {
+      console.warn('Không xóa được ảnh Drive trùng ID ' + fileId + ':', err);
+    }
+  }
 }
 
 /**

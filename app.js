@@ -2773,7 +2773,10 @@ const UI = {
       });
     }
 
-    if (aiGrading && aiGrading.status === "error") {
+    if (aiGrading && aiGrading.status === "teacher_grade") {
+      this.els["score-note"].textContent =
+        aiGrading.message || "Bài đã lưu, thầy/cô sẽ chấm phần tự luận.";
+    } else if (aiGrading && aiGrading.status === "error") {
       this.els["score-note"].textContent =
         `Phần Tự luận (${Utils.formatPoints(payload.essayMaxScore)} điểm) đã được lưu trên hệ thống để thầy/cô chấm (AI tạm thời chưa chấm được: ${aiGrading.error || "lỗi kết nối"}).`;
     } else {
@@ -2916,6 +2919,11 @@ const UI = {
         box.className = "sync-status sync-ok";
         textEl.textContent =
           "✅ Đã lưu kết quả và chấm gợi ý phần tự luận thành công!";
+        if (retryAiBtn) retryAiBtn.classList.add("hidden");
+      } else if (aiGrading && aiGrading.status === "teacher_grade") {
+        box.className = "sync-status sync-ok";
+        textEl.textContent = `✅ ${aiGrading.message || "Bài đã lưu, thầy/cô sẽ chấm phần tự luận."}`;
+        if (retryAiBtn) retryAiBtn.classList.add("hidden");
       } else if (aiGrading && aiGrading.status === "error") {
         box.className = "sync-status sync-warn";
         textEl.textContent = `✅ Bài làm đã được lưu thành công! ⚠️ AI tạm thời chưa chấm được (${aiGrading.error || "lỗi kết nối"}). Bạn có thể thử lại hoặc chờ thầy/cô chấm.`;
@@ -2923,6 +2931,7 @@ const UI = {
       } else {
         box.className = "sync-status sync-ok";
         textEl.textContent = "✅ Đã lưu kết quả thành công!";
+        if (retryAiBtn) retryAiBtn.classList.add("hidden");
       }
     } catch (err) {
       const aiErr = { status: "error", error: err.message };
@@ -3129,7 +3138,7 @@ const UI = {
         sub.className = "history-item-sub";
         if (item.aiStatus === "ok" && item.aiEssayScore !== undefined) {
           sub.textContent = `Tự động: ${Utils.formatPoints(item.autoScore)}/${Utils.formatPoints(item.autoMaxScore)} đ • Tự luận (AI gợi ý): ${Utils.formatPoints(item.aiEssayScore)}/${Utils.formatPoints(item.essayMaxScore)} đ`;
-        } else if (item.aiStatus === "error") {
+        } else if (item.aiStatus === "error" || item.aiStatus === "teacher_grade") {
           sub.textContent = `Tự động: ${Utils.formatPoints(item.autoScore)}/${Utils.formatPoints(item.autoMaxScore)} đ • Tự luận (${Utils.formatPoints(item.essayMaxScore)} đ): GV chấm`;
         } else {
           sub.textContent = `Tự động: ${Utils.formatPoints(item.autoScore)}/${Utils.formatPoints(item.autoMaxScore)} đ • Tự luận: ${Utils.formatPoints(item.essayMaxScore)} đ`;
