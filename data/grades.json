@@ -22,7 +22,7 @@
       "level": "tieu-hoc",
       "name": "Lớp 1",
       "subtitle": "Làm quen số & phép tính",
-      "enabled": false,
+      "enabled": true,
       "examListPath": "data/lop-1/danh-sach.json",
       "studentsPath": "data/lop-1/hoc-sinh.json"
     },
@@ -31,7 +31,7 @@
       "level": "tieu-hoc",
       "name": "Lớp 2",
       "subtitle": "Cộng trừ có nhớ & hình khối",
-      "enabled": false,
+      "enabled": true,
       "examListPath": "data/lop-2/danh-sach.json",
       "studentsPath": "data/lop-2/hoc-sinh.json"
     },
@@ -40,7 +40,7 @@
       "level": "tieu-hoc",
       "name": "Lớp 3",
       "subtitle": "Nhân chia & chu vi diện tích",
-      "enabled": false,
+      "enabled": true,
       "examListPath": "data/lop-3/danh-sach.json",
       "studentsPath": "data/lop-3/hoc-sinh.json"
     },
@@ -49,7 +49,7 @@
       "level": "tieu-hoc",
       "name": "Lớp 4",
       "subtitle": "Số tự nhiên lớn & phân số",
-      "enabled": false,
+      "enabled": true,
       "examListPath": "data/lop-4/danh-sach.json",
       "studentsPath": "data/lop-4/hoc-sinh.json"
     },
@@ -103,7 +103,7 @@
       "level": "thpt",
       "name": "Lớp 10",
       "subtitle": "Mệnh đề, vectơ & hàm số bậc hai",
-      "enabled": false,
+      "enabled": true,
       "examListPath": "data/lop-10/danh-sach.json",
       "studentsPath": "data/lop-10/hoc-sinh.json"
     },
@@ -112,7 +112,7 @@
       "level": "thpt",
       "name": "Lớp 11",
       "subtitle": "Lượng giác, dãy số & quan hệ vuông góc",
-      "enabled": false,
+      "enabled": true,
       "examListPath": "data/lop-11/danh-sach.json",
       "studentsPath": "data/lop-11/hoc-sinh.json"
     },
@@ -121,7 +121,7 @@
       "level": "thpt",
       "name": "Lớp 12",
       "subtitle": "Giải tích, Oxyz & ôn thi THPT",
-      "enabled": false,
+      "enabled": true,
       "examListPath": "data/lop-12/danh-sach.json",
       "studentsPath": "data/lop-12/hoc-sinh.json"
     }

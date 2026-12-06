@@ -1,14 +1,4 @@
 {
-  "exams": [
-    {
-      "id": "lop6-de-1",
-      "title": "Đề ôn tập Toán 6 - Số nguyên, ƯCLN & Hình phẳng",
-      "date": "2026-12-04",
-      "duration": 45,
-      "book": "Kết nối tri thức",
-      "term": "Học kỳ 1",
-      "topic": "Số nguyên & Hình học phẳng",
-      "file": "data/lop-6/de-1.json"
-    }
-  ]
+  "grade": 6,
+  "exams": []
 }

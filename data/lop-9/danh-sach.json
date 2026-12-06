@@ -1,14 +1,4 @@
 {
-  "exams": [
-    {
-      "id": "lop9-de-1",
-      "title": "Đề ôn tập Toán 9 - Căn bậc hai, Hệ phương trình & Đường tròn (Ôn thi vào 10)",
-      "date": "2026-12-04",
-      "duration": 60,
-      "book": "Kết nối tri thức",
-      "term": "Ôn thi vào 10",
-      "topic": "Tổng hợp Đại số & Hình học 9",
-      "file": "data/lop-9/de-1.json"
-    }
-  ]
+  "grade": 9,
+  "exams": []
 }
