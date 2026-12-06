@@ -679,19 +679,6 @@ const ExamLoader = {
       .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
   },
 
-  async loadStudentList(gradeConfig, forceRefresh = false) {
-    if (!gradeConfig || !gradeConfig.studentsPath) return [];
-    try {
-      const list = await this.fetchJson(gradeConfig.studentsPath, forceRefresh);
-      if (!Array.isArray(list)) return [];
-      return list
-        .map((name) => Utils.normalizeStudentName(name))
-        .filter(Boolean);
-    } catch {
-      return [];
-    }
-  },
-
   async loadExam(filePath, forceRefresh = false) {
     const exam = await this.fetchJson(filePath, forceRefresh);
     const errors = this.validateExam(exam);
@@ -1409,7 +1396,6 @@ const UI = {
     selectedGradeConfig: null,
     exams: [],
     filteredExams: [],
-    students: [],
     selectedExamMeta: null,
     currentExam: null,
     studentName: "",
@@ -1420,6 +1406,7 @@ const UI = {
     isSubmitting: false,
     currentQuestionNo: 1,
     activeScreen: "screen-home",
+    activeHomeTab: "exams",
     isHandlingBackConfirm: false,
     isPracticeMode: false,
     activeReviewFilter: "all",
@@ -1437,12 +1424,17 @@ const UI = {
   init() {
     this.cacheElements();
     Storage.pruneOldDrafts();
+    const lastStudent = Storage.getLastStudent();
+    if (lastStudent && this.els["student-input"] && !this.els["student-input"].value) {
+      this.els["student-input"].value = lastStudent;
+    }
     this.debouncedSaveDraft = Utils.debounce(
       () => this.persistDraft(),
       CONFIG.DRAFT_DEBOUNCE_MS,
     );
     this.setRouteHash("home", false);
     this.bindEvents();
+    this.switchHomeTab("exams", false);
     this.refreshNetworkStatus();
     this.registerServiceWorker();
     this.loadInitialData();
@@ -1529,8 +1521,9 @@ const UI = {
   cacheElements() {
     const ids = [
       "header-title",
-      "header-subtitle",
       "header-grade-badge",
+      "header-home-actions",
+      "header-start-summary",
       "offline-banner",
       "screen-home",
       "screen-exam",
@@ -1541,18 +1534,20 @@ const UI = {
       "active-level-label",
       "level-tabs",
       "grade-grid",
-      "student-select-wrap",
-      "student-select",
-      "new-student-wrap",
       "student-input",
-      "name-suggestion",
       "student-error",
+      "home-tabs",
+      "tab-btn-exams",
+      "tab-btn-history",
+      "tab-btn-progress",
+      "tab-panel-exams",
+      "tab-panel-history",
+      "tab-panel-progress",
+      "progress-empty",
       "exam-list-heading",
       "btn-reload-exams",
       "exam-filters",
       "exam-search-input",
-      "filter-book",
-      "filter-term",
       "exam-list-status",
       "exam-list",
       "btn-start-exam",
@@ -1574,6 +1569,9 @@ const UI = {
       "draft-photo-notice",
       "practice-mode-notice",
       "questions-container",
+      "btn-open-submit-top",
+      "btn-exam-more",
+      "exam-more-menu",
       "btn-cancel-exam",
       "btn-open-submit",
       "result-heading",
@@ -1601,7 +1599,6 @@ const UI = {
       "modal-btn-extra",
       "modal-btn-cancel",
       "modal-btn-confirm",
-      // Giao diện linh vật & huy hiệu bước (tùy chọn, luôn kiểm tra null)
       "home-mascot-hero",
       "mascot-greeting-title",
       "mascot-greeting-text",
@@ -1617,19 +1614,13 @@ const UI = {
   },
 
   bindEvents() {
-    this.els["student-select"].addEventListener("change", () =>
-      this.onStudentSelectChange(),
-    );
     this.els["student-input"].addEventListener("input", () =>
       this.onStudentInputChange(),
     );
+    this.els["student-input"].addEventListener("blur", () =>
+      this.validateStudentInputInline(),
+    );
     this.els["exam-search-input"].addEventListener("input", () =>
-      this.applyExamFilters(),
-    );
-    this.els["filter-book"].addEventListener("change", () =>
-      this.applyExamFilters(),
-    );
-    this.els["filter-term"].addEventListener("change", () =>
       this.applyExamFilters(),
     );
     this.els["btn-reload-exams"].addEventListener("click", () => {
@@ -1640,6 +1631,18 @@ const UI = {
     this.els["btn-start-exam"].addEventListener("click", () =>
       this.handleStartClick(),
     );
+
+    const homeTabs = this.els["home-tabs"];
+    if (homeTabs) {
+      this.setupRovingRadioGroup(homeTabs, ".home-tab");
+      ["exams", "history", "progress"].forEach((tabKey) => {
+        const btn = this.els[`tab-btn-${tabKey}`];
+        if (btn) {
+          btn.addEventListener("click", () => this.switchHomeTab(tabKey, true));
+        }
+      });
+    }
+
     this.els["history-filter-grade"].addEventListener("change", () =>
       this.renderHistorySection(),
     );
@@ -1649,9 +1652,22 @@ const UI = {
     this.els["btn-toggle-timer"].addEventListener("click", () =>
       this.handleToggleTimer(),
     );
-    this.els["btn-cancel-exam"].addEventListener("click", () =>
-      this.handleCancelExamClick(),
-    );
+    if (this.els["btn-exam-more"] && this.els["exam-more-menu"]) {
+      this.els["btn-exam-more"].addEventListener("click", (e) => {
+        e.stopPropagation();
+        this.toggleExamMoreMenu();
+      });
+    }
+    this.els["btn-cancel-exam"].addEventListener("click", () => {
+      this.closeExamMoreMenu();
+      this.handleCancelExamClick();
+    });
+    if (this.els["btn-open-submit-top"]) {
+      this.els["btn-open-submit-top"].addEventListener("click", () => {
+        this.closeExamMoreMenu();
+        this.handleManualSubmitClick();
+      });
+    }
     this.els["btn-open-submit"].addEventListener("click", () =>
       this.handleManualSubmitClick(),
     );
@@ -1691,7 +1707,33 @@ const UI = {
       }
     });
 
-    document.addEventListener("keydown", (e) => this.handleModalKeydown(e));
+    document.addEventListener("click", (e) => {
+      const menu = this.els["exam-more-menu"];
+      const btn = this.els["btn-exam-more"];
+      if (
+        menu &&
+        !menu.classList.contains("hidden") &&
+        !menu.contains(e.target) &&
+        (!btn || !btn.contains(e.target))
+      ) {
+        this.closeExamMoreMenu();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      const overlay = this.els["modal-overlay"];
+      if (overlay && !overlay.classList.contains("hidden")) {
+        this.handleModalKeydown(e);
+        return;
+      }
+      if (e.key === "Escape") {
+        const menu = this.els["exam-more-menu"];
+        if (menu && !menu.classList.contains("hidden")) {
+          e.preventDefault();
+          this.closeExamMoreMenu(true);
+        }
+      }
+    });
     window.addEventListener("popstate", () => this.handlePopState());
 
     window.addEventListener("beforeunload", (e) => {
@@ -1713,6 +1755,53 @@ const UI = {
     window.addEventListener("load", () => {
       Utils.renderMath(document.body);
     });
+  },
+
+  switchHomeTab(tabKey, focusTab = false) {
+    const keys = ["exams", "history", "progress"];
+    const target = keys.includes(tabKey) ? tabKey : "exams";
+    this.state.activeHomeTab = target;
+    keys.forEach((k) => {
+      const btn = this.els[`tab-btn-${k}`];
+      const panel = this.els[`tab-panel-${k}`];
+      const active = k === target;
+      if (btn) {
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", String(active));
+        btn.setAttribute("tabindex", active ? "0" : "-1");
+        if (active && focusTab && typeof btn.focus === "function") {
+          btn.focus();
+        }
+      }
+      if (panel) {
+        panel.classList.toggle("hidden", !active);
+      }
+    });
+  },
+
+  toggleExamMoreMenu() {
+    const menu = this.els["exam-more-menu"];
+    const btn = this.els["btn-exam-more"];
+    if (!menu) return;
+    const isOpen = !menu.classList.contains("hidden");
+    if (isOpen) {
+      this.closeExamMoreMenu();
+    } else {
+      menu.classList.remove("hidden");
+      if (btn) btn.setAttribute("aria-expanded", "true");
+    }
+  },
+
+  closeExamMoreMenu(restoreFocus = false) {
+    const menu = this.els["exam-more-menu"];
+    const btn = this.els["btn-exam-more"];
+    if (menu) menu.classList.add("hidden");
+    if (btn) {
+      btn.setAttribute("aria-expanded", "false");
+      if (restoreFocus && typeof btn.focus === "function") {
+        btn.focus();
+      }
+    }
   },
 
   handleModalKeydown(e) {
@@ -1933,14 +2022,7 @@ const UI = {
       title.className = "grade-btn-title";
       title.textContent = gradeCfg.name;
 
-      const sub = document.createElement("span");
-      sub.className = "grade-btn-sub";
-      sub.textContent = gradeCfg.enabled
-        ? gradeCfg.subtitle || "Đang mở luyện đề"
-        : "Sắp ra mắt";
-
       btn.appendChild(title);
-      btn.appendChild(sub);
 
       if (gradeCfg.enabled) {
         btn.addEventListener("click", () => this.selectGrade(gradeCfg));
@@ -1965,155 +2047,53 @@ const UI = {
       // Bỏ qua nếu trình duyệt không hỗ trợ
     }
 
-    // Cập nhật giao diện theo cấp học & lớp đang chọn
+    // Cập nhật giao diện theo cấp học & lớp đang chọn (giữ cố định tiêu đề Hệ thống ôn tập MITE)
     document.body.setAttribute("data-level", gradeCfg.level);
-    const levelObj = this.state.gradesConfig.levels.find(
-      (l) => l.id === gradeCfg.level,
-    );
-    const levelTitle = levelObj ? levelObj.name : "Phổ thông";
-
-    document.title = `Ôn Tập Toán ${gradeCfg.name} • Luyện Đề Hằng Ngày`;
-    this.els["header-title"].textContent = `Ôn Tập Toán ${gradeCfg.name}`;
-    this.els["header-subtitle"].textContent =
-      `${levelTitle} • Mỗi ngày một đề, tiến bộ từng chút!`;
+    document.title = "Hệ thống ôn tập MITE";
     this.els["header-grade-badge"].textContent = gradeCfg.name;
     this.els["header-grade-badge"].classList.remove("hidden");
     this.els["exam-list-heading"].textContent =
       `Chọn đề luyện tập (${gradeCfg.name})`;
 
     this.renderGradeButtons();
-
-    await Promise.all([
-      this.loadStudentsForGrade(gradeCfg),
-      this.loadExamsForGrade(gradeCfg),
-    ]);
-  },
-
-  async loadStudentsForGrade(gradeCfg) {
-    const students = await ExamLoader.loadStudentList(gradeCfg);
-    this.state.students = students;
-
-    const selectWrap = this.els["student-select-wrap"];
-    const select = this.els["student-select"];
-    const newWrap = this.els["new-student-wrap"];
-    const input = this.els["student-input"];
-    const lastStudent = Storage.getLastStudent();
-
-    select.innerHTML = "";
-
-    if (students.length === 0) {
-      // Nếu lớp không dùng danh sách lớp cố định, hiển thị thẳng ô nhập tên
-      selectWrap.classList.add("hidden");
-      newWrap.classList.remove("hidden");
-      const newOpt = document.createElement("option");
-      newOpt.value = "__NEW__";
-      newOpt.textContent = "Nhập tên";
-      select.appendChild(newOpt);
-      select.value = "__NEW__";
-      if (lastStudent && !input.value) {
-        input.value = lastStudent;
-      }
-      this.els["name-suggestion"].classList.add("hidden");
-      this.updateStartButtonState();
-      return;
-    }
-
-    selectWrap.classList.remove("hidden");
-    const defaultOpt = document.createElement("option");
-    defaultOpt.value = "";
-    defaultOpt.textContent = `-- Chọn học sinh (${gradeCfg.name}) --`;
-    select.appendChild(defaultOpt);
-
-    students.forEach((name) => {
-      const opt = document.createElement("option");
-      opt.value = name;
-      opt.textContent = name;
-      select.appendChild(opt);
-    });
-
-    const newOpt = document.createElement("option");
-    newOpt.value = "__NEW__";
-    newOpt.textContent = "+ Nhập tên mới...";
-    select.appendChild(newOpt);
-
-    if (lastStudent && students.includes(lastStudent)) {
-      select.value = lastStudent;
-      newWrap.classList.add("hidden");
-    } else if (lastStudent) {
-      select.value = "__NEW__";
-      newWrap.classList.remove("hidden");
-      input.value = lastStudent;
-    } else {
-      select.value = "";
-      newWrap.classList.add("hidden");
-    }
-
-    this.updateStartButtonState();
-  },
-
-  onStudentSelectChange() {
-    const val = this.els["student-select"].value;
-    if (val === "__NEW__") {
-      this.els["new-student-wrap"].classList.remove("hidden");
-      this.els["student-input"].focus();
-    } else {
-      this.els["new-student-wrap"].classList.add("hidden");
-      this.els["name-suggestion"].classList.add("hidden");
-    }
-    this.els["student-error"].classList.add("hidden");
-    this.updateStartButtonState();
+    await this.loadExamsForGrade(gradeCfg);
   },
 
   onStudentInputChange() {
-    const raw = this.els["student-input"].value;
-    const key = Utils.removeDiacritics(raw);
-    const box = this.els["name-suggestion"];
-
-    if (key.length >= 2 && this.state.students.length > 0) {
-      const matches = this.state.students
-        .filter((s) => Utils.removeDiacritics(s).includes(key))
-        .slice(0, 3);
-
-      if (matches.length > 0) {
-        box.innerHTML = "";
-        const label = document.createElement("span");
-        label.textContent = "Có phải bạn là:";
-        box.appendChild(label);
-
-        matches.forEach((name) => {
-          const chip = document.createElement("button");
-          chip.type = "button";
-          chip.className = "suggestion-chip";
-          chip.textContent = name;
-          chip.addEventListener("click", () => {
-            this.els["student-select"].value = name;
-            this.els["new-student-wrap"].classList.add("hidden");
-            box.classList.add("hidden");
-            this.updateStartButtonState();
-          });
-          box.appendChild(chip);
-        });
-        box.classList.remove("hidden");
-      } else {
-        box.classList.add("hidden");
-      }
-    } else {
-      box.classList.add("hidden");
-    }
-
     this.els["student-error"].classList.add("hidden");
     this.updateStartButtonState();
   },
 
+  validateStudentInputInline() {
+    const raw = Utils.normalizeStudentName(
+      this.els["student-input"] ? this.els["student-input"].value : "",
+    );
+    const errEl = this.els["student-error"];
+    if (!errEl) return;
+    if (raw && raw.split(/\s+/).filter(Boolean).length < 2) {
+      errEl.textContent = "Vui lòng nhập đầy đủ họ và tên (tối thiểu 2 từ).";
+      errEl.classList.remove("hidden");
+    } else {
+      errEl.classList.add("hidden");
+    }
+  },
+
   getSelectedStudentName() {
-    const selectVal = this.els["student-select"].value;
-    if (selectVal && selectVal !== "__NEW__") {
-      return Utils.normalizeStudentName(selectVal);
+    const input = this.els["student-input"];
+    if (!input) return "";
+    const normalized = Utils.normalizeStudentName(input.value);
+    const words = normalized.split(/\s+/).filter(Boolean);
+    return words.length >= 2 ? normalized : "";
+  },
+
+  renderExamSkeleton(listEl) {
+    listEl.innerHTML = "";
+    for (let i = 0; i < 4; i++) {
+      const sk = document.createElement("div");
+      sk.className = "skeleton-card";
+      sk.setAttribute("aria-hidden", "true");
+      listEl.appendChild(sk);
     }
-    if (selectVal === "__NEW__") {
-      return Utils.normalizeStudentName(this.els["student-input"].value);
-    }
-    return "";
   },
 
   async loadExamsForGrade(gradeCfg, forceRefresh = false) {
@@ -2121,10 +2101,9 @@ const UI = {
     const listEl = this.els["exam-list"];
     const filtersEl = this.els["exam-filters"];
 
-    statusEl.className = "status-box";
-    statusEl.textContent = `Đang tải danh sách đề ${gradeCfg.name}...`;
-    statusEl.classList.remove("hidden");
-    listEl.innerHTML = "";
+    statusEl.className = "status-box hidden";
+    statusEl.innerHTML = "";
+    this.renderExamSkeleton(listEl);
     filtersEl.classList.add("hidden");
     this.state.selectedExamMeta = null;
     this.updateStartButtonState();
@@ -2132,58 +2111,50 @@ const UI = {
     try {
       const exams = await ExamLoader.loadExamList(gradeCfg, forceRefresh);
       this.state.exams = exams;
+      listEl.innerHTML = "";
 
       if (exams.length === 0) {
-        statusEl.textContent = `Chưa có đề ôn tập nào cho ${gradeCfg.name}.`;
+        this.state.filteredExams = [];
+        filtersEl.classList.add("hidden");
+        statusEl.className = "status-box status-empty-friendly";
+        statusEl.textContent =
+          "Lớp này chưa có đề. Thầy/cô sẽ cập nhật sớm nhé!";
+        statusEl.classList.remove("hidden");
+        this.updateStartButtonState();
         return;
       }
 
-      this.populateFilterOptions(exams);
-      filtersEl.classList.toggle("hidden", exams.length <= 1);
+      if (this.els["exam-search-input"]) {
+        this.els["exam-search-input"].value = "";
+      }
+      filtersEl.classList.remove("hidden");
       this.applyExamFilters();
     } catch (err) {
+      listEl.innerHTML = "";
+      filtersEl.classList.add("hidden");
       statusEl.className = "status-box error";
-      statusEl.textContent = err.message || "Không tải được danh sách đề.";
+      statusEl.innerHTML = "";
+      const msg = document.createElement("span");
+      msg.textContent = err.message || "Không tải được danh sách đề.";
+      const retryBtn = document.createElement("button");
+      retryBtn.type = "button";
+      retryBtn.className = "btn btn-sm btn-outline btn-retry-load";
+      retryBtn.textContent = "Thử lại";
+      retryBtn.addEventListener("click", () =>
+        this.loadExamsForGrade(gradeCfg, true),
+      );
+      statusEl.appendChild(msg);
+      statusEl.appendChild(retryBtn);
+      statusEl.classList.remove("hidden");
     }
   },
 
-  populateFilterOptions(exams) {
-    const bookSelect = this.els["filter-book"];
-    const termSelect = this.els["filter-term"];
-    this.els["exam-search-input"].value = "";
-
-    const books = Array.from(
-      new Set(exams.map((e) => e.book).filter(Boolean)),
-    );
-    const terms = Array.from(
-      new Set(exams.map((e) => e.term).filter(Boolean)),
-    );
-
-    bookSelect.innerHTML = '<option value="">Tất cả bộ sách</option>';
-    books.forEach((b) => {
-      const opt = document.createElement("option");
-      opt.value = b;
-      opt.textContent = b;
-      bookSelect.appendChild(opt);
-    });
-
-    termSelect.innerHTML = '<option value="">Tất cả học kỳ</option>';
-    terms.forEach((t) => {
-      const opt = document.createElement("option");
-      opt.value = t;
-      opt.textContent = t;
-      termSelect.appendChild(opt);
-    });
-  },
-
   applyExamFilters() {
-    const query = Utils.removeDiacritics(this.els["exam-search-input"].value);
-    const book = this.els["filter-book"].value;
-    const term = this.els["filter-term"].value;
+    const query = Utils.removeDiacritics(
+      this.els["exam-search-input"] ? this.els["exam-search-input"].value : "",
+    );
 
     const filtered = this.state.exams.filter((exam) => {
-      if (book && exam.book !== book) return false;
-      if (term && exam.term !== term) return false;
       if (query) {
         const haystack = Utils.removeDiacritics(
           `${exam.title || ""} ${exam.topic || ""} ${exam.id || ""}`,
@@ -2208,7 +2179,7 @@ const UI = {
 
     if (exams.length === 0) {
       statusEl.className = "status-box";
-      statusEl.textContent = "Không tìm thấy đề phù hợp với bộ lọc.";
+      statusEl.textContent = "Không tìm thấy đề phù hợp với từ khóa tìm kiếm.";
       statusEl.classList.remove("hidden");
       this.updateStartButtonState();
       return;
@@ -2218,6 +2189,7 @@ const UI = {
     const gradeNum = this.state.selectedGradeConfig
       ? this.state.selectedGradeConfig.grade
       : 6;
+    const studentName = this.getSelectedStudentName();
 
     exams.forEach((exam) => {
       const btn = document.createElement("button");
@@ -2225,6 +2197,7 @@ const UI = {
       btn.className = "exam-card";
       btn.setAttribute("role", "radio");
       btn.setAttribute("aria-checked", "false");
+      btn.dataset.examId = exam.id;
 
       const topRow = document.createElement("div");
       topRow.className = "exam-card-top";
@@ -2232,48 +2205,47 @@ const UI = {
       const tagsWrap = document.createElement("div");
       tagsWrap.className = "exam-card-tags";
 
-      if (exam.book) {
-        const tag = document.createElement("span");
-        tag.className = "exam-tag";
-        tag.textContent = exam.book;
-        tagsWrap.appendChild(tag);
-      }
-      if (exam.term) {
-        const tag = document.createElement("span");
-        tag.className = "exam-tag";
-        tag.textContent = exam.term;
-        tagsWrap.appendChild(tag);
-      }
-
-      const history = Storage.getExamHistory(gradeNum, exam.id);
+      const history =
+        typeof Storage.getExamHistoryForStudent === "function"
+          ? Storage.getExamHistoryForStudent(gradeNum, exam.id, studentName)
+          : Storage.getExamHistory(gradeNum, exam.id);
+      const doneTag = document.createElement("span");
+      doneTag.className = "exam-tag exam-tag-done";
       if (history) {
-        const doneTag = document.createElement("span");
-        doneTag.className = "exam-tag exam-tag-done";
         const bestPct =
           Number(history.autoMaxScore) > 0
             ? Number(history.bestAutoScore) / Number(history.autoMaxScore)
             : 0;
         const medal = bestPct >= 0.8 ? "🏆" : "⭐";
         doneTag.textContent = `${medal} Đã làm (${Utils.formatPoints(history.bestAutoScore)}/${Utils.formatPoints(history.autoMaxScore)} đ)`;
-        tagsWrap.appendChild(doneTag);
-      } else if (this.isRecentExam(exam)) {
-        const newTag = document.createElement("span");
-        newTag.className = "exam-tag exam-tag-new";
-        newTag.textContent = "✨ Đề mới";
-        tagsWrap.appendChild(newTag);
+      } else {
+        doneTag.classList.add("hidden");
       }
+      tagsWrap.appendChild(doneTag);
 
-      // Huy hiệu "Đang làm dở" (cập nhật lại khi đổi học sinh, không dựng lại danh sách)
+      const newTag = document.createElement("span");
+      newTag.className = "exam-tag exam-tag-new";
+      newTag.textContent = "✨ Mới";
+      if (history || !this.isRecentExam(exam)) {
+        newTag.classList.add("hidden");
+      }
+      tagsWrap.appendChild(newTag);
+
       const draftTag = document.createElement("span");
       draftTag.className = "exam-tag exam-tag-draft";
       draftTag.textContent = "✏️ Đang làm dở";
-      if (!this.hasDraftForExam(gradeNum, exam.id)) {
+      if (!this.hasDraftForExam(gradeNum, exam.id, studentName)) {
         draftTag.classList.add("hidden");
       }
       tagsWrap.appendChild(draftTag);
-      btn.dataset.examId = exam.id;
+
+      const checkMark = document.createElement("span");
+      checkMark.className = "exam-card-check";
+      checkMark.setAttribute("aria-hidden", "true");
+      checkMark.textContent = "✓";
 
       topRow.appendChild(tagsWrap);
+      topRow.appendChild(checkMark);
       btn.appendChild(topRow);
 
       const titleEl = document.createElement("div");
@@ -2284,12 +2256,12 @@ const UI = {
       metaEl.className = "exam-card-meta";
       const durationText =
         exam.disable_timer || exam.duration === 0
-          ? "⏱ Không giới hạn thời gian"
+          ? "⏱ Không giới hạn"
           : `⏱ ${exam.duration} phút`;
       const metaParts = [
-        exam.date ? `📅 ${Utils.formatDateVN(exam.date)}` : "",
         durationText,
         exam.topic ? `📘 ${exam.topic}` : "",
+        exam.date ? `📅 ${Utils.formatDateVN(exam.date)}` : "",
       ].filter(Boolean);
       metaEl.textContent = metaParts.join("  •  ");
 
@@ -2347,40 +2319,98 @@ const UI = {
     return Boolean(Storage.loadDraft(gradeNum, examId, name));
   },
 
-  refreshExamDraftBadges(studentName) {
+  refreshExamStudentBadges(studentName) {
     const listEl = this.els["exam-list"];
     if (!listEl || typeof listEl.querySelectorAll !== "function") return;
     const gradeNum = this.state.selectedGradeConfig
       ? this.state.selectedGradeConfig.grade
       : 6;
+    const examById = new Map(
+      (this.state.exams || []).map((ex) => [ex.id, ex]),
+    );
     listEl.querySelectorAll(".exam-card").forEach((card) => {
       const examId = card.dataset ? card.dataset.examId : "";
-      const tag =
+      if (!examId) return;
+      const doneTag =
+        typeof card.querySelector === "function"
+          ? card.querySelector(".exam-tag-done")
+          : null;
+      const newTag =
+        typeof card.querySelector === "function"
+          ? card.querySelector(".exam-tag-new")
+          : null;
+      const draftTag =
         typeof card.querySelector === "function"
           ? card.querySelector(".exam-tag-draft")
           : null;
-      if (!tag || !examId) return;
-      tag.classList.toggle(
-        "hidden",
-        !this.hasDraftForExam(gradeNum, examId, studentName),
-      );
+
+      const history =
+        typeof Storage.getExamHistoryForStudent === "function"
+          ? Storage.getExamHistoryForStudent(gradeNum, examId, studentName)
+          : Storage.getExamHistory(gradeNum, examId);
+      if (doneTag) {
+        if (history) {
+          const bestPct =
+            Number(history.autoMaxScore) > 0
+              ? Number(history.bestAutoScore) / Number(history.autoMaxScore)
+              : 0;
+          const medal = bestPct >= 0.8 ? "🏆" : "⭐";
+          doneTag.textContent = `${medal} Đã làm (${Utils.formatPoints(history.bestAutoScore)}/${Utils.formatPoints(history.autoMaxScore)} đ)`;
+          doneTag.classList.remove("hidden");
+        } else {
+          doneTag.classList.add("hidden");
+        }
+      }
+      if (newTag) {
+        const exam = examById.get(examId);
+        newTag.classList.toggle(
+          "hidden",
+          Boolean(history) || !this.isRecentExam(exam),
+        );
+      }
+      if (draftTag) {
+        draftTag.classList.toggle(
+          "hidden",
+          !this.hasDraftForExam(gradeNum, examId, studentName),
+        );
+      }
     });
   },
 
   updateHomeQuestUi(studentName) {
     const name = studentName || "";
-    const hasGrade = Boolean(this.state.selectedGradeConfig);
-    const hasExam = Boolean(this.state.selectedExamMeta);
+    const gradeCfg = this.state.selectedGradeConfig;
+    const exam = this.state.selectedExamMeta;
+    const hasGrade = Boolean(gradeCfg);
+    const hasExam = Boolean(exam);
     const steps = [hasGrade, Boolean(name), hasExam];
     steps.forEach((done, idx) => {
       const badge = this.els[`quest-badge-${idx + 1}`];
       if (badge && badge.classList) badge.classList.toggle("is-done", done);
     });
 
-    // Chỉ quét lại nháp khi tên học sinh thay đổi (tránh đọc localStorage thừa)
     if (this._questStudentKey !== name) {
       this._questStudentKey = name;
-      this.refreshExamDraftBadges(name);
+      this.refreshExamStudentBadges(name);
+    }
+
+    const summaryEl = this.els["header-start-summary"];
+    if (summaryEl) {
+      if (hasGrade && name && hasExam) {
+        const dur =
+          exam.disable_timer || exam.duration === 0
+            ? "Không giới hạn"
+            : `${exam.duration} phút`;
+        summaryEl.textContent = `${gradeCfg.name} · ${name} · ${exam.title} · ${dur}`;
+        summaryEl.classList.add("is-ready");
+      } else {
+        const missing = [];
+        if (!hasGrade) missing.push("☐ Chọn lớp");
+        if (!name) missing.push("☐ Nhập tên");
+        if (!hasExam) missing.push("☐ Chọn đề");
+        summaryEl.textContent = `Còn thiếu: ${missing.join("  ")}`;
+        summaryEl.classList.remove("is-ready");
+      }
     }
 
     const titleEl = this.els["mascot-greeting-title"];
@@ -2393,10 +2423,10 @@ const UI = {
     let text;
     if (!hasGrade) text = "Bắt đầu bằng việc chọn khối lớp của bạn nhé!";
     else if (!name)
-      text = "Giờ hãy chọn tên của bạn để mình ghi nhớ tiến bộ nha.";
+      text = "Nhập đủ họ và tên (tối thiểu 2 từ) để mình lưu tiến bộ nha.";
     else if (!hasExam)
-      text = "Chọn một đề bên dưới, Cú Toán sẽ đồng hành cùng bạn!";
-    else text = "Sẵn sàng rồi! Bấm “Bắt đầu làm bài” thôi nào 🚀";
+      text = "Chọn một đề bên cạnh, Cú Toán sẽ đồng hành cùng bạn!";
+    else text = "Sẵn sàng rồi! Bấm “Bắt đầu làm bài” ở góc trên nha 🚀";
     textEl.textContent = text;
   },
 
@@ -2436,8 +2466,11 @@ const UI = {
     const studentName = this.getSelectedStudentName();
     if (!studentName) {
       this.els["student-error"].textContent =
-        "Vui lòng chọn hoặc nhập tên học sinh hợp lệ.";
+        "Vui lòng nhập đầy đủ họ và tên (tối thiểu 2 từ).";
       this.els["student-error"].classList.remove("hidden");
+      if (this.els["student-input"] && typeof this.els["student-input"].focus === "function") {
+        this.els["student-input"].focus();
+      }
       return;
     }
 
@@ -2567,7 +2600,8 @@ const UI = {
         err.message || "Không thể mở đề thi.";
       this.els["exam-list-status"].classList.remove("hidden");
     } finally {
-      this.els["btn-start-exam"].textContent = "Bắt đầu làm bài";
+      this.els["btn-start-exam"].innerHTML =
+        'Bắt đầu<span class="btn-start-ext"> làm bài</span>';
       this.updateStartButtonState();
     }
   },
@@ -4481,15 +4515,18 @@ const UI = {
 
   renderHistoryStats(logs) {
     const summaryEl = this.els["history-stats-summary"];
+    const emptyEl = this.els["progress-empty"];
     if (!summaryEl) return;
 
     const stats = this.computeHistoryStats(logs);
     if (!stats) {
       summaryEl.innerHTML = "";
       summaryEl.classList.add("hidden");
+      if (emptyEl) emptyEl.classList.remove("hidden");
       return;
     }
 
+    if (emptyEl) emptyEl.classList.add("hidden");
     summaryEl.classList.remove("hidden");
     summaryEl.innerHTML = "";
     const trendUp = /Tiến bộ/.test(String(stats.trendText || ""));
@@ -4659,6 +4696,7 @@ const UI = {
 
   goHome(options = {}) {
     Timer.stop();
+    this.closeExamMoreMenu();
     this.state.isExamActive = false;
     this.state.isSubmitting = false;
     this.state.isPracticeMode = false;

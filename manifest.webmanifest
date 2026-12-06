@@ -1,12 +1,12 @@
 {
-  "name": "Ôn Tập Toán (Lớp 5 – 9)",
-  "short_name": "Ôn Tập Toán",
-  "description": "Hệ thống ôn tập và luyện đề Toán Lớp 5 – 9 theo chương trình GDPT 2018.",
+  "name": "Hệ thống ôn tập MITE",
+  "short_name": "MITE",
+  "description": "Hệ thống ôn tập và luyện đề Toán Lớp 5 – 9.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f1f5f9",
-  "theme_color": "#1d4ed8",
+  "theme_color": "#0f766e",
   "lang": "vi",
   "icons": [
     {
