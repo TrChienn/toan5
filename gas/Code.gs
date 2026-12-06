@@ -18,7 +18,10 @@ const SECRET_TOKEN = 'TOAN5_HANOI_2026';
 const SHEET_LOG = 'NhatKy_LamBai';
 const SHEET_PROGRESS = 'TienDo_HocSinh';
 const SHEET_AI_CONTEXT = 'AI_NguCanh';
+const SHEET_STATS = 'ThongKe_GiaoVien';
 const TIMEZONE = 'Asia/Ho_Chi_Minh';
+const LOG_FORMULA_ROW_CHUNK = 1000;
+const INACTIVE_DAYS_THRESHOLD = 7;
 
 // Cấu hình AI chấm tự luận (Gemini) - danh sách mặc định, có thể ghi đè qua Script Property GEMINI_MODELS
 const DEFAULT_GEMINI_MODELS = [
@@ -376,7 +379,7 @@ function handleSubmitExam(payload, sheetId) {
     let progressSheet = ss.getSheetByName(SHEET_PROGRESS);
 
     if (!logSheet || !progressSheet) {
-      setupSheets();
+      setupSheets({ skipStats: true });
       logSheet = ss.getSheetByName(SHEET_LOG);
       progressSheet = ss.getSheetByName(SHEET_PROGRESS);
     } else {
@@ -408,31 +411,39 @@ function handleSubmitExam(payload, sheetId) {
     const imageLinksText = imageLinks.join('\n');
 
     const totalFormula = `=IF($A${nextRow}="";"";E${nextRow}+IF(I${nextRow}="";0;I${nextRow}))`;
+    const gradingStatusFormula = needsAi
+      ? `=IF($A${nextRow}="";"";IF(I${nextRow}<>"";"GV đã chấm";"Chưa chấm tự luận"))`
+      : `=IF($A${nextRow}="";"";IF(I${nextRow}<>"";"GV đã chấm";IF(OR(N${nextRow}<>"";G${nextRow}<>"";H${nextRow}<>"");"Chưa chấm tự luận";"Chỉ trắc nghiệm")))`;
+    const normalizedStudentKey = normalizeStudentCompareKey(safeStudentName);
 
     const rowValues = [
-      timestampStr,       // A: Thời gian nộp
-      safeStudentName,    // B: Tên học sinh
-      safeExamId,         // C: Mã đề
-      data.durationUsedMin, // D: Thời gian làm (phút)
-      data.autoScore,     // E: Điểm Trắc nghiệm / Tự động
-      mcqDetails,         // F: Chi tiết chọn từng câu
-      essayText,          // G: Bài làm Tự luận (Text)
-      imageLinksText,     // H: Link ảnh bài giải Drive (kèm [id:...])
-      '',                 // I: Điểm Tự luận (AI gợi ý / GV chấm)
-      totalFormula,       // J: Tổng điểm (công thức tự cộng)
-      data.submissionId,  // K: Submission ID (cột kỹ thuật)
-      '',                 // L: Nhận xét (AI / GV)
-      data.gradeLabel     // M: Khối lớp
+      timestampStr,       // A (1): Thời gian nộp
+      safeStudentName,    // B (2): Tên học sinh
+      safeExamId,         // C (3): Mã đề
+      data.durationUsedMin, // D (4): Thời gian làm (phút)
+      data.autoScore,     // E (5): Điểm Trắc nghiệm / Tự động
+      mcqDetails,         // F (6): Chi tiết chọn từng câu
+      essayText,          // G (7): Bài làm Tự luận (Text)
+      imageLinksText,     // H (8): Link ảnh bài giải Drive (kèm [id:...])
+      '',                 // I (9): Điểm Tự luận (chỉ GV chốt)
+      totalFormula,       // J (10): Tổng điểm (= E + GV chốt; GV chưa chấm -> hiển thị E)
+      data.submissionId,  // K (11): Submission ID (cột kỹ thuật)
+      '',                 // L (12): Nhận xét (AI / GV)
+      data.gradeLabel,    // M (13): Khối lớp
+      '',                 // N (14): Điểm tự luận AI gợi ý
+      gradingStatusFormula, // O (15): Trạng thái chấm
+      normalizedStudentKey  // P (16): Tên chuẩn hóa (bỏ dấu, kỹ thuật)
     ];
 
     const targetRange = logSheet.getRange(nextRow, 1, 1, rowValues.length);
     targetRange.setValues([rowValues]);
     logSheet.getRange(nextRow, 4, 1, 2).setNumberFormat('0.00');
     logSheet.getRange(nextRow, 9, 1, 2).setNumberFormat('0.00');
+    logSheet.getRange(nextRow, 14).setNumberFormat('0.00');
     logSheet.getRange(nextRow, 6, 1, 3).setWrap(true);
     logSheet.getRange(nextRow, 12).setWrap(true);
 
-    updateProgressSheet(progressSheet, safeStudentName, safeExamId);
+    updateProgressSheet(progressSheet, safeStudentName, safeExamId, data.gradeLabel, logSheet);
 
     // Lưu ngữ cảnh đề tự luận (chỉ text) để Bước 2 dùng; mọi lỗi tuyệt đối không làm hỏng Bước 1
     if (needsAi) {
@@ -578,7 +589,10 @@ function handleGradeEssay(payload, sheetId) {
           aiGrading = already;
           cacheAiResult(submissionId, already);
         } else if (aiGrading && aiGrading.status === 'ok') {
-          logSheet.getRange(rowIdx, 9).setValue(aiGrading.essayScore);
+          ensureExtraLogColumns(logSheet);
+          const aiScoreCell = logSheet.getRange(rowIdx, 14);
+          aiScoreCell.setValue(aiGrading.essayScore);
+          aiScoreCell.setNumberFormat('0.00');
           logSheet.getRange(rowIdx, 12).setValue(sanitizeForSheet('[AI gợi ý]\n' + aiGrading.feedback));
           SpreadsheetApp.flush();
           cacheAiResult(submissionId, aiGrading);
@@ -802,9 +816,10 @@ function deleteAiContext(ss, submissionId) {
 }
 
 function readAiGradingFromRow(logSheet, rowIdx, autoMaxScore, essayMaxScore) {
-  const row = logSheet.getRange(rowIdx, 1, 1, Math.max(logSheet.getLastColumn(), 13)).getValues()[0];
+  const row = logSheet.getRange(rowIdx, 1, 1, Math.max(logSheet.getLastColumn(), 16)).getValues()[0];
   const autoScore = Number(row[4]) || 0;
   const colIScore = row[8];
+  const colNScore = row[13];
   const colLFeedback = String(row[11] || '').replace(/^'/, '');
 
   if (colLFeedback.indexOf('[AI gợi ý]') !== 0) {
@@ -812,7 +827,10 @@ function readAiGradingFromRow(logSheet, rowIdx, autoMaxScore, essayMaxScore) {
   }
 
   const feedback = colLFeedback.replace(/^\[AI gợi ý\]\s*\n?/, '').trim();
-  const essayScore = roundScore(Number(colIScore) || 0);
+  const rawAiScore = (colNScore !== '' && colNScore !== null && colNScore !== undefined && isFinite(Number(colNScore)))
+    ? colNScore
+    : colIScore;
+  const essayScore = roundScore(Number(rawAiScore) || 0);
   const parsedQuestions = [];
   let sumMaxFromLines = 0;
 
@@ -1266,32 +1284,54 @@ function roundScore(val) {
   return Math.round((Number(val) || 0) * 100) / 100;
 }
 
-function ensureExtraLogColumns(logSheet) {
-  if (logSheet.getLastColumn() < 12) {
-    logSheet.getRange(1, 12).setValue('Nhận xét (AI / GV)')
-      .setFontWeight('bold')
-      .setBackground('#1d4ed8')
-      .setFontColor('#ffffff')
-      .setVerticalAlignment('middle')
-      .setWrap(true);
-    logSheet.setColumnWidth(12, 320);
+function formatLogHeaderCell(logSheet, colIndex, title, width) {
+  logSheet.getRange(1, colIndex).setValue(title)
+    .setFontWeight('bold')
+    .setBackground('#1d4ed8')
+    .setFontColor('#ffffff')
+    .setVerticalAlignment('middle')
+    .setWrap(true);
+  if (width) {
+    logSheet.setColumnWidth(colIndex, width);
   }
-  if (logSheet.getLastColumn() < 13) {
-    logSheet.getRange(1, 13).setValue('Khối lớp')
-      .setFontWeight('bold')
-      .setBackground('#1d4ed8')
-      .setFontColor('#ffffff')
-      .setVerticalAlignment('middle')
-      .setWrap(true);
-    logSheet.setColumnWidth(13, 95);
+}
+
+function ensureExtraLogColumns(logSheet) {
+  const prevLastCol = logSheet.getLastColumn();
+  if (prevLastCol < 12) {
+    formatLogHeaderCell(logSheet, 12, 'Nhận xét (AI / GV)', 320);
+  }
+  if (prevLastCol < 13) {
+    formatLogHeaderCell(logSheet, 13, 'Khối lớp', 95);
+  }
+  if (prevLastCol < 14) {
+    formatLogHeaderCell(logSheet, 14, 'Điểm tự luận AI gợi ý', 135);
+  }
+  if (prevLastCol < 15) {
+    formatLogHeaderCell(logSheet, 15, 'Trạng thái chấm', 145);
+  }
+  if (prevLastCol < 16) {
+    formatLogHeaderCell(logSheet, 16, 'Tên chuẩn hóa (kỹ thuật)', 150);
+    if (typeof logSheet.hideColumns === 'function') {
+      logSheet.hideColumns(16);
+    }
+    const lastRow = logSheet.getLastRow();
+    if (lastRow >= 2) {
+      const names = logSheet.getRange(2, 2, lastRow - 1, 1).getValues();
+      const normValues = names.map(function (r) {
+        return [normalizeStudentCompareKey(r[0])];
+      });
+      logSheet.getRange(2, 16, normValues.length, 1).setValues(normValues);
+    }
   }
 }
 
 /**
- * Khởi tạo và định dạng 2 sheet: NhatKy_LamBai và TienDo_HocSinh.
+ * Khởi tạo và định dạng các sheet: NhatKy_LamBai, TienDo_HocSinh và ThongKe_GiaoVien.
  * Giáo viên chạy hàm này 1 lần đầu tiên trong Apps Script Editor để cấp quyền và tạo bảng.
  */
-function setupSheets() {
+function setupSheets(options) {
+  const opts = options || {};
   const sheetId = extractGoogleId(SPREADSHEET_ID);
   const ss = SpreadsheetApp.openById(sheetId);
 
@@ -1314,7 +1354,10 @@ function setupSheets() {
     'Tổng điểm',
     'Submission ID',
     'Nhận xét (AI / GV)',
-    'Khối lớp'
+    'Khối lớp',
+    'Điểm tự luận AI gợi ý',
+    'Trạng thái chấm',
+    'Tên chuẩn hóa (kỹ thuật)'
   ];
 
   logSheet.getRange(1, 1, 1, logHeaders.length).setValues([logHeaders]);
@@ -1327,15 +1370,18 @@ function setupSheets() {
     .setWrap(true);
   logSheet.setRowHeight(1, 36);
 
-  const logWidths = [155, 180, 95, 110, 110, 260, 280, 260, 120, 100, 160, 320, 95];
+  const logWidths = [155, 180, 95, 110, 110, 260, 280, 260, 120, 100, 160, 320, 95, 135, 145, 150];
   logWidths.forEach(function (w, idx) {
     logSheet.setColumnWidth(idx + 1, w);
   });
 
-  // Bật wrap text cho các cột nội dung dài và ẩn cột K (Submission ID)
+  // Bật wrap text cho các cột nội dung dài và ẩn cột kỹ thuật K (11), P (16)
   logSheet.getRange('F:H').setWrap(true);
   logSheet.getRange('L:L').setWrap(true);
-  logSheet.hideColumns(11);
+  if (typeof logSheet.hideColumns === 'function') {
+    logSheet.hideColumns(11);
+    logSheet.hideColumns(16);
+  }
 
   // --- 2. Sheet TienDo_HocSinh ---
   let progressSheet = ss.getSheetByName(SHEET_PROGRESS);
@@ -1343,8 +1389,29 @@ function setupSheets() {
     progressSheet = ss.insertSheet(SHEET_PROGRESS);
   }
 
+  const progressLastRow = progressSheet.getLastRow();
+  const colBHeader = progressSheet.getLastColumn() >= 2
+    ? String(progressSheet.getRange(1, 2).getValues()[0][0] || '').trim().toLowerCase()
+    : '';
+
+  if (progressLastRow >= 2 && colBHeader !== 'khối lớp') {
+    if (!opts.skipStats) {
+      rebuildProgressSheet(ss);
+    }
+  } else {
+    formatProgressBaseHeaders(progressSheet);
+  }
+
+  // --- 3. Sheet ThongKe_GiaoVien (chỉ chạy khi setup/thống kê thủ công, không chạy trong doPost) ---
+  if (!opts.skipStats) {
+    setupTeacherStatsSheet(ss);
+  }
+}
+
+function formatProgressBaseHeaders(progressSheet) {
   const progressBaseHeaders = [
     'Tên học sinh',
+    'Khối lớp',
     'Số đề đã hoàn thành',
     'Điểm TB Trắc nghiệm',
     'Điểm TB Tổng'
@@ -1352,7 +1419,9 @@ function setupSheets() {
 
   progressSheet.getRange(1, 1, 1, progressBaseHeaders.length).setValues([progressBaseHeaders]);
   progressSheet.setFrozenRows(1);
-  progressSheet.setFrozenColumns(1);
+  if (typeof progressSheet.setFrozenColumns === 'function') {
+    progressSheet.setFrozenColumns(2);
+  }
   progressSheet.getRange(1, 1, 1, Math.max(progressSheet.getLastColumn(), progressBaseHeaders.length))
     .setFontWeight('bold')
     .setBackground('#0f766e')
@@ -1362,9 +1431,10 @@ function setupSheets() {
   progressSheet.setRowHeight(1, 36);
 
   progressSheet.setColumnWidth(1, 190);
-  progressSheet.setColumnWidth(2, 130);
-  progressSheet.setColumnWidth(3, 135);
-  progressSheet.setColumnWidth(4, 120);
+  progressSheet.setColumnWidth(2, 95);
+  progressSheet.setColumnWidth(3, 130);
+  progressSheet.setColumnWidth(4, 135);
+  progressSheet.setColumnWidth(5, 120);
 }
 
 /**
@@ -1459,20 +1529,96 @@ function trashDriveFilesSafe(fileIds) {
   }
 }
 
+function getBoundedLogEndRow(logSheet) {
+  const lastRow = logSheet && typeof logSheet.getLastRow === 'function' ? logSheet.getLastRow() : 2;
+  const targetEndRow = Math.ceil(Math.max(lastRow + 100, LOG_FORMULA_ROW_CHUNK) / LOG_FORMULA_ROW_CHUNK) * LOG_FORMULA_ROW_CHUNK;
+  if (logSheet && typeof logSheet.getMaxRows === 'function' && typeof logSheet.insertRowsAfter === 'function') {
+    const maxRows = logSheet.getMaxRows();
+    if (maxRows < targetEndRow) {
+      try {
+        logSheet.insertRowsAfter(maxRows, targetEndRow - maxRows);
+      } catch (e) {
+        console.warn('Không mở rộng thêm dòng trống trên NhatKy_LamBai:', e);
+      }
+    }
+  }
+  return targetEndRow;
+}
+
+function escapeFormulaString(str) {
+  return String(str || '').replace(/"/g, '""');
+}
+
+function hasVietnameseDiacritics(str) {
+  const raw = String(str || '');
+  return raw !== raw.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D');
+}
+
+function extractGradeFromFormula(formula) {
+  const m = String(formula || '').match(/\$M\$2:\$M\d+[=;,]\s*"([^"]+)"/);
+  return m ? m[1] : '';
+}
+
+function extractEndRowFromFormula(formula) {
+  const m = String(formula || '').match(/\$[A-Z]+\$2:\$[A-Z]+(\d+)/);
+  return m ? Number(m[1]) : 0;
+}
+
+function buildRowMetaListForProgress(progressSheet, hasGradeCol, lastRow, fallbackGrade) {
+  const metas = [];
+  if (lastRow < 2) return metas;
+
+  const colCount = hasGradeCol ? 2 : 1;
+  const values = progressSheet.getRange(2, 1, lastRow - 1, colCount).getValues();
+  let formulaValues = null;
+  if (!hasGradeCol) {
+    const completedRange = progressSheet.getRange(2, 2, lastRow - 1, 1);
+    if (typeof completedRange.getFormulas === 'function') {
+      formulaValues = completedRange.getFormulas();
+    }
+  }
+
+  for (let r = 0; r < values.length; r++) {
+    const rowName = String(values[r][0] || '').trim();
+    const rowGrade = hasGradeCol
+      ? String(values[r][1] || '').trim()
+      : (formulaValues ? extractGradeFromFormula(formulaValues[r][0]) : '');
+    metas.push({
+      rowIndex: r + 2,
+      name: rowName,
+      normName: normalizeStudentCompareKey(rowName),
+      gradeLabel: rowGrade || fallbackGrade || '',
+      hasExplicitGrade: Boolean(rowGrade)
+    });
+  }
+  return metas;
+}
+
 /**
  * Cập nhật sheet TienDo_HocSinh:
- * - Nếu học sinh chưa có -> thêm dòng mới kèm đầy đủ công thức.
- * - Nếu mã đề chưa có cột -> thêm cột mới và điền công thức MAXIFS cho mọi dòng học sinh.
+ * - Khóa ghép = khối lớp + tên đã chuẩn hóa (bỏ dấu, hạ chữ thường).
+ * - Công thức dùng vùng giới hạn và lọc theo cột Khối lớp (cột M) + tên chuẩn hóa (cột P).
  */
-function updateProgressSheet(progressSheet, studentName, examId) {
-  let lastRow = progressSheet.getLastRow();
-  let lastCol = Math.max(progressSheet.getLastColumn(), 4);
+function updateProgressSheet(progressSheet, studentName, examId, gradeLabel, logSheet) {
+  const safeGrade = String(gradeLabel || 'Lớp 5').trim();
+  const normStudentName = normalizeStudentCompareKey(studentName);
+  const targetCompositeKey = buildStudentCompositeKey(safeGrade, studentName);
+  const endRow = getBoundedLogEndRow(logSheet);
 
-  // 1. Tìm hoặc thêm cột mã đề (từ cột E trở đi, tức cột 5)
+  let lastRow = progressSheet.getLastRow();
+  const headerProbe = progressSheet.getRange(1, 1, 1, Math.max(progressSheet.getLastColumn(), 5)).getValues()[0];
+  const hasGradeCol = String(headerProbe[1] || '').trim().toLowerCase() === 'khối lớp';
+  const baseColCount = hasGradeCol ? 5 : 4;
+  const completedCol = hasGradeCol ? 3 : 2;
+  const avgMcqCol = hasGradeCol ? 4 : 3;
+  const avgTotalCol = hasGradeCol ? 5 : 4;
+  let lastCol = Math.max(progressSheet.getLastColumn(), baseColCount);
+
+  // 1. Tìm hoặc thêm cột mã đề
   const headerValues = progressSheet.getRange(1, 1, 1, lastCol).getValues()[0];
   let examColIndex = -1;
-  for (let c = 4; c < headerValues.length; c++) {
-    if (String(headerValues[c]).trim().toLowerCase() === examId.toLowerCase()) {
+  for (let c = baseColCount; c < headerValues.length; c++) {
+    if (String(headerValues[c]).trim().toLowerCase() === String(examId || '').trim().toLowerCase()) {
       examColIndex = c + 1;
       break;
     }
@@ -1494,69 +1640,585 @@ function updateProgressSheet(progressSheet, studentName, examId) {
     progressSheet.setColumnWidth(examColIndex, 95);
   }
 
-  // 2. Tìm học sinh trong cột A (so khớp không phân biệt hoa thường, bỏ khoảng trắng thừa)
-  const targetKey = normalizeCompareKey(studentName);
-  let studentRowIndex = -1;
+  // 2. Tìm học sinh theo khóa (khối lớp + tên bỏ dấu hạ chữ thường)
+  const rowMetas = buildRowMetaListForProgress(progressSheet, hasGradeCol, lastRow, safeGrade);
+  let matchedMeta = null;
 
-  if (lastRow >= 2) {
-    const names = progressSheet.getRange(2, 1, lastRow - 1, 1).getValues();
-    for (let r = 0; r < names.length; r++) {
-      if (normalizeCompareKey(names[r][0]) === targetKey) {
-        studentRowIndex = r + 2;
+  for (let i = 0; i < rowMetas.length; i++) {
+    const meta = rowMetas[i];
+    if (hasGradeCol || meta.hasExplicitGrade) {
+      if (buildStudentCompositeKey(meta.gradeLabel, meta.name) === targetCompositeKey) {
+        matchedMeta = meta;
         break;
       }
+    } else if (meta.normName === normStudentName) {
+      // Dòng cũ trước Giai đoạn 3 (chưa có Khối lớp trong công thức)
+      matchedMeta = meta;
+      break;
     }
   }
 
-  // Nếu là học sinh mới -> thêm dòng mới với đủ công thức từ cột B đến lastCol
+  let studentRowIndex = matchedMeta ? matchedMeta.rowIndex : -1;
+
+  // Nếu dòng hiện có đang là tên không dấu mà lần nộp mới có dấu -> giữ tên hiển thị có dấu
+  if (matchedMeta && !hasVietnameseDiacritics(matchedMeta.name) && hasVietnameseDiacritics(studentName)) {
+    matchedMeta.name = studentName;
+    progressSheet.getRange(studentRowIndex, 1).setValue(studentName);
+  }
+
+  // Nếu là dòng cũ chưa có lọc Khối lớp/vùng giới hạn, hoặc khi mốc endRow tăng qua bội số 1000 -> cập nhật lại công thức
+  if (matchedMeta && (!hasGradeCol && !matchedMeta.hasExplicitGrade)) {
+    const gradeCrit = '"' + escapeFormulaString(safeGrade) + '"';
+    progressSheet.getRange(studentRowIndex, completedCol).setValue(
+      buildCompletedCountFormula(studentRowIndex, gradeCrit, normStudentName, endRow)
+    );
+    progressSheet.getRange(studentRowIndex, avgMcqCol).setValue(
+      buildAvgMcqFormula(studentRowIndex, gradeCrit, normStudentName, endRow)
+    );
+    progressSheet.getRange(studentRowIndex, avgTotalCol).setValue(
+      buildAvgTotalFormula(studentRowIndex, gradeCrit, normStudentName, endRow)
+    );
+    for (let c = baseColCount + 1; c <= lastCol; c++) {
+      const colLetter = columnToLetter(c);
+      progressSheet.getRange(studentRowIndex, c).setValue(
+        buildExamScoreFormula(studentRowIndex, colLetter, gradeCrit, normStudentName, endRow)
+      );
+    }
+    matchedMeta.gradeLabel = safeGrade;
+    matchedMeta.hasExplicitGrade = true;
+  }
+
+  // Nếu tổng số dòng NhatKy_LamBai vượt mốc endRow cũ của TienDo_HocSinh -> nâng endRow cho các dòng hiện có
+  if (lastRow >= 2 && rowMetas.length > 0) {
+    const sampleRange = progressSheet.getRange(2, completedCol, 1, 1);
+    const sampleFormula = typeof sampleRange.getFormulas === 'function'
+      ? sampleRange.getFormulas()[0][0]
+      : String(sampleRange.getValues()[0][0] || '');
+    const currentFormulaEndRow = extractEndRowFromFormula(sampleFormula);
+    if (currentFormulaEndRow > 0 && currentFormulaEndRow < endRow) {
+      refreshProgressFormulaEndRows(progressSheet, rowMetas, hasGradeCol, baseColCount, lastCol, endRow);
+    }
+  }
+
+  // Nếu là học sinh mới -> thêm dòng mới với đủ công thức
   if (studentRowIndex === -1) {
     studentRowIndex = lastRow + 1;
     lastRow = studentRowIndex;
+    const gradeCrit = hasGradeCol ? '$B' + studentRowIndex : '"' + escapeFormulaString(safeGrade) + '"';
 
-    const newRow = [
-      studentName,
-      buildCompletedCountFormula(studentRowIndex),
-      buildAvgMcqFormula(studentRowIndex),
-      buildAvgTotalFormula(studentRowIndex)
-    ];
+    const newRow = hasGradeCol
+      ? [
+        studentName,
+        safeGrade,
+        buildCompletedCountFormula(studentRowIndex, gradeCrit, normStudentName, endRow),
+        buildAvgMcqFormula(studentRowIndex, gradeCrit, normStudentName, endRow),
+        buildAvgTotalFormula(studentRowIndex, gradeCrit, normStudentName, endRow)
+      ]
+      : [
+        studentName,
+        buildCompletedCountFormula(studentRowIndex, gradeCrit, normStudentName, endRow),
+        buildAvgMcqFormula(studentRowIndex, gradeCrit, normStudentName, endRow),
+        buildAvgTotalFormula(studentRowIndex, gradeCrit, normStudentName, endRow)
+      ];
 
-    for (let c = 5; c <= lastCol; c++) {
+    for (let c = baseColCount + 1; c <= lastCol; c++) {
       const colLetter = columnToLetter(c);
-      newRow.push(buildExamScoreFormula(studentRowIndex, colLetter));
+      newRow.push(buildExamScoreFormula(studentRowIndex, colLetter, gradeCrit, normStudentName, endRow));
     }
 
     progressSheet.getRange(studentRowIndex, 1, 1, newRow.length).setValues([newRow]);
-    progressSheet.getRange(studentRowIndex, 2).setNumberFormat('0');
-    progressSheet.getRange(studentRowIndex, 3, 1, lastCol - 2).setNumberFormat('0.00');
+    progressSheet.getRange(studentRowIndex, completedCol).setNumberFormat('0');
+    progressSheet.getRange(studentRowIndex, avgMcqCol, 1, lastCol - avgMcqCol + 1).setNumberFormat('0.00');
+
+    rowMetas.push({
+      rowIndex: studentRowIndex,
+      name: studentName,
+      normName: normStudentName,
+      gradeLabel: safeGrade,
+      hasExplicitGrade: true
+    });
   }
 
-  // 3. Nếu vừa thêm cột mã đề mới -> điền công thức MAXIFS cho toàn bộ học sinh hiện có
+  // 3. Nếu vừa thêm cột mã đề mới -> điền công thức MAXIFS (vùng giới hạn + lọc Khối lớp M + tên P) cho toàn bộ học sinh
   if (addedNewExamCol && lastRow >= 2) {
     const colLetter = columnToLetter(examColIndex);
     const formulas = [];
-    for (let r = 2; r <= lastRow; r++) {
-      formulas.push([buildExamScoreFormula(r, colLetter)]);
+    for (let i = 0; i < rowMetas.length; i++) {
+      const m = rowMetas[i];
+      const gradeCrit = hasGradeCol ? '$B' + m.rowIndex : '"' + escapeFormulaString(m.gradeLabel || safeGrade) + '"';
+      formulas.push([buildExamScoreFormula(m.rowIndex, colLetter, gradeCrit, m.normName, endRow)]);
     }
-    const colRange = progressSheet.getRange(2, examColIndex, formulas.length, 1);
-    colRange.setValues(formulas);
-    colRange.setNumberFormat('0.00');
+    if (formulas.length > 0) {
+      const colRange = progressSheet.getRange(2, examColIndex, formulas.length, 1);
+      colRange.setValues(formulas);
+      colRange.setNumberFormat('0.00');
+    }
   }
 }
 
-function buildCompletedCountFormula(row) {
-  return `=IF($A${row}="";"";IFERROR(COUNTA(UNIQUE(FILTER(${SHEET_LOG}!$C$2:$C; ${SHEET_LOG}!$B$2:$B=$A${row}))); 0))`;
+function refreshProgressFormulaEndRows(progressSheet, rowMetas, hasGradeCol, baseColCount, lastCol, endRow) {
+  const completedCol = hasGradeCol ? 3 : 2;
+  const width = lastCol - completedCol + 1;
+  if (width <= 0 || rowMetas.length === 0) return;
+
+  const matrix = [];
+  for (let i = 0; i < rowMetas.length; i++) {
+    const m = rowMetas[i];
+    const gradeCrit = hasGradeCol ? '$B' + m.rowIndex : '"' + escapeFormulaString(m.gradeLabel) + '"';
+    const rowFormulas = [
+      buildCompletedCountFormula(m.rowIndex, gradeCrit, m.normName, endRow),
+      buildAvgMcqFormula(m.rowIndex, gradeCrit, m.normName, endRow),
+      buildAvgTotalFormula(m.rowIndex, gradeCrit, m.normName, endRow)
+    ];
+    for (let c = baseColCount + 1; c <= lastCol; c++) {
+      rowFormulas.push(buildExamScoreFormula(m.rowIndex, columnToLetter(c), gradeCrit, m.normName, endRow));
+    }
+    matrix.push(rowFormulas);
+  }
+  progressSheet.getRange(2, completedCol, matrix.length, width).setValues(matrix);
 }
 
-function buildAvgMcqFormula(row) {
-  return `=IF($A${row}="";"";IFERROR(AVERAGEIFS(${SHEET_LOG}!$E$2:$E; ${SHEET_LOG}!$B$2:$B; $A${row}); ""))`;
+function buildCompletedCountFormula(row, gradeCriterion, normStudentName, endRow) {
+  const limit = endRow || LOG_FORMULA_ROW_CHUNK;
+  const nameCrit = '"' + escapeFormulaString(normStudentName) + '"';
+  return `=IF($A${row}="";"";IFERROR(COUNTA(UNIQUE(FILTER(${SHEET_LOG}!$C$2:$C${limit}; ${SHEET_LOG}!$P$2:$P${limit}=${nameCrit}; ${SHEET_LOG}!$M$2:$M${limit}=${gradeCriterion}))); 0))`;
 }
 
-function buildAvgTotalFormula(row) {
-  return `=IF($A${row}="";"";IFERROR(AVERAGEIFS(${SHEET_LOG}!$J$2:$J; ${SHEET_LOG}!$B$2:$B; $A${row}); ""))`;
+function buildAvgMcqFormula(row, gradeCriterion, normStudentName, endRow) {
+  const limit = endRow || LOG_FORMULA_ROW_CHUNK;
+  const nameCrit = '"' + escapeFormulaString(normStudentName) + '"';
+  return `=IF($A${row}="";"";IFERROR(AVERAGEIFS(${SHEET_LOG}!$E$2:$E${limit}; ${SHEET_LOG}!$P$2:$P${limit}; ${nameCrit}; ${SHEET_LOG}!$M$2:$M${limit}; ${gradeCriterion}); ""))`;
 }
 
-function buildExamScoreFormula(row, colLetter) {
-  return `=IF($A${row}="";"";IFERROR(MAXIFS(${SHEET_LOG}!$J:$J; ${SHEET_LOG}!$B:$B; $A${row}; ${SHEET_LOG}!$C:$C; ${colLetter}$1); ""))`;
+function buildAvgTotalFormula(row, gradeCriterion, normStudentName, endRow) {
+  const limit = endRow || LOG_FORMULA_ROW_CHUNK;
+  const nameCrit = '"' + escapeFormulaString(normStudentName) + '"';
+  return `=IF($A${row}="";"";IFERROR(AVERAGEIFS(${SHEET_LOG}!$J$2:$J${limit}; ${SHEET_LOG}!$P$2:$P${limit}; ${nameCrit}; ${SHEET_LOG}!$M$2:$M${limit}; ${gradeCriterion}); ""))`;
+}
+
+function buildExamScoreFormula(row, colLetter, gradeCriterion, normStudentName, endRow) {
+  const limit = endRow || LOG_FORMULA_ROW_CHUNK;
+  const nameCrit = '"' + escapeFormulaString(normStudentName) + '"';
+  return `=IF($A${row}="";"";IFERROR(MAXIFS(${SHEET_LOG}!$J$2:$J${limit}; ${SHEET_LOG}!$P$2:$P${limit}; ${nameCrit}; ${SHEET_LOG}!$M$2:$M${limit}; ${gradeCriterion}; ${SHEET_LOG}!$C$2:$C${limit}; ${colLetter}$1); ""))`;
+}
+
+/**
+ * Dựng lại toàn bộ sheet TienDo_HocSinh từ dữ liệu thực tế trong NhatKy_LamBai:
+ * - Gộp "Nguyễn An" và "Nguyen An" cùng khối thành 1 dòng.
+ * - Tách riêng 2 học sinh trùng tên ở 2 khối lớp khác nhau.
+ * - Ghi đầy đủ công thức vùng giới hạn và cột Khối lớp (cột B).
+ */
+function rebuildProgressSheet(optSs) {
+  const ss = optSs || SpreadsheetApp.openById(extractGoogleId(SPREADSHEET_ID));
+  const logSheet = ss.getSheetByName(SHEET_LOG);
+  let progressSheet = ss.getSheetByName(SHEET_PROGRESS);
+  if (!progressSheet) {
+    progressSheet = ss.insertSheet(SHEET_PROGRESS);
+  }
+
+  if (typeof progressSheet.clearContents === 'function') {
+    progressSheet.clearContents();
+  }
+  formatProgressBaseHeaders(progressSheet);
+
+  if (!logSheet || logSheet.getLastRow() < 2) {
+    return { studentCount: 0, examCount: 0 };
+  }
+
+  ensureExtraLogColumns(logSheet);
+  const logLastRow = logSheet.getLastRow();
+  const logRows = logSheet.getRange(2, 1, logLastRow - 1, Math.max(logSheet.getLastColumn(), 16)).getValues();
+
+  const examIds = [];
+  const examSeen = {};
+  const students = [];
+  const studentMap = {};
+
+  for (let i = 0; i < logRows.length; i++) {
+    const row = logRows[i];
+    const studentName = normalizeName(String(row[1] || '').replace(/^'/, ''));
+    const examId = String(row[2] || '').replace(/^'/, '').trim();
+    const gradeLabel = String(row[12] || 'Lớp 5').trim() || 'Lớp 5';
+    if (!studentName || !examId) continue;
+
+    const examKey = examId.toLowerCase();
+    if (!examSeen[examKey]) {
+      examSeen[examKey] = true;
+      examIds.push(examId);
+    }
+
+    const compositeKey = buildStudentCompositeKey(gradeLabel, studentName);
+    if (!studentMap[compositeKey]) {
+      studentMap[compositeKey] = {
+        key: compositeKey,
+        displayName: studentName,
+        normName: normalizeStudentCompareKey(studentName),
+        gradeLabel: gradeLabel
+      };
+      students.push(studentMap[compositeKey]);
+    } else if (!hasVietnameseDiacritics(studentMap[compositeKey].displayName) && hasVietnameseDiacritics(studentName)) {
+      studentMap[compositeKey].displayName = studentName;
+    }
+  }
+
+  // Ghi header các cột mã đề từ cột F (cột 6)
+  for (let e = 0; e < examIds.length; e++) {
+    const colIdx = 6 + e;
+    const headerCell = progressSheet.getRange(1, colIdx);
+    headerCell.setValue(examIds[e])
+      .setFontWeight('bold')
+      .setBackground('#0f766e')
+      .setFontColor('#ffffff')
+      .setVerticalAlignment('middle')
+      .setHorizontalAlignment('center');
+    progressSheet.setColumnWidth(colIdx, 95);
+  }
+
+  if (students.length === 0) {
+    return { studentCount: 0, examCount: examIds.length };
+  }
+
+  students.sort(function (a, b) {
+    const gCmp = a.gradeLabel.localeCompare(b.gradeLabel, 'vi');
+    if (gCmp !== 0) return gCmp;
+    return a.displayName.localeCompare(b.displayName, 'vi');
+  });
+
+  const endRow = getBoundedLogEndRow(logSheet);
+  const totalCols = 5 + examIds.length;
+  const matrix = [];
+
+  for (let s = 0; s < students.length; s++) {
+    const st = students[s];
+    const rowIdx = s + 2;
+    const gradeCrit = '$B' + rowIdx;
+    const rowArr = [
+      st.displayName,
+      st.gradeLabel,
+      buildCompletedCountFormula(rowIdx, gradeCrit, st.normName, endRow),
+      buildAvgMcqFormula(rowIdx, gradeCrit, st.normName, endRow),
+      buildAvgTotalFormula(rowIdx, gradeCrit, st.normName, endRow)
+    ];
+    for (let e = 0; e < examIds.length; e++) {
+      const colLetter = columnToLetter(6 + e);
+      rowArr.push(buildExamScoreFormula(rowIdx, colLetter, gradeCrit, st.normName, endRow));
+    }
+    matrix.push(rowArr);
+  }
+
+  progressSheet.getRange(2, 1, matrix.length, totalCols).setValues(matrix);
+  progressSheet.getRange(2, 3, matrix.length, 1).setNumberFormat('0');
+  progressSheet.getRange(2, 4, matrix.length, totalCols - 3).setNumberFormat('0.00');
+
+  return { studentCount: students.length, examCount: examIds.length };
+}
+
+/**
+ * Hàm di trú chạy tay 1 lần cho Google Sheet cũ (an toàn, chạy nhiều lần vẫn giữ nguyên kết quả):
+ * - Chuyển điểm AI cũ (nơi cột L bắt đầu bằng "[AI gợi ý]" và cột N đang trống) từ cột I sang cột N.
+ * - Xóa cột I của các dòng AI đó để cột I chỉ dành riêng cho điểm giáo viên chốt.
+ * - Cập nhật công thức cột J (= E + I), cột O (Trạng thái chấm), cột P (Tên chuẩn hóa).
+ */
+function migrateLegacyAiScoresToColumnN(optSs) {
+  const ss = optSs || SpreadsheetApp.openById(extractGoogleId(SPREADSHEET_ID));
+  const logSheet = ss.getSheetByName(SHEET_LOG);
+  if (!logSheet) {
+    return { totalRows: 0, migratedAiCount: 0, updatedFormulaCount: 0 };
+  }
+
+  ensureExtraLogColumns(logSheet);
+  const lastRow = logSheet.getLastRow();
+  if (lastRow < 2) {
+    return { totalRows: 0, migratedAiCount: 0, updatedFormulaCount: 0 };
+  }
+
+  // Đổi tiêu đề cột I thành "Điểm Tự luận (GV chấm)" cho rõ ràng
+  formatLogHeaderCell(logSheet, 9, 'Điểm Tự luận (GV chấm)', 120);
+
+  const numRows = lastRow - 1;
+  const values = logSheet.getRange(2, 1, numRows, 16).getValues();
+  let migratedAiCount = 0;
+  let updatedFormulaCount = 0;
+
+  for (let i = 0; i < values.length; i++) {
+    const rowIdx = i + 2;
+    const row = values[i];
+    if (!row[0] && !row[1] && !row[10]) continue;
+
+    const colIScore = row[8];
+    const colNScore = row[13];
+    const colLFeedback = String(row[11] || '').replace(/^'/, '');
+
+    const hasAiPrefix = colLFeedback.indexOf('[AI gợi ý]') === 0;
+    const colNEmpty = colNScore === '' || colNScore === null || colNScore === undefined;
+    const colINumeric = colIScore !== '' && colIScore !== null && colIScore !== undefined && isFinite(Number(colIScore));
+
+    if (hasAiPrefix && colNEmpty && colINumeric) {
+      logSheet.getRange(rowIdx, 14).setValue(roundScore(Number(colIScore))).setNumberFormat('0.00');
+      logSheet.getRange(rowIdx, 9).setValue('').setNumberFormat('0.00');
+      migratedAiCount++;
+    }
+
+    const totalFormula = `=IF($A${rowIdx}="";"";E${rowIdx}+IF(I${rowIdx}="";0;I${rowIdx}))`;
+    const statusFormula = `=IF($A${rowIdx}="";"";IF(I${rowIdx}<>"";"GV đã chấm";IF(OR(N${rowIdx}<>"";G${rowIdx}<>"";H${rowIdx}<>"";ISNUMBER(SEARCH("[AI";L${rowIdx})));"Chưa chấm tự luận";"Chỉ trắc nghiệm")))`;
+    logSheet.getRange(rowIdx, 10).setValue(totalFormula).setNumberFormat('0.00');
+    logSheet.getRange(rowIdx, 15).setValue(statusFormula);
+    logSheet.getRange(rowIdx, 16).setValue(normalizeStudentCompareKey(row[1]));
+    updatedFormulaCount++;
+  }
+
+  SpreadsheetApp.flush();
+  return {
+    totalRows: numRows,
+    migratedAiCount: migratedAiCount,
+    updatedFormulaCount: updatedFormulaCount
+  };
+}
+
+/**
+ * Hàm chạy tay 1 lần để nâng cấp trọn vẹn Google Sheet đang chạy lên Giai đoạn 3:
+ * 1) Tách điểm AI sang cột N, giữ cột I cho GV chốt.
+ * 2) Dựng lại TienDo_HocSinh với Khối lớp + gộp tên không dấu/có dấu.
+ * 3) Tạo và cập nhật sheet ThongKe_GiaoVien.
+ */
+function migrateStage3Gradebook() {
+  const ss = SpreadsheetApp.openById(extractGoogleId(SPREADSHEET_ID));
+  const aiResult = migrateLegacyAiScoresToColumnN(ss);
+  const progressResult = rebuildProgressSheet(ss);
+  const statsResult = refreshTeacherStats(ss);
+  const summary = {
+    aiMigration: aiResult,
+    progressRebuild: progressResult,
+    teacherStats: statsResult
+  };
+  console.log('Hoàn tất nâng cấp Giai đoạn 3:', JSON.stringify(summary));
+  return summary;
+}
+
+/**
+ * Tạo (nếu chưa có) và cập nhật sheet ThongKe_GiaoVien.
+ */
+function setupTeacherStatsSheet(optSs) {
+  return refreshTeacherStats(optSs);
+}
+
+/**
+ * Tổng hợp thống kê cho giáo viên vào sheet ThongKe_GiaoVien:
+ * - Số lượt nộp, số học sinh làm, điểm TB trắc nghiệm & tổng, số bài chưa chấm tự luận theo từng mã đề.
+ * - Danh sách học sinh chưa nộp bài trong 7 ngày gần đây.
+ * Lưu ý: Hàm này chạy độc lập (chạy tay hoặc qua Time-driven trigger), không chạy trong doPost để giữ an toàn tuyệt đối cho luồng nộp bài.
+ */
+function refreshTeacherStats(optSs) {
+  const ss = optSs || SpreadsheetApp.openById(extractGoogleId(SPREADSHEET_ID));
+  const logSheet = ss.getSheetByName(SHEET_LOG);
+  let statsSheet = ss.getSheetByName(SHEET_STATS);
+  if (!statsSheet) {
+    statsSheet = ss.insertSheet(SHEET_STATS);
+  }
+
+  if (typeof statsSheet.clearContents === 'function') {
+    statsSheet.clearContents();
+  }
+
+  const now = new Date();
+  const nowMs = now.getTime();
+  const nowStr = Utilities.formatDate(now, TIMEZONE, 'dd/MM/yyyy HH:mm:ss');
+
+  statsSheet.getRange(1, 1).setValue('THỐNG KÊ GIÁO VIÊN').setFontWeight('bold');
+  statsSheet.getRange(2, 1).setValue('Cập nhật lần cuối: ' + nowStr);
+
+  // Tiêu đề 2 bảng đặt cạnh nhau (cột H để trống làm khoảng cách)
+  statsSheet.getRange(4, 1).setValue('THỐNG KÊ THEO MÃ ĐỀ').setFontWeight('bold');
+  const examHeaders = ['Mã đề', 'Khối lớp', 'Số lượt nộp', 'Số HS đã làm', 'Điểm TB Trắc nghiệm', 'Điểm TB Tổng', 'Chưa chấm tự luận'];
+  statsSheet.getRange(5, 1, 1, examHeaders.length).setValues([examHeaders])
+    .setFontWeight('bold')
+    .setBackground('#1d4ed8')
+    .setFontColor('#ffffff')
+    .setVerticalAlignment('middle')
+    .setWrap(true);
+
+  statsSheet.getRange(4, 9).setValue('HỌC SINH CHƯA NỘP BÀI TRONG ' + INACTIVE_DAYS_THRESHOLD + ' NGÀY QUA').setFontWeight('bold');
+  const inactiveHeaders = ['Tên học sinh', 'Khối lớp', 'Tổng lượt đã nộp', 'Lần nộp gần nhất', 'Số ngày chưa nộp', 'Ghi chú'];
+  statsSheet.getRange(5, 9, 1, inactiveHeaders.length).setValues([inactiveHeaders])
+    .setFontWeight('bold')
+    .setBackground('#b45309')
+    .setFontColor('#ffffff')
+    .setVerticalAlignment('middle')
+    .setWrap(true);
+
+  statsSheet.setFrozenRows(5);
+  const colWidths = [130, 95, 105, 105, 130, 115, 125, 28, 180, 95, 120, 155, 120, 190];
+  colWidths.forEach(function (w, idx) {
+    statsSheet.setColumnWidth(idx + 1, w);
+  });
+
+  if (!logSheet || logSheet.getLastRow() < 2) {
+    statsSheet.getRange(6, 1).setValue('Chưa có dữ liệu bài nộp.');
+    statsSheet.getRange(6, 9).setValue('Chưa có dữ liệu học sinh.');
+    return { examCount: 0, inactiveCount: 0, totalSubmissions: 0 };
+  }
+
+  const lastRow = logSheet.getLastRow();
+  const rows = logSheet.getRange(2, 1, lastRow - 1, Math.max(logSheet.getLastColumn(), 16)).getValues();
+
+  const examMap = {};
+  const studentActivityMap = {};
+  let totalSubmissions = 0;
+
+  for (let i = 0; i < rows.length; i++) {
+    const r = rows[i];
+    const studentName = normalizeName(String(r[1] || '').replace(/^'/, ''));
+    const examId = String(r[2] || '').replace(/^'/, '').trim();
+    if (!studentName || !examId) continue;
+
+    totalSubmissions++;
+    const gradeLabel = String(r[12] || 'Lớp 5').trim() || 'Lớp 5';
+    const mcqScore = isFinite(Number(r[4])) ? Number(r[4]) : 0;
+    const teacherEssayRaw = r[8];
+    const hasTeacherEssay = teacherEssayRaw !== '' && teacherEssayRaw !== null && teacherEssayRaw !== undefined && isFinite(Number(teacherEssayRaw));
+    const totalScore = mcqScore + (hasTeacherEssay ? Number(teacherEssayRaw) : 0);
+
+    const hasAiScore = r[13] !== '' && r[13] !== null && r[13] !== undefined;
+    const hasEssayWork = Boolean(String(r[6] || '').trim() || String(r[7] || '').trim() || hasAiScore || String(r[11] || '').replace(/^'/, '').indexOf('[AI') === 0);
+    const isUngradedEssay = !hasTeacherEssay && hasEssayWork;
+
+    const studentCompositeKey = buildStudentCompositeKey(gradeLabel, studentName);
+
+    // Thống kê theo mã đề
+    const examKey = examId.toLowerCase();
+    if (!examMap[examKey]) {
+      examMap[examKey] = {
+        examId: examId,
+        gradeLabel: gradeLabel,
+        submissions: 0,
+        students: {},
+        mcqSum: 0,
+        totalSum: 0,
+        ungradedEssayCount: 0
+      };
+    }
+    const ex = examMap[examKey];
+    ex.submissions++;
+    ex.students[studentCompositeKey] = true;
+    ex.mcqSum += mcqScore;
+    ex.totalSum += totalScore;
+    if (isUngradedEssay) {
+      ex.ungradedEssayCount++;
+    }
+
+    // Thống kê lần nộp gần nhất của từng học sinh (theo khối + tên chuẩn hóa)
+    const submitDate = parseSheetTimestamp(r[0]);
+    const submitMs = submitDate ? submitDate.getTime() : 0;
+    if (!studentActivityMap[studentCompositeKey]) {
+      studentActivityMap[studentCompositeKey] = {
+        displayName: studentName,
+        gradeLabel: gradeLabel,
+        submissions: 0,
+        lastSubmitMs: 0,
+        lastSubmitLabel: ''
+      };
+    }
+    const st = studentActivityMap[studentCompositeKey];
+    st.submissions++;
+    if (!hasVietnameseDiacritics(st.displayName) && hasVietnameseDiacritics(studentName)) {
+      st.displayName = studentName;
+    }
+    if (submitMs >= st.lastSubmitMs) {
+      st.lastSubmitMs = submitMs;
+      st.lastSubmitLabel = submitDate
+        ? Utilities.formatDate(submitDate, TIMEZONE, 'dd/MM/yyyy HH:mm:ss')
+        : String(r[0] || '');
+    }
+  }
+
+  const examStatsRows = Object.keys(examMap)
+    .map(function (k) { return examMap[k]; })
+    .sort(function (a, b) {
+      const gCmp = a.gradeLabel.localeCompare(b.gradeLabel, 'vi');
+      if (gCmp !== 0) return gCmp;
+      return a.examId.localeCompare(b.examId, 'vi');
+    })
+    .map(function (ex) {
+      const uniqueStudents = Object.keys(ex.students).length;
+      return [
+        ex.examId,
+        ex.gradeLabel,
+        ex.submissions,
+        uniqueStudents,
+        roundScore(ex.mcqSum / ex.submissions),
+        roundScore(ex.totalSum / ex.submissions),
+        ex.ungradedEssayCount
+      ];
+    });
+
+  if (examStatsRows.length > 0) {
+    statsSheet.getRange(6, 1, examStatsRows.length, examHeaders.length).setValues(examStatsRows);
+    statsSheet.getRange(6, 3, examStatsRows.length, 2).setNumberFormat('0');
+    statsSheet.getRange(6, 5, examStatsRows.length, 2).setNumberFormat('0.00');
+    statsSheet.getRange(6, 7, examStatsRows.length, 1).setNumberFormat('0');
+  } else {
+    statsSheet.getRange(6, 1).setValue('Chưa có dữ liệu bài nộp.');
+  }
+
+  const thresholdMs = INACTIVE_DAYS_THRESHOLD * 24 * 60 * 60 * 1000;
+  const inactiveStudents = Object.keys(studentActivityMap)
+    .map(function (k) { return studentActivityMap[k]; })
+    .filter(function (st) {
+      return st.lastSubmitMs > 0 && (nowMs - st.lastSubmitMs) > thresholdMs;
+    })
+    .sort(function (a, b) {
+      return a.lastSubmitMs - b.lastSubmitMs;
+    });
+
+  if (inactiveStudents.length > 0) {
+    const inactiveRows = inactiveStudents.map(function (st) {
+      const daysAgo = Math.floor((nowMs - st.lastSubmitMs) / (24 * 60 * 60 * 1000));
+      return [
+        st.displayName,
+        st.gradeLabel,
+        st.submissions,
+        st.lastSubmitLabel,
+        daysAgo,
+        'Cần nhắc ôn tập (> ' + INACTIVE_DAYS_THRESHOLD + ' ngày chưa nộp)'
+      ];
+    });
+    statsSheet.getRange(6, 9, inactiveRows.length, inactiveHeaders.length).setValues(inactiveRows);
+    statsSheet.getRange(6, 11, inactiveRows.length, 1).setNumberFormat('0');
+    statsSheet.getRange(6, 13, inactiveRows.length, 1).setNumberFormat('0');
+  } else {
+    statsSheet.getRange(6, 9).setValue('Tất cả học sinh đã nộp bài trong ' + INACTIVE_DAYS_THRESHOLD + ' ngày qua.');
+  }
+
+  statsSheet.getRange(3, 1).setValue('Tổng lượt nộp: ' + totalSubmissions + ' | Số mã đề: ' + examStatsRows.length + ' | Học sinh quá ' + INACTIVE_DAYS_THRESHOLD + ' ngày chưa nộp: ' + inactiveStudents.length);
+  SpreadsheetApp.flush();
+
+  return {
+    examCount: examStatsRows.length,
+    inactiveCount: inactiveStudents.length,
+    totalSubmissions: totalSubmissions
+  };
+}
+
+function parseSheetTimestamp(val) {
+  if (!val) return null;
+  if (val instanceof Date && !isNaN(val.getTime())) {
+    return val;
+  }
+  const str = String(val).trim();
+  // Định dạng chuẩn dd/MM/yyyy HH:mm:ss (hoặc dd/MM/yyyy HH:mm)
+  const m = str.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?$/);
+  if (m) {
+    const day = Number(m[1]);
+    const month = Number(m[2]) - 1;
+    const year = Number(m[3]);
+    const hour = Number(m[4] || 0);
+    const min = Number(m[5] || 0);
+    const sec = Number(m[6] || 0);
+    const d = new Date(year, month, day, hour, min, sec);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  const parsed = new Date(str);
+  return isNaN(parsed.getTime()) ? null : parsed;
 }
 
 /**
@@ -1581,8 +2243,31 @@ function normalizeName(str) {
     .slice(0, 50);
 }
 
+function normalizeStudentCompareKey(str) {
+  return String(str || '')
+    .replace(/^'/, '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'D')
+    .trim()
+    .replace(/\s+/g, ' ')
+    .toLowerCase();
+}
+
+function normalizeGradeKey(gradeLabel) {
+  const raw = String(gradeLabel || '').trim();
+  const match = raw.match(/(\d+)/);
+  if (match) return 'lop-' + match[1];
+  return normalizeStudentCompareKey(raw) || 'lop-5';
+}
+
+function buildStudentCompositeKey(gradeLabel, studentName) {
+  return normalizeGradeKey(gradeLabel) + '|' + normalizeStudentCompareKey(studentName);
+}
+
 function normalizeCompareKey(str) {
-  return String(str || '').trim().replace(/\s+/g, ' ').toLowerCase();
+  return normalizeStudentCompareKey(str);
 }
 
 /**

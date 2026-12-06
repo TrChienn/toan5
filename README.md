@@ -14,7 +14,7 @@ on-tap-toan/
 ├── style.css                   # Giao diện mobile-first, chủ đề màu theo cấp học
 ├── app.js                      # Logic tải đề, đồng hồ, chấm điểm, lưu nháp, gửi GAS
 ├── gas/
-│   └── Code.gs                 # Backend Google Apps Script (tự tách sheet Lop_6..Lop_9)
+│   └── Code.gs                 # Backend Google Apps Script (NhatKy_LamBai, TienDo_HocSinh, ThongKe_GiaoVien & AI Gemini)
 ├── assets/
 │   └── lop-6..9/*.svg          # Hình vẽ minh họa hình học
 ├── scripts/
@@ -70,16 +70,19 @@ Mọi dạng câu hỏi đều hỗ trợ công thức **KaTeX** (`$...$`, `$$..
 
 1. Tạo thư mục dữ liệu `data/lop-X/` gồm `danh-sach.json`, `hoc-sinh.json` (nếu có) và các file đề `.json`.
 2. Mở `data/grades.json`, tìm khối lớp tương ứng và đổi `"enabled": false` thành `"enabled": true`.
-3. Giao diện tự động hiển thị thêm tab chuyển cấp (**Tiểu học / THCS / THPT**) và tách riêng tab điểm `Lop_X` trong Google Sheets mà không cần sửa `index.html` hay `app.js`.
+3. Giao diện tự động hiển thị thêm tab chuyển cấp (**Tiểu học / THCS / THPT**), còn Google Sheets lưu tập trung trong sheet `NhatKy_LamBai` kèm cột **Khối lớp** (cột M) và tổng hợp riêng theo từng khối + học sinh trong `TienDo_HocSinh` mà không cần sửa `index.html` hay `app.js`.
 
 ---
 
-## 5. Cài đặt Google Apps Script (nhận bài nộp)
+## 5. Cài đặt Google Apps Script (nhận bài nộp & sổ điểm giáo viên)
 
 1. Tạo một Google Sheet mới và một thư mục Google Drive mới.
 2. Trong Google Sheet chọn **Extensions → Apps Script**, dán nội dung từ `gas/Code.gs`.
 3. Điền `SPREADSHEET_ID`, `DRIVE_FOLDER_ID` và `SECRET_TOKEN` (khớp với `CONFIG.SECRET_TOKEN` trong `app.js`).
-4. Chọn **Deploy → New deployment → Web app** (Execute as: *Me*, Who has access: *Anyone*), copy URL `/exec` dán vào `CONFIG.GAS_URL` trong `app.js`.
+4. Trong Apps Script Editor, chạy hàm `setupSheets()` 1 lần để tạo 3 sheet chuẩn: `NhatKy_LamBai` (cột `I` chỉ dành cho điểm giáo viên chốt, cột `N` chứa điểm AI gợi ý, cột `O` báo trạng thái chấm), `TienDo_HocSinh` và `ThongKe_GiaoVien`.
+   - Nếu nâng cấp từ Google Sheet đang chạy cũ (trước Giai đoạn 3), hãy tạo bản sao dự phòng rồi chạy `migrateStage3Gradebook()` 1 lần để chuyển điểm AI cũ từ cột `I` sang cột `N`, dựng lại `TienDo_HocSinh` theo khóa **Khối lớp + Tên chuẩn hóa** và tạo `ThongKe_GiaoVien`.
+   - Để cập nhật `ThongKe_GiaoVien` tự động mỗi ngày (thống kê theo mã đề và học sinh quá 7 ngày chưa nộp), chạy `refreshTeacherStats()` hoặc tạo **Trigger theo thời gian (Time-driven)** gọi hàm `refreshTeacherStats`.
+5. Chọn **Deploy → New deployment → Web app** (Execute as: *Me*, Who has access: *Anyone*), copy URL `/exec` dán vào `CONFIG.GAS_URL` trong `app.js`.
 
 ---
 
