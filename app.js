@@ -996,13 +996,55 @@ const Grader = {
     const essayParts = [];
     const perQuestion = [];
 
+    const typeMeta = {
+      mcq: { key: "mcq", label: "Trắc nghiệm", count: 0, correctCount: 0, earned: 0, maxPoints: 0 },
+      true_false: { key: "true_false", label: "Đúng / Sai", count: 0, correctCount: 0, earned: 0, maxPoints: 0 },
+      short_answer: { key: "short_answer", label: "Điền đáp án", count: 0, correctCount: 0, earned: 0, maxPoints: 0 },
+    };
+    const topicMap = {};
+    const counts = {
+      correct: 0,
+      partial: 0,
+      wrong: 0,
+      unanswered: 0,
+      essay: 0,
+    };
+
+    const recordBreakdown = (q, status, earned) => {
+      if (typeMeta[q.type]) {
+        const bucket = typeMeta[q.type];
+        bucket.count += 1;
+        bucket.earned += earned;
+        bucket.maxPoints += q.points;
+        if (status === "correct") bucket.correctCount += 1;
+      }
+      if (q.topic && typeof q.topic === "string" && q.topic.trim()) {
+        const topicName = q.topic.trim();
+        if (!topicMap[topicName]) {
+          topicMap[topicName] = { label: topicName, count: 0, correctCount: 0, earned: 0, maxPoints: 0 };
+        }
+        topicMap[topicName].count += 1;
+        topicMap[topicName].earned += earned;
+        topicMap[topicName].maxPoints += q.points;
+        if (status === "correct") topicMap[topicName].correctCount += 1;
+      }
+      if (status === "correct") counts.correct += 1;
+      else if (status === "partial") counts.partial += 1;
+      else if (status === "wrong") counts.wrong += 1;
+      else if (status === "unanswered") counts.unanswered += 1;
+      else if (status === "essay") counts.essay += 1;
+    };
+
     exam.questions.forEach((q) => {
       const ans = answers[q.no];
 
       if (q.type === "mcq") {
         autoMaxScore += q.points;
         const chosen = ans || "";
-        const isCorrect = chosen === q.answer;
+        const isUnanswered = !chosen;
+        const isCorrect = !isUnanswered && chosen === q.answer;
+        const earned = isCorrect ? q.points : 0;
+        const status = isCorrect ? "correct" : isUnanswered ? "unanswered" : "wrong";
         if (isCorrect) autoScore += q.points;
 
         detailParts.push(`C${q.no}:${chosen || "-"}`);
@@ -1010,16 +1052,21 @@ const Grader = {
           question: q,
           chosen,
           isCorrect,
-          earned: isCorrect ? q.points : 0,
+          isUnanswered,
+          status,
+          earned,
         });
+        recordBreakdown(q, status, earned);
       } else if (q.type === "true_false") {
         autoMaxScore += q.points;
         const subAnswers = ans && typeof ans === "object" ? ans : {};
         let correctCount = 0;
+        let answeredSubCount = 0;
         const subSummary = [];
 
         const subResults = q.sub_items.map((sub) => {
           const chosen = subAnswers[sub.key];
+          if (typeof chosen === "boolean") answeredSubCount += 1;
           const isCorrect =
             typeof chosen === "boolean" && chosen === sub.answer;
           if (isCorrect) correctCount += 1;
@@ -1036,6 +1083,16 @@ const Grader = {
         } else {
           earned = (q.points / q.sub_items.length) * correctCount;
         }
+        const earnedRounded = Number(earned.toFixed(2));
+        const isUnanswered = answeredSubCount === 0;
+        const status =
+          earnedRounded >= q.points - 1e-6
+            ? "correct"
+            : isUnanswered
+              ? "unanswered"
+              : earnedRounded > 0
+                ? "partial"
+                : "wrong";
 
         autoScore += earned;
         detailParts.push(`C${q.no}:${subSummary.join(",")}`);
@@ -1043,11 +1100,15 @@ const Grader = {
           question: q,
           subResults,
           correctCount,
-          earned: Number(earned.toFixed(2)),
+          isUnanswered,
+          status,
+          earned: earnedRounded,
         });
+        recordBreakdown(q, status, earnedRounded);
       } else if (q.type === "short_answer") {
         autoMaxScore += q.points;
         const rawInput = typeof ans === "string" ? ans.trim() : "";
+        const isUnanswered = !rawInput;
         const normalizedInput = Utils.normalizeShortAnswer(rawInput);
 
         const acceptedRaw =
@@ -1091,7 +1152,9 @@ const Grader = {
           }
         }
 
-        const isCorrect = stringMatch || numericMatch;
+        const isCorrect = !isUnanswered && (stringMatch || numericMatch);
+        const earned = isCorrect ? q.points : 0;
+        const status = isCorrect ? "correct" : isUnanswered ? "unanswered" : "wrong";
         if (isCorrect) autoScore += q.points;
 
         detailParts.push(`C${q.no}:${rawInput || "-"}`);
@@ -1102,8 +1165,11 @@ const Grader = {
             q.display_answer !== undefined ? q.display_answer : acceptedRaw[0],
           ),
           isCorrect,
-          earned: isCorrect ? q.points : 0,
+          isUnanswered,
+          status,
+          earned,
         });
+        recordBreakdown(q, status, earned);
       } else if (q.type === "essay") {
         essayMaxScore += q.points;
         const text = (ans && ans.text ? ans.text : "").trim();
@@ -1111,10 +1177,25 @@ const Grader = {
         perQuestion.push({
           question: q,
           text,
+          status: "essay",
           images: ans && Array.isArray(ans.images) ? ans.images : [],
         });
+        recordBreakdown(q, "essay", 0);
       }
     });
+
+    const finalizeBuckets = (arr) =>
+      arr
+        .filter((b) => b.count > 0 && b.maxPoints > 0)
+        .map((b) => ({
+          ...b,
+          earned: Number(b.earned.toFixed(2)),
+          maxPoints: Number(b.maxPoints.toFixed(2)),
+          pct: Math.round((b.earned / b.maxPoints) * 100),
+        }));
+
+    const byType = finalizeBuckets(Object.values(typeMeta));
+    const byTopic = finalizeBuckets(Object.values(topicMap));
 
     return {
       autoScore: Number(autoScore.toFixed(2)),
@@ -1123,6 +1204,11 @@ const Grader = {
       mcqDetails: detailParts.join("; "),
       essayText: essayParts.join("\n"),
       perQuestion,
+      breakdown: {
+        counts,
+        byType,
+        byTopic,
+      },
     };
   },
 };
@@ -1254,8 +1340,12 @@ const UI = {
     currentQuestionNo: 1,
     activeScreen: "screen-home",
     isHandlingBackConfirm: false,
+    isPracticeMode: false,
+    activeReviewFilter: "all",
     lastSubmittedPayload: null,
     lastGradedResult: null,
+    lastReviewExam: null,
+    lastFlaggedSnapshot: {},
   },
 
   els: {},
@@ -1350,6 +1440,7 @@ const UI = {
       "history-card",
       "history-filter-grade",
       "btn-clear-history",
+      "history-stats-summary",
       "history-empty",
       "history-list",
       "exam-title-heading",
@@ -1362,6 +1453,7 @@ const UI = {
       "timer-sr-alert",
       "question-nav-list",
       "draft-photo-notice",
+      "practice-mode-notice",
       "questions-container",
       "btn-cancel-exam",
       "btn-open-submit",
@@ -1375,7 +1467,13 @@ const UI = {
       "btn-resend-current",
       "btn-retry-ai",
       "btn-back-home",
+      "btn-retry-wrong",
       "btn-scroll-review",
+      "result-breakdown-card",
+      "breakdown-overview",
+      "breakdown-advice",
+      "breakdown-list",
+      "review-filters",
       "review-container",
       "modal-overlay",
       "modal-title",
@@ -1430,6 +1528,11 @@ const UI = {
       this.handleManualSubmitClick(),
     );
     this.els["btn-back-home"].addEventListener("click", () => this.goHome());
+    if (this.els["btn-retry-wrong"]) {
+      this.els["btn-retry-wrong"].addEventListener("click", () =>
+        this.startRetryWrongPractice(),
+      );
+    }
     this.els["btn-scroll-review"].addEventListener("click", () => {
       Utils.scrollIntoViewSafe(this.els["review-container"], "start");
     });
@@ -2224,7 +2327,10 @@ const UI = {
     initialAnswers,
     resumedFromDraft,
     initialFlagged = [],
+    options = {},
   ) {
+    const isPractice = Boolean(options.isPracticeMode);
+    this.state.isPracticeMode = isPractice;
     this.state.currentExam = exam;
     this.state.studentName = studentName;
     this.state.startTime = startTime;
@@ -2239,21 +2345,28 @@ const UI = {
     this.state.isSubmitting = false;
     this.state.currentQuestionNo = exam.questions[0].no;
 
-    this.els["exam-title-heading"].textContent = exam.title;
+    this.els["exam-title-heading"].textContent = isPractice
+      ? `Tự luyện câu chưa đúng • ${exam.title}`
+      : exam.title;
     this.els["exam-student-label"].textContent =
-      `${gradeCfg.name} • Học sinh: ${studentName}`;
+      `${gradeCfg ? gradeCfg.name : `Lớp ${exam.grade}`} • Học sinh: ${studentName}`;
 
     const hasEssay = exam.questions.some((q) => q.type === "essay");
     this.els["draft-photo-notice"].classList.toggle(
       "hidden",
-      !(resumedFromDraft && hasEssay),
+      isPractice || !(resumedFromDraft && hasEssay),
     );
+    if (this.els["practice-mode-notice"]) {
+      this.els["practice-mode-notice"].classList.toggle("hidden", !isPractice);
+    }
 
     this.renderExamQuestions(exam);
     this.renderQuestionNav(exam);
     this.setRouteHash("exam", true);
     this.showScreen("screen-exam");
-    this.persistDraft();
+    if (!isPractice) {
+      this.persistDraft();
+    }
 
     const timerDisabled = Boolean(exam.disable_timer || exam.duration <= 0);
     this.els["timer-box"].classList.toggle("hidden", timerDisabled);
@@ -2789,7 +2902,7 @@ const UI = {
   },
 
   persistDraft() {
-    if (!this.state.isExamActive || !this.state.currentExam) return;
+    if (!this.state.isExamActive || !this.state.currentExam || this.state.isPracticeMode) return;
 
     const answersWithoutImages = {};
     this.state.currentExam.questions.forEach((q) => {
@@ -2857,10 +2970,13 @@ const UI = {
   async handleCancelExamClick() {
     if (this.state.isSubmitting || !this.state.currentExam) return false;
 
+    const isPractice = Boolean(this.state.isPracticeMode);
     const confirmed = await this.openModal(
-      "Hủy bài đang làm?",
-      "Nếu hủy bây giờ, toàn bộ bài đang làm sẽ bị xóa khỏi bản nháp trên thiết bị này.\nBạn có chắc chắn muốn hủy không?",
-      "Xóa bài đang làm",
+      isPractice ? "Thoát chế độ tự luyện?" : "Hủy bài đang làm?",
+      isPractice
+        ? "Bạn muốn thoát lượt tự luyện câu chưa đúng này và quay về trang chọn đề?"
+        : "Nếu hủy bây giờ, toàn bộ bài đang làm sẽ bị xóa khỏi bản nháp trên thiết bị này.\nBạn có chắc chắn muốn hủy không?",
+      isPractice ? "Thoát tự luyện" : "Xóa bài đang làm",
       "Tiếp tục làm",
     );
     if (confirmed !== true) return false;
@@ -2868,7 +2984,10 @@ const UI = {
     const exam = this.state.currentExam;
     const studentName = this.state.studentName;
     Timer.stop();
-    Storage.clearDraft(exam.grade, exam.id, studentName);
+    if (!isPractice) {
+      Storage.clearDraft(exam.grade, exam.id, studentName);
+    }
+    this.state.isPracticeMode = false;
     this.state.currentExam = null;
     this.state.answers = {};
     this.state.flaggedQuestions = {};
@@ -2994,10 +3113,50 @@ const UI = {
   async submitExam(isAutoSubmit) {
     if (this.state.isSubmitting || !this.state.currentExam) return;
 
-    const images = this.collectAllImages();
-    const essayQuestions = this.collectEssayQuestions();
     const durationUsedMin = Timer.getElapsedMinutes();
     const graded = Grader.grade(this.state.currentExam, this.state.answers);
+    const flaggedSnapshot = { ...this.state.flaggedQuestions };
+    const flaggedNos = Object.keys(flaggedSnapshot)
+      .filter((k) => flaggedSnapshot[k])
+      .map((k) => Number(k));
+
+    if (this.state.isPracticeMode) {
+      this.state.isPracticeMode = false;
+      this.state.isExamActive = false;
+      this.state.isSubmitting = false;
+      Timer.stop();
+      this.state.lastSubmittedPayload = null;
+      this.state.lastGradedResult = graded;
+      this.state.lastReviewExam = this.state.currentExam;
+      this.state.lastFlaggedSnapshot = flaggedSnapshot;
+
+      this.renderResultScreen(
+        this.state.currentExam,
+        graded,
+        durationUsedMin,
+        false,
+        { isPracticeResult: true, flaggedSnapshot },
+      );
+
+      const box = this.els["sync-status-box"];
+      const textEl = this.els["sync-status-text"];
+      const resendBtn = this.els["btn-resend-current"];
+      const retryAiBtn = this.els["btn-retry-ai"];
+      if (box && textEl) {
+        box.className = "sync-status sync-ok";
+        textEl.textContent =
+          "🎯 Hoàn thành lượt tự luyện tại chỗ (không ghi lên bảng điểm).";
+      }
+      if (resendBtn) resendBtn.classList.add("hidden");
+      if (retryAiBtn) retryAiBtn.classList.add("hidden");
+
+      this.setRouteHash("result", false);
+      this.showScreen("screen-result");
+      return;
+    }
+
+    const images = this.collectAllImages();
+    const essayQuestions = this.collectEssayQuestions();
     const examFile =
       this.state.currentExam._file ||
       (this.state.selectedExamMeta ? this.state.selectedExamMeta.file : "");
@@ -3079,6 +3238,7 @@ const UI = {
       autoScore: graded.autoScore,
       autoMaxScore: graded.autoMaxScore,
       essayMaxScore: graded.essayMaxScore,
+      flaggedNos,
       answers: this.buildAnswersWithoutImages(
         this.state.currentExam,
         this.state.answers,
@@ -3087,12 +3247,15 @@ const UI = {
     });
     this.state.lastSubmittedPayload = payload;
     this.state.lastGradedResult = graded;
+    this.state.lastReviewExam = this.state.currentExam;
+    this.state.lastFlaggedSnapshot = flaggedSnapshot;
 
     this.renderResultScreen(
       this.state.currentExam,
       graded,
       durationUsedMin,
       isAutoSubmit,
+      { flaggedSnapshot },
     );
     this.setRouteHash("result", false);
     this.showScreen("screen-result");
@@ -3100,10 +3263,17 @@ const UI = {
     this.sendPayloadToServer(payload);
   },
 
-  renderResultScreen(exam, graded, durationUsedMin, isAutoSubmit) {
-    this.els["result-heading"].textContent = isAutoSubmit
-      ? "Hết giờ! Bài làm đã được tự động nộp"
-      : "Hoàn thành bài làm!";
+  renderResultScreen(exam, graded, durationUsedMin, isAutoSubmit, options = {}) {
+    const isPracticeResult = Boolean(options.isPracticeResult);
+    const flaggedMap = options.flaggedSnapshot || this.state.lastFlaggedSnapshot || {};
+    this.state.lastReviewExam = exam;
+    this.state.activeReviewFilter = "all";
+
+    this.els["result-heading"].textContent = isPracticeResult
+      ? "Hoàn thành lượt tự luyện!"
+      : isAutoSubmit
+        ? "Hết giờ! Bài làm đã được tự động nộp"
+        : "Hoàn thành bài làm!";
     this.els["result-meta"].textContent =
       `Lớp ${exam.grade} • ${this.state.studentName} • ${exam.title} • Thời gian làm: ${durationUsedMin} phút`;
 
@@ -3116,47 +3286,89 @@ const UI = {
         `Phần Tự luận (${Utils.formatPoints(graded.essayMaxScore)} điểm) đang được gửi lên hệ thống để AI chấm gợi ý và thầy/cô duyệt lại.`;
       this.els["score-note"].classList.remove("hidden");
     } else {
-      this.els["score-label"].textContent = "Tổng Điểm Đạt Được";
+      this.els["score-label"].textContent = isPracticeResult
+        ? "Điểm Luyện Lại Các Câu Chưa Đúng"
+        : "Tổng Điểm Đạt Được";
       this.els["result-score"].textContent =
         `${Utils.formatPoints(graded.autoScore)} / ${Utils.formatPoints(graded.autoMaxScore)} đ`;
-      this.els["score-note"].textContent =
-        "Đề thi được chấm tự động 100%. Xem lời giải chi tiết ở bên dưới.";
+      this.els["score-note"].textContent = isPracticeResult
+        ? "Hãy kiểm tra lại từng câu bên dưới để chắc chắn mình đã nắm vững nhé!"
+        : "Đề thi được chấm tự động 100%. Xem lời giải chi tiết ở bên dưới.";
       this.els["score-note"].classList.remove("hidden");
     }
 
+    this.renderResultBreakdown(exam, graded);
+
     const reviewContainer = this.els["review-container"];
     reviewContainer.innerHTML = "";
+    const useFragment = typeof document.createDocumentFragment === "function";
+    const fragment = useFragment ? document.createDocumentFragment() : reviewContainer;
 
     graded.perQuestion.forEach((item) => {
       const q = item.question;
       const card = document.createElement("article");
-      card.className = "question-card";
+      card.className = "question-card review-question-card";
       card.id = `review-card-${q.no}`;
+      card.dataset.reviewStatus = item.status || "wrong";
+      card.dataset.reviewNeedsWork =
+        q.type !== "essay" && item.earned < q.points - 1e-6 ? "1" : "0";
 
       const header = document.createElement("div");
       header.className = "question-header";
 
+      const headerLeft = document.createElement("div");
+      headerLeft.className = "question-header-left";
+
       const badge = document.createElement("span");
       badge.className = "question-badge";
       badge.textContent = `Câu ${q.no}`;
+      headerLeft.appendChild(badge);
+
+      if (q.topic) {
+        const topicTag = document.createElement("span");
+        topicTag.className = "review-topic-tag";
+        topicTag.textContent = q.topic;
+        headerLeft.appendChild(topicTag);
+      }
+
+      if (flaggedMap[q.no]) {
+        const flagTag = document.createElement("span");
+        flagTag.className = "review-flag-tag";
+        flagTag.textContent = "🚩 Đã đánh dấu lúc làm";
+        headerLeft.appendChild(flagTag);
+      }
 
       const status = document.createElement("span");
       status.id = `review-status-${q.no}`;
       if (q.type === "mcq" || q.type === "short_answer") {
-        status.className = `review-status ${item.isCorrect ? "review-correct" : "review-wrong"}`;
-        status.textContent = item.isCorrect
-          ? `✅ Đúng (+${Utils.formatPoints(item.earned)} đ)`
-          : "❌ Chưa đúng (0 đ)";
+        if (item.isCorrect) {
+          status.className = "review-status review-correct";
+          status.textContent = `✅ Đúng (+${Utils.formatPoints(item.earned)} đ)`;
+        } else if (item.isUnanswered) {
+          status.className = "review-status review-unanswered";
+          status.textContent = "⚪ Chưa làm (0 đ)";
+        } else {
+          status.className = "review-status review-wrong";
+          status.textContent = "❌ Chưa đúng (0 đ)";
+        }
       } else if (q.type === "true_false") {
-        const fullCorrect = item.earned >= q.points;
-        status.className = `review-status ${fullCorrect ? "review-correct" : "review-wrong"}`;
-        status.textContent = `${fullCorrect ? "✅" : "📝"} Đạt ${Utils.formatPoints(item.earned)} / ${Utils.formatPoints(q.points)} đ`;
+        const fullCorrect = item.earned >= q.points - 1e-6;
+        if (fullCorrect) {
+          status.className = "review-status review-correct";
+          status.textContent = `✅ Đạt ${Utils.formatPoints(item.earned)} / ${Utils.formatPoints(q.points)} đ`;
+        } else if (item.isUnanswered) {
+          status.className = "review-status review-unanswered";
+          status.textContent = `⚪ Chưa làm (0 / ${Utils.formatPoints(q.points)} đ)`;
+        } else {
+          status.className = "review-status review-wrong";
+          status.textContent = `📝 Đạt ${Utils.formatPoints(item.earned)} / ${Utils.formatPoints(q.points)} đ`;
+        }
       } else {
         status.className = "review-status review-essay";
         status.textContent = `✍️ Tự luận (${Utils.formatPoints(q.points)} đ - Đang chấm...)`;
       }
 
-      header.appendChild(badge);
+      header.appendChild(headerLeft);
       header.appendChild(status);
       card.appendChild(header);
 
@@ -3250,10 +3462,221 @@ const UI = {
         card.appendChild(sol);
       }
 
-      reviewContainer.appendChild(card);
+      fragment.appendChild(card);
     });
 
+    if (useFragment) {
+      reviewContainer.appendChild(fragment);
+    }
+    this.applyReviewFilter("all");
     Utils.renderMath(reviewContainer);
+  },
+
+  buildMotivationalAdvice(graded) {
+    const bd = graded && graded.breakdown;
+    if (!bd || graded.autoMaxScore <= 0) {
+      return "Hãy xem kỹ hướng dẫn giải bên dưới để rút kinh nghiệm cho các bài sau nhé!";
+    }
+    const pct = Math.round((graded.autoScore / graded.autoMaxScore) * 100);
+    const buckets = bd.byTopic && bd.byTopic.length > 0 ? bd.byTopic : bd.byType;
+    const weakest = buckets
+      .filter((b) => b.pct < 80)
+      .sort((a, b) => a.pct - b.pct);
+
+    const focusHint =
+      weakest.length > 0
+        ? ` Bạn nên xem lại phần "${weakest[0].label}" (${weakest[0].pct}% số điểm).`
+        : "";
+
+    if (pct === 100) {
+      return "Xuất sắc! Bạn đã trả lời đúng 100% các câu chấm tự động. Tiếp tục giữ phong độ nhé!";
+    }
+    if (pct >= 80) {
+      return `Làm tốt lắm (${pct}% phần tự động)!${focusHint || " Hãy kiểm tra lại vài câu còn thiếu sót bên dưới nhé."}`;
+    }
+    if (pct >= 50) {
+      return `Bạn đã hoàn thành ${pct}% phần tự động.${focusHint} Hãy lọc "Cần ôn lại" hoặc bấm "Luyện lại câu chưa đúng" để củng cố ngay nhé!`;
+    }
+    return `Đừng nản nhé (${pct}% phần tự động)!${focusHint} Hãy đọc kỹ lời giải từng câu chưa đúng rồi luyện lại một lượt để nhớ chắc kiến thức.`;
+  },
+
+  renderResultBreakdown(exam, graded) {
+    const card = this.els["result-breakdown-card"];
+    const overviewEl = this.els["breakdown-overview"];
+    const adviceEl = this.els["breakdown-advice"];
+    const listEl = this.els["breakdown-list"];
+    const filtersEl = this.els["review-filters"];
+    const retryWrongBtn = this.els["btn-retry-wrong"];
+
+    if (!card || !overviewEl || !listEl || !filtersEl) return;
+    const bd = graded && graded.breakdown;
+    if (!bd) {
+      card.classList.add("hidden");
+      return;
+    }
+
+    card.classList.remove("hidden");
+    overviewEl.innerHTML = "";
+
+    const { counts } = bd;
+    const wrongOrBlankCount = (counts.wrong || 0) + (counts.unanswered || 0);
+    const needsWorkCount = wrongOrBlankCount + (counts.partial || 0);
+
+    const chips = [
+      { label: `✅ Đúng hết: ${counts.correct}`, cls: "breakdown-chip breakdown-chip-correct", show: counts.correct > 0 },
+      { label: `📝 Đúng một phần: ${counts.partial}`, cls: "breakdown-chip breakdown-chip-partial", show: counts.partial > 0 },
+      { label: `❌ Chưa đúng: ${counts.wrong}`, cls: "breakdown-chip breakdown-chip-wrong", show: counts.wrong > 0 },
+      { label: `⚪ Chưa làm: ${counts.unanswered}`, cls: "breakdown-chip", show: counts.unanswered > 0 },
+      { label: `✍️ Tự luận: ${counts.essay}`, cls: "breakdown-chip breakdown-chip-essay", show: counts.essay > 0 },
+    ];
+    chips
+      .filter((c) => c.show)
+      .forEach((c) => {
+        const span = document.createElement("span");
+        span.className = c.cls;
+        span.textContent = c.label;
+        overviewEl.appendChild(span);
+      });
+
+    if (adviceEl) {
+      adviceEl.textContent = this.buildMotivationalAdvice(graded);
+      adviceEl.classList.remove("hidden");
+    }
+
+    listEl.innerHTML = "";
+    const buckets = bd.byTopic && bd.byTopic.length > 0 ? bd.byTopic : bd.byType;
+    buckets.forEach((b) => {
+      const row = document.createElement("div");
+      row.className = "breakdown-row";
+
+      const top = document.createElement("div");
+      top.className = "breakdown-row-top";
+
+      const labelEl = document.createElement("span");
+      labelEl.className = "breakdown-row-label";
+      labelEl.textContent = b.label;
+
+      const metaEl = document.createElement("span");
+      metaEl.className = "breakdown-row-meta";
+      metaEl.textContent = `${b.correctCount}/${b.count} câu đúng hết • ${Utils.formatPoints(b.earned)}/${Utils.formatPoints(b.maxPoints)} đ (${b.pct}%)`;
+
+      top.appendChild(labelEl);
+      top.appendChild(metaEl);
+
+      const track = document.createElement("div");
+      track.className = "breakdown-bar-track";
+      const fill = document.createElement("div");
+      fill.className = `breakdown-bar-fill ${b.pct >= 80 ? "is-good" : b.pct >= 50 ? "is-mid" : "is-low"}`;
+      fill.style.width = `${Math.max(0, Math.min(100, b.pct))}%`;
+      track.appendChild(fill);
+
+      row.appendChild(top);
+      row.appendChild(track);
+      listEl.appendChild(row);
+    });
+
+    // Nút lọc khi xem lại bài
+    filtersEl.innerHTML = "";
+    const totalCount = graded.perQuestion.length;
+    const filterDefs = [
+      { key: "all", label: `Tất cả (${totalCount})`, show: true },
+      { key: "wrong", label: `Cần ôn lại (${needsWorkCount})`, show: needsWorkCount > 0 },
+      { key: "correct", label: `Đã đúng (${counts.correct})`, show: counts.correct > 0 },
+      { key: "essay", label: `Tự luận (${counts.essay})`, show: counts.essay > 0 },
+    ];
+    filterDefs
+      .filter((f) => f.show)
+      .forEach((f) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "review-filter-btn";
+        btn.dataset.filterKey = f.key;
+        btn.setAttribute("aria-pressed", String(f.key === "all"));
+        btn.textContent = f.label;
+        btn.addEventListener("click", () => this.applyReviewFilter(f.key));
+        filtersEl.appendChild(btn);
+      });
+
+    if (retryWrongBtn) {
+      if (needsWorkCount > 0 && exam && Array.isArray(exam.questions)) {
+        retryWrongBtn.textContent = `🔄 Luyện lại ${needsWorkCount} câu chưa đúng`;
+        retryWrongBtn.classList.remove("hidden");
+      } else {
+        retryWrongBtn.classList.add("hidden");
+      }
+    }
+  },
+
+  applyReviewFilter(filterKey) {
+    const key = filterKey || "all";
+    this.state.activeReviewFilter = key;
+
+    const filtersEl = this.els["review-filters"];
+    if (filtersEl) {
+      filtersEl.querySelectorAll(".review-filter-btn").forEach((btn) => {
+        const isActive = btn.dataset.filterKey === key;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-pressed", String(isActive));
+      });
+    }
+
+    const reviewContainer = this.els["review-container"];
+    if (!reviewContainer) return;
+    reviewContainer.querySelectorAll(".review-question-card").forEach((card) => {
+      const status = card.dataset.reviewStatus || "";
+      const needsWork = card.dataset.reviewNeedsWork === "1";
+      let visible = true;
+      if (key === "wrong") visible = needsWork;
+      else if (key === "correct") visible = status === "correct";
+      else if (key === "essay") visible = status === "essay";
+      card.classList.toggle("hidden", !visible);
+    });
+  },
+
+  startRetryWrongPractice() {
+    const sourceExam = this.state.lastReviewExam;
+    const graded = this.state.lastGradedResult;
+    if (!sourceExam || !graded || !Array.isArray(graded.perQuestion)) return;
+
+    const wrongQuestions = graded.perQuestion
+      .filter((item) => {
+        const q = item.question;
+        return q.type !== "essay" && item.earned < q.points - 1e-6;
+      })
+      .map((item) => item.question);
+
+    if (wrongQuestions.length === 0) return;
+
+    const totalPracticePoints = wrongQuestions.reduce(
+      (sum, q) => sum + Number(q.points || 0),
+      0,
+    );
+    const practiceExam = {
+      ...sourceExam,
+      disable_timer: true,
+      duration: 0,
+      total_points: Number(totalPracticePoints.toFixed(2)),
+      questions: wrongQuestions,
+    };
+
+    const gradeCfg =
+      this.state.selectedGradeConfig ||
+      (this.state.gradesConfig &&
+        Array.isArray(this.state.gradesConfig.grades) &&
+        this.state.gradesConfig.grades.find(
+          (g) => Number(g.grade) === Number(practiceExam.grade),
+        )) || { grade: practiceExam.grade, name: `Lớp ${practiceExam.grade}` };
+
+    this.startExamSession(
+      practiceExam,
+      gradeCfg,
+      this.state.studentName || "Học sinh",
+      Date.now(),
+      {},
+      false,
+      [],
+      { isPracticeMode: true },
+    );
   },
 
   applyAiGradingResult(aiGrading, payload) {
@@ -3662,15 +4085,24 @@ const UI = {
       exam.grade = Number(exam.grade || savedReview.grade || historyItem.grade || 5);
 
       const graded = Grader.grade(exam, savedReview.answers || {});
+      const flaggedSnapshot = {};
+      if (Array.isArray(savedReview.flaggedNos)) {
+        savedReview.flaggedNos.forEach((no) => {
+          flaggedSnapshot[Number(no)] = true;
+        });
+      }
       this.state.studentName = savedReview.studentName || historyItem.studentName || "";
       this.state.lastGradedResult = graded;
       this.state.lastSubmittedPayload = null;
+      this.state.lastReviewExam = exam;
+      this.state.lastFlaggedSnapshot = flaggedSnapshot;
 
       this.renderResultScreen(
         exam,
         graded,
         savedReview.durationUsedMin || historyItem.durationUsedMin || 0,
         Boolean(savedReview.isAutoSubmit),
+        { flaggedSnapshot },
       );
 
       if (savedReview.aiGrading && savedReview.aiGrading.status === "ok") {
@@ -3724,6 +4156,81 @@ const UI = {
     }
   },
 
+  computeHistoryStats(logs) {
+    if (!Array.isArray(logs) || logs.length === 0) return null;
+    const ratios = logs
+      .map((item) => {
+        if (item.aiStatus === "ok" && Number(item.aiTotalMaxScore) > 0) {
+          return (Number(item.aiTotalScore) || 0) / Number(item.aiTotalMaxScore);
+        }
+        if (Number(item.autoMaxScore) > 0) {
+          return (Number(item.autoScore) || 0) / Number(item.autoMaxScore);
+        }
+        return null;
+      })
+      .filter((r) => r !== null && Number.isFinite(r));
+
+    const avgPct =
+      ratios.length > 0
+        ? Math.round((ratios.reduce((s, r) => s + r, 0) / ratios.length) * 100)
+        : null;
+    const bestPct =
+      ratios.length > 0 ? Math.round(Math.max(...ratios) * 100) : null;
+
+    let trendText = "Mới làm 1 bài";
+    if (ratios.length >= 2) {
+      const latestPct = Math.round(ratios[0] * 100);
+      const prevAvgPct = Math.round(
+        (ratios.slice(1).reduce((s, r) => s + r, 0) / (ratios.length - 1)) * 100,
+      );
+      const diff = latestPct - prevAvgPct;
+      if (diff >= 5) trendText = `📈 Tiến bộ +${diff}%`;
+      else if (diff <= -5) trendText = `💡 Giảm ${Math.abs(diff)}%`;
+      else trendText = "➡️ Ổn định";
+    }
+
+    return {
+      attempts: logs.length,
+      avgPct,
+      bestPct,
+      trendText,
+    };
+  },
+
+  renderHistoryStats(logs) {
+    const summaryEl = this.els["history-stats-summary"];
+    if (!summaryEl) return;
+
+    const stats = this.computeHistoryStats(logs);
+    if (!stats) {
+      summaryEl.innerHTML = "";
+      summaryEl.classList.add("hidden");
+      return;
+    }
+
+    summaryEl.classList.remove("hidden");
+    summaryEl.innerHTML = "";
+    const pills = [
+      { label: "Số lượt làm", value: `${stats.attempts} bài` },
+      { label: "Trung bình đạt", value: stats.avgPct !== null ? `${stats.avgPct}%` : "—" },
+      { label: "Cao nhất", value: stats.bestPct !== null ? `${stats.bestPct}%` : "—" },
+      { label: "Xu hướng", value: stats.trendText },
+    ];
+    pills.forEach((p) => {
+      const card = document.createElement("div");
+      card.className = "history-stat-pill";
+      const lbl = document.createElement("span");
+      lbl.className = "history-stat-label";
+      lbl.textContent = p.label;
+      const val = document.createElement("span");
+      val.className = "history-stat-value";
+      val.textContent = p.value;
+      card.appendChild(lbl);
+      card.appendChild(val);
+      summaryEl.appendChild(card);
+    });
+  },
+
   renderHistorySection() {
     const listEl = this.els["history-list"];
     const emptyEl = this.els["history-empty"];
@@ -3740,6 +4247,8 @@ const UI = {
     if (clearBtn) {
       clearBtn.classList.toggle("hidden", allLogs.length === 0);
     }
+
+    this.renderHistoryStats(logs);
 
     listEl.innerHTML = "";
     if (logs.length === 0) {
@@ -3855,6 +4364,7 @@ const UI = {
     Timer.stop();
     this.state.isExamActive = false;
     this.state.isSubmitting = false;
+    this.state.isPracticeMode = false;
     if (!options.skipHashUpdate) {
       this.setRouteHash("home", false);
     }

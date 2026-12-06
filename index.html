@@ -216,6 +216,11 @@
               </button>
             </div>
           </div>
+          <div
+            id="history-stats-summary"
+            class="history-stats-summary hidden"
+            aria-live="polite"
+          ></div>
           <div id="history-empty" class="status-box">
             Chưa có lịch sử làm bài nào trên thiết bị này.
           </div>
@@ -278,6 +283,14 @@
         >
           Bài làm trước đó đã được khôi phục. Lưu ý: ảnh bài tự luận không lưu
           trên máy, nếu bạn đã chụp trước đó hãy chụp lại nhé!
+        </div>
+        <div
+          id="practice-mode-notice"
+          class="alert alert-practice hidden"
+          role="status"
+        >
+          🎯 Chế độ tự luyện câu chưa đúng: kết quả chỉ chấm tại chỗ để bạn rèn
+          thêm, không gửi lên bảng điểm của giáo viên.
         </div>
 
         <div id="questions-container" class="questions-container"></div>
@@ -349,12 +362,40 @@
             </button>
             <button
               type="button"
+              id="btn-retry-wrong"
+              class="btn btn-warning hidden"
+            >
+              🔄 Luyện lại câu chưa đúng
+            </button>
+            <button
+              type="button"
               id="btn-scroll-review"
               class="btn btn-outline"
             >
               Xem lại bài &amp; Lời giải
             </button>
           </div>
+        </div>
+
+        <div
+          id="result-breakdown-card"
+          class="card result-breakdown-card hidden"
+          aria-labelledby="breakdown-heading"
+        >
+          <div class="card-header-row">
+            <h3 id="breakdown-heading" class="card-title">
+              Phân tích kết quả &amp; Gợi ý ôn tập
+            </h3>
+          </div>
+          <div id="breakdown-overview" class="breakdown-overview"></div>
+          <p id="breakdown-advice" class="breakdown-advice hidden"></p>
+          <div id="breakdown-list" class="breakdown-list"></div>
+          <div
+            id="review-filters"
+            class="review-filters"
+            role="group"
+            aria-label="Lọc danh sách câu hỏi khi xem lại"
+          ></div>
         </div>
 
         <div id="review-container" class="review-container"></div>

@@ -1524,8 +1524,215 @@ body.modal-open {
   white-space: pre-line;
 }
 
+/* === GIAI ĐOẠN 4: PHẢN HỒI HỌC TẬP === */
+.history-stats-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.history-stat-pill {
+  background: var(--bg-soft);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.history-stat-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.history-stat-value {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.alert-practice {
+  background: var(--warning-soft);
+  border: 1px solid #f59e0b;
+  color: #78350f;
+}
+
+.result-breakdown-card {
+  margin-top: 14px;
+}
+
+.breakdown-overview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.breakdown-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: #f1f5f9;
+  color: var(--text-main);
+}
+
+.breakdown-chip-correct {
+  background: var(--success-soft);
+  color: var(--success-text);
+}
+
+.breakdown-chip-partial {
+  background: var(--warning-soft);
+  color: #78350f;
+}
+
+.breakdown-chip-wrong {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.breakdown-chip-essay {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.breakdown-advice {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-soft);
+  border-left: 4px solid var(--primary);
+  font-size: 0.92rem;
+  color: var(--text-main);
+}
+
+.breakdown-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.breakdown-row {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  background: #ffffff;
+}
+
+.breakdown-row-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+}
+
+.breakdown-row-label {
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.breakdown-row-meta {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.breakdown-bar-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.breakdown-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--primary);
+  transition: width 0.25s ease;
+}
+
+.breakdown-bar-fill.is-good {
+  background: var(--success);
+}
+
+.breakdown-bar-fill.is-mid {
+  background: #d97706;
+}
+
+.breakdown-bar-fill.is-low {
+  background: var(--danger);
+}
+
+.review-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.review-filter-btn {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: #ffffff;
+  color: var(--text-main);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.review-filter-btn:hover {
+  background: var(--bg-soft);
+}
+
+.review-filter-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.review-unanswered {
+  background: #f1f5f9;
+  color: var(--text-muted);
+}
+
+.review-flag-tag,
+.review-topic-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.review-flag-tag {
+  background: var(--warning-soft);
+  color: #78350f;
+}
+
+.review-topic-tag {
+  background: var(--bg-soft);
+  color: var(--text-muted);
+}
+
 /* === RESPONSIVE TABLET & DESKTOP === */
 @media (min-width: 600px) {
+  .history-stats-summary {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
   .submit-footer {
     grid-template-columns: 1fr 2fr;
   }
@@ -1543,7 +1750,7 @@ body.modal-open {
   }
 
   .result-actions {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
   }
 
   .exam-grid {
