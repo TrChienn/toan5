@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" width="240" height="200" role="img" aria-label="Hình vuông cạnh 5 cm có tô đậm một phần tư hình tròn bán kính 5 cm">
+  <rect width="240" height="200" fill="#ffffff" rx="8"/>
+  <!-- Hình vuông cạnh 130px: x từ 40 đến 170, y từ 35 đến 165 -->
+  <rect x="40" y="35" width="130" height="130" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
+  <!-- Tô đậm 1/4 hình tròn tâm góc trên bên trái (40,35), bán kính 130 -->
+  <path d="M 40 35 L 170 35 A 130 130 0 0 1 40 165 Z" fill="#94a3b8" stroke="#0f172a" stroke-width="2"/>
+  <rect x="40" y="35" width="130" height="130" fill="none" stroke="#0f172a" stroke-width="2.2"/>
+  <!-- Nhãn cạnh 5 cm -->
+  <text x="182" y="105" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0f766e">5 cm</text>
+</svg>

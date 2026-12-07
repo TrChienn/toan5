@@ -1,0 +1,200 @@
+{
+  "id": "lop5-de-3",
+  "grade": 5,
+  "title": "Phiếu ôn tập cuối học kì I – Toán 5 (Số 3 – Đoàn Thị Điểm)",
+  "duration": 40,
+  "total_points": 10,
+  "questions": [
+    {
+      "no": 1,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Chữ số $6$ trong số thập phân $36{,}289$ thuộc hàng nào?",
+      "options": {
+        "A": "Hàng đơn vị",
+        "B": "Hàng phần mười",
+        "C": "Hàng phần trăm",
+        "D": "Hàng phần nghìn"
+      },
+      "answer": "A",
+      "explanation": "Trong số $36{,}289$, phần nguyên gồm chữ số $3$ ở hàng chục và chữ số $6$ ở hàng đơn vị."
+    },
+    {
+      "no": 2,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Số thập phân gồm $7$ đơn vị, $4$ phần trăm là:",
+      "options": {
+        "A": "$70{,}04$",
+        "B": "$70{,}400$",
+        "C": "$7{,}04$",
+        "D": "$7{,}400$"
+      },
+      "answer": "C",
+      "explanation": "Số thập phân gồm $7$ đơn vị, $0$ phần mười, $4$ phần trăm được viết là $7{,}04$."
+    },
+    {
+      "no": 3,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Trong các số thập phân dưới đây, số thập phân bé nhất là:",
+      "options": {
+        "A": "$4{,}59$",
+        "B": "$4{,}95$",
+        "C": "$4{,}54$",
+        "D": "$4{,}359$"
+      },
+      "answer": "D",
+      "explanation": "Các số đều có phần nguyên là $4$. So sánh hàng phần mười: $3 < 5 < 9$, nên số thập phân bé nhất là $4{,}359$."
+    },
+    {
+      "no": 4,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Làm tròn số thập phân $14{,}567$ đến hàng phần trăm được số:",
+      "options": {
+        "A": "$14{,}6$",
+        "B": "$14{,}66$",
+        "C": "$14{,}57$",
+        "D": "$15$"
+      },
+      "answer": "C",
+      "explanation": "Chữ số hàng phần trăm là $6$, chữ số đứng ngay sau nó (hàng phần nghìn) là $7 \\ge 5$ nên ta làm tròn lên thành $14{,}57$."
+    },
+    {
+      "no": 5,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Hỗn số chỉ số phần đã tô đậm trong hình vẽ dưới đây là:",
+      "image": "assets/lop-5/de-3-cau-5.svg",
+      "image_alt": "Hai hình tròn chia 8 phần bằng nhau, tô đậm toàn bộ hình tròn thứ nhất và 3 phần của hình tròn thứ hai",
+      "options": {
+        "A": "$\\dfrac{11}{8}$",
+        "B": "$\\dfrac{17}{8}$",
+        "C": "$2\\dfrac{1}{8}$",
+        "D": "$1\\dfrac{3}{8}$"
+      },
+      "answer": "D",
+      "explanation": "Hình tròn thứ nhất được tô đậm cả $8$ phần ($1$ đơn vị). Hình tròn thứ hai chia thành $8$ phần bằng nhau và tô đậm $3$ phần ($\\dfrac{3}{8}$). Vậy hỗn số chỉ số phần đã tô đậm là $1\\dfrac{3}{8}$."
+    },
+    {
+      "no": 6,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Chu vi của hình tròn có diện tích $12{,}56\\text{ cm}^2$ là:",
+      "options": {
+        "A": "$6{,}28\\text{ cm}$",
+        "B": "$12{,}56\\text{ cm}$",
+        "C": "$4{,}71\\text{ cm}$",
+        "D": "$9{,}42\\text{ cm}$"
+      },
+      "answer": "B",
+      "explanation": "Ta có $r \\times r = 12{,}56 : 3{,}14 = 4$, suy ra bán kính $r = 2\\text{ cm}$. Chu vi hình tròn là $C = 2 \\times 2 \\times 3{,}14 = 12{,}56\\text{ (cm)}$."
+    },
+    {
+      "no": 7,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Diện tích của hình vẽ bên là:",
+      "image": "assets/lop-5/de-3-cau-7.svg",
+      "image_alt": "Hình ghép gồm hình thang đáy bé 5 cm, chiều cao 2,5 cm và hình bình hành đáy 6 cm, chiều cao 3,2 cm",
+      "options": {
+        "A": "$34{,}65\\text{ cm}^2$",
+        "B": "$25{,}15\\text{ cm}^2$",
+        "C": "$32{,}15\\text{ cm}^2$",
+        "D": "$32{,}95\\text{ cm}^2$"
+      },
+      "answer": "D",
+      "explanation": "Hình vẽ gồm một hình thang ở trên (đáy bé $5\\text{ cm}$, đáy lớn $6\\text{ cm}$, chiều cao $2{,}5\\text{ cm}$) và một hình bình hành ở dưới (đáy $6\\text{ cm}$, chiều cao $3{,}2\\text{ cm}$).<br>• Diện tích hình thang: $\\dfrac{(5 + 6) \\times 2{,}5}{2} = 13{,}75\\text{ (cm}^2)$.<br>• Diện tích hình bình hành: $6 \\times 3{,}2 = 19{,}2\\text{ (cm}^2)$.<br>• Tổng diện tích hình vẽ: $13{,}75 + 19{,}2 = 32{,}95\\text{ (cm}^2)$."
+    },
+    {
+      "no": 8,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "“Nếu gấp bán kính của một hình tròn lên $3$ lần thì diện tích của hình tròn đó tăng lên ............... lần”. Số thích hợp điền vào chỗ chấm là:",
+      "options": {
+        "A": "$1$",
+        "B": "$3$",
+        "C": "$6$",
+        "D": "$9$"
+      },
+      "answer": "D",
+      "explanation": "Diện tích hình tròn là $S = r \\times r \\times 3{,}14$. Khi gấp bán kính lên $3$ lần thì diện tích mới là $(3r) \\times (3r) \\times 3{,}14 = 9 \\times (r \\times r \\times 3{,}14)$, tức là tăng lên $9$ lần."
+    },
+    {
+      "no": 9,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Diện tích phần không được tô đậm trong hình vẽ bên là:",
+      "image": "assets/lop-5/de-3-cau-9.svg",
+      "image_alt": "Hình vuông cạnh 5 cm có tô đậm một phần tư hình tròn bán kính 5 cm",
+      "options": {
+        "A": "$25\\text{ cm}^2$",
+        "B": "$78{,}5\\text{ cm}^2$",
+        "C": "$5{,}375\\text{ cm}^2$",
+        "D": "$19{,}625\\text{ cm}^2$"
+      },
+      "answer": "C",
+      "explanation": "• Diện tích hình vuông cạnh $5\\text{ cm}$ là: $5 \\times 5 = 25\\text{ (cm}^2)$.<br>• Phần tô đậm là $\\dfrac{1}{4}$ hình tròn bán kính $5\\text{ cm}$, có diện tích: $\\dfrac{5 \\times 5 \\times 3{,}14}{4} = 19{,}625\\text{ (cm}^2)$.<br>• Diện tích phần không được tô đậm là: $25 - 19{,}625 = 5{,}375\\text{ (cm}^2)$."
+    },
+    {
+      "no": 10,
+      "type": "short_answer",
+      "points": 0.5,
+      "question": "Cho các thẻ số: <code>[ 3 ]</code> <code>[ 1 ]</code> <code>[ 5 ]</code> <code>[ 0 ]</code> <code>[ , ]</code><br>a) Có thể lập được ............... số thập phân bé hơn $1$ và có $3$ chữ số ở phần thập phân.<br>b) Các số đó là: ........................................................................................",
+      "unit": "số",
+      "hint": "Chỉ nhập số lượng số lập được ở câu a (ví dụ: 6). Hãy liệt kê các số ở câu b ra nháp để đối chiếu đáp án.",
+      "placeholder": "Nhập số lượng (ví dụ: 6)",
+      "answer": "6",
+      "accepted_answers": [
+        "6",
+        "6 số"
+      ],
+      "explanation": "Vì số thập phân bé hơn $1$ và có $3$ chữ số ở phần thập phân nên chữ số hàng đơn vị phải là $0$. Ba chữ số $1, 3, 5$ có $3 \\times 2 \\times 1 = 6$ cách sắp xếp vào 3 hàng phần thập phân.<br>a) Lập được $6$ số.<br>b) Các số đó là: $0{,}135$; $0{,}153$; $0{,}315$; $0{,}351$; $0{,}513$; $0{,}531$."
+    },
+    {
+      "no": 11,
+      "type": "essay",
+      "points": 1.0,
+      "question": "<b>[Phần II – Bài 1 (1,0 điểm)]</b> Đặt tính rồi tính:<br>a) $26{,}034 + 24{,}6$<br>b) $32{,}056 - 26{,}9$<br>c) $23{,}56 \\times 2{,}1$<br>d) $17{,}36 : 3{,}1$",
+      "final_answer_hint": "Đặt tính thẳng hàng vào vở rồi chụp ảnh bài làm (có thể gõ thêm kết quả 4 ý a, b, c, d).",
+      "solution": "<b>Kết quả đặt tính rồi tính:</b><br>a) $26{,}034 + 24{,}6 = 50{,}634$<br>b) $32{,}056 - 26{,}9 = 5{,}156$<br>c) $23{,}56 \\times 2{,}1 = 49{,}476$<br>d) $17{,}36 : 3{,}1 = 173{,}6 : 31 = 5{,}6$"
+    },
+    {
+      "no": 12,
+      "type": "essay",
+      "points": 1.0,
+      "question": "<b>[Phần II – Bài 2 (1,0 điểm)]</b> Hãy nối các số đo đại lượng có giá trị bằng nhau:",
+      "image": "assets/lop-5/de-3-bai-2.svg",
+      "image_alt": "Hai hàng thẻ số đo đại lượng cần nối: 4 m 6 dm, 4 m 6 mm, 4,06 hm, 4,6 km và 4 hm 6 m, 4,6 m, 4,006 m, 4 600 m",
+      "final_answer_hint": "Viết các cặp số đo bằng nhau vào vở hoặc gõ theo mẫu: 4 m 6 dm = 4,6 m; ...",
+      "solution": "<b>Các cặp số đo có giá trị bằng nhau:</b><br>• $4\\text{ m } 6\\text{ dm} = 4{,}6\\text{ m}$<br>• $4\\text{ m } 6\\text{ mm} = 4{,}006\\text{ m}$<br>• $4{,}06\\text{ hm} = 4\\text{ hm } 6\\text{ m}$<br>• $4{,}6\\text{ km} = 4\\,600\\text{ m}$"
+    },
+    {
+      "no": 13,
+      "type": "essay",
+      "points": 1.0,
+      "question": "<b>[Phần II – Bài 3 (1,0 điểm)]</b> Điền dấu $&gt;$; $&lt;$; $=$ thích hợp vào chỗ chấm:<br>a) $69{,}75 \\dots\\dots\\dots 69{,}57$<br>b) $205{,}106 \\dots\\dots\\dots 205{,}16$<br>c) $28{,}999 \\dots\\dots\\dots 29{,}001$<br>d) $156{,}300 \\dots\\dots\\dots 156{,}3$",
+      "final_answer_hint": "Ghi đầy đủ 4 ý a, b, c, d vào vở hoặc nhập dấu >, <, = theo thứ tự.",
+      "solution": "<b>Kết quả:</b><br>a) $69{,}75 > 69{,}57$<br>b) $205{,}106 < 205{,}16$<br>c) $28{,}999 < 29{,}001$<br>d) $156{,}300 = 156{,}3$"
+    },
+    {
+      "no": 14,
+      "type": "essay",
+      "points": 1.5,
+      "question": "<b>[Phần II – Bài 4 (1,5 điểm)]</b> Thửa ruộng của bác Ba dạng hình thang vuông có chiều cao $13\\text{ m}$, đáy bé $24\\text{ m}$ và đáy lớn bằng $\\dfrac{4}{3}$ đáy bé. Bác Ba đã dành phần đất hình tam giác $BHC$ (như hình vẽ, biết $HC = 10\\text{ m}$) để hiến đất mở rộng đường. Hỏi:<br>a) Bác Ba hiến bao nhiêu mét vuông đất để mở rộng đường?<br>b) Phần đất còn lại bác Ba trồng ngô, cứ $100\\text{ m}^2$ thu được $80\\text{ kg}$ ngô. Hỏi trên thửa ruộng đó bác Ba thu được bao nhiêu tạ ngô?",
+      "image": "assets/lop-5/de-3-bai-4.svg",
+      "image_alt": "Thửa ruộng hình thang vuông ABCD có AD = 13 m, AB = 24 m, HC = 10 m",
+      "final_answer_hint": "Trình bày đầy đủ lời giải hai câu a, b kèm đơn vị và chụp ảnh bài làm trong vở.",
+      "solution": "<b>Bài giải:</b><br><b>a)</b> Tam giác $BHC$ có đáy $HC = 10\\text{ m}$ và chiều cao hạ từ $B$ bằng chiều cao hình thang $AD = 13\\text{ m}$.<br>Diện tích đất bác Ba hiến để mở rộng đường là:<br>$$\\frac{10 \\times 13}{2} = 65\\text{ (m}^2)$$<br><b>b)</b> Đáy lớn $DC$ của thửa ruộng hình thang là:<br>$$24 \\times \\frac{4}{3} = 32\\text{ (m)}$$<br>Diện tích cả thửa ruộng hình thang $ABCD$ là:<br>$$\\frac{(24 + 32) \\times 13}{2} = 364\\text{ (m}^2)$$<br>Diện tích phần đất còn lại trồng ngô là:<br>$$364 - 65 = 299\\text{ (m}^2)$$<br>Số ki-lô-gam ngô bác Ba thu được là:<br>$$299 : 100 \\times 80 = 239{,}2\\text{ (kg)}$$<br>Đổi: $239{,}2\\text{ kg} = 2{,}392\\text{ tạ}$.<br><b>Đáp số:</b> a) $65\\text{ m}^2$; b) $2{,}392\\text{ tạ ngô}$."
+    },
+    {
+      "no": 15,
+      "type": "essay",
+      "points": 0.5,
+      "question": "<b>[Phần II – Bài 5 (0,5 điểm)]</b> Tính nhẩm rồi hoàn thành bảng sau:<table><thead><tr><th>$m$</th><th>$m : 0{,}01$</th><th>$m \\times 100$</th></tr></thead><tbody><tr><td>$2{,}56$</td><td>……………</td><td>……………</td></tr></tbody></table>",
+      "final_answer_hint": "Kẻ bảng vào vở, điền kết quả rồi chụp ảnh bài làm (hoặc nhập hai kết quả vào ô trả lời).",
+      "solution": "<b>Kết quả tính nhẩm:</b><br>• $2{,}56 : 0{,}01 = 256$<br>• $2{,}56 \\times 100 = 256$<br><i>(Nhận xét: Chia một số thập phân cho $0{,}01$ cũng chính là nhân số đó với $100$.)</i>"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 150" width="340" height="150" role="img" aria-label="Hai hình tròn chia 8 phần bằng nhau, tô đậm 1 hình tròn và 3 phần của hình tròn thứ hai">
+  <rect width="340" height="150" fill="#ffffff" rx="8"/>
+  <!-- Hình tròn 1: tô đậm cả 8 phần -->
+  <g transform="translate(95,75)">
+    <circle cx="0" cy="0" r="52" fill="#94a3b8" stroke="#0f172a" stroke-width="2"/>
+    <line x1="-52" y1="0" x2="52" y2="0" stroke="#0f172a" stroke-width="1.8"/>
+    <line x1="0" y1="-52" x2="0" y2="52" stroke="#0f172a" stroke-width="1.8"/>
+    <line x1="-36.77" y1="-36.77" x2="36.77" y2="36.77" stroke="#0f172a" stroke-width="1.8"/>
+    <line x1="-36.77" y1="36.77" x2="36.77" y2="-36.77" stroke="#0f172a" stroke-width="1.8"/>
+  </g>
+  <!-- Hình tròn 2: tô đậm 3 phần (0° đến 135° ngược chiều kim đồng hồ) -->
+  <g transform="translate(245,75)">
+    <circle cx="0" cy="0" r="52" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+    <path d="M 0 0 L 52 0 A 52 52 0 0 0 -36.77 -36.77 Z" fill="#94a3b8"/>
+    <circle cx="0" cy="0" r="52" fill="none" stroke="#0f172a" stroke-width="2"/>
+    <line x1="-52" y1="0" x2="52" y2="0" stroke="#0f172a" stroke-width="1.8"/>
+    <line x1="0" y1="-52" x2="0" y2="52" stroke="#0f172a" stroke-width="1.8"/>
+    <line x1="-36.77" y1="-36.77" x2="36.77" y2="36.77" stroke="#0f172a" stroke-width="1.8"/>
+    <line x1="-36.77" y1="36.77" x2="36.77" y2="-36.77" stroke="#0f172a" stroke-width="1.8"/>
+  </g>
+</svg>

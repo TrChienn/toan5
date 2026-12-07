@@ -1,6 +1,15 @@
 {
   "exams": [
     {
+      "id": "lop5-de-3",
+      "title": "Phiếu ôn tập cuối học kì I – Toán 5 (Số 3 – Đoàn Thị Điểm)",
+      "date": "2026-12-07",
+      "duration": 40,
+      "term": "Học kỳ 1",
+      "topic": "Số thập phân, Đơn vị đo & Hình học",
+      "file": "data/lop-5/de-3.json"
+    },
+    {
       "id": "lop5-de-2",
       "title": "Đề ôn tập Toán 5 – Phép chia số thập phân & Đơn vị đo lường",
       "date": "2026-12-05",
