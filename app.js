@@ -1570,7 +1570,7 @@ const UI = {
       "btn-reload-exams",
       "exam-filters",
       "exam-search-input",
-      "exam-topic-chips",
+      "exam-topic-select",
       "exam-list-status",
       "exam-list",
       "btn-start-exam",
@@ -1646,6 +1646,13 @@ const UI = {
     this.els["exam-search-input"].addEventListener("input", () =>
       this.applyExamFilters(),
     );
+    if (this.els["exam-topic-select"]) {
+      this.els["exam-topic-select"].addEventListener("change", () => {
+        this.state.activeTopicFilter =
+          this.els["exam-topic-select"].value || "all";
+        this.applyExamFilters();
+      });
+    }
     this.els["btn-reload-exams"].addEventListener("click", () => {
       if (this.state.selectedGradeConfig) {
         this.loadExamsForGrade(this.state.selectedGradeConfig, true);
@@ -2168,7 +2175,7 @@ const UI = {
       if (exams.length === 0 && configuredTopics.length === 0) {
         this.state.filteredExams = [];
         filtersEl.classList.add("hidden");
-        this.renderTopicFilterChips([], gradeCfg, []);
+        this.renderTopicFilterSelect([], gradeCfg, []);
         statusEl.className = "status-box status-empty-friendly";
         statusEl.textContent =
           gradeCfg.grade === "dai-hoc"
@@ -2179,13 +2186,13 @@ const UI = {
         return;
       }
 
-      this.renderTopicFilterChips(exams, gradeCfg, configuredTopics);
+      this.renderTopicFilterSelect(exams, gradeCfg, configuredTopics);
       filtersEl.classList.remove("hidden");
       this.applyExamFilters();
     } catch (err) {
       listEl.innerHTML = "";
       filtersEl.classList.add("hidden");
-      this.renderTopicFilterChips([], gradeCfg, []);
+      this.renderTopicFilterSelect([], gradeCfg, []);
       statusEl.className = "status-box error";
       statusEl.innerHTML = "";
       const msg = document.createElement("span");
@@ -2203,9 +2210,9 @@ const UI = {
     }
   },
 
-  renderTopicFilterChips(exams, gradeCfg, configuredTopics = []) {
-    const chipsEl = this.els["exam-topic-chips"];
-    if (!chipsEl) return;
+  renderTopicFilterSelect(exams, gradeCfg, configuredTopics = []) {
+    const selectEl = this.els["exam-topic-select"];
+    if (!selectEl) return;
 
     const topics = [];
     const seen = new Set();
@@ -2227,9 +2234,9 @@ const UI = {
     const isUni = gradeCfg && gradeCfg.grade === "dai-hoc";
     const shouldShow = topics.length > 1 || (isUni && topics.length >= 1);
 
-    chipsEl.innerHTML = "";
+    selectEl.innerHTML = "";
     if (!shouldShow) {
-      chipsEl.classList.add("hidden");
+      selectEl.classList.add("hidden");
       this.state.activeTopicFilter = "all";
       return;
     }
@@ -2241,31 +2248,20 @@ const UI = {
       this.state.activeTopicFilter = "all";
     }
 
-    chipsEl.classList.remove("hidden");
-    const chipItems = [{ value: "all", label: "Tất cả" }].concat(
-      topics.map((t) => ({ value: t, label: t })),
-    );
+    const allOpt = document.createElement("option");
+    allOpt.value = "all";
+    allOpt.textContent = "Tất cả môn học / chủ đề";
+    selectEl.appendChild(allOpt);
 
-    chipItems.forEach((item) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      const isActive = this.state.activeTopicFilter === item.value;
-      btn.className = `exam-topic-chip${isActive ? " active" : ""}`;
-      btn.setAttribute("role", "tab");
-      btn.setAttribute("aria-selected", String(isActive));
-      btn.dataset.topic = item.value;
-      btn.textContent = item.label;
-      btn.addEventListener("click", () => {
-        this.state.activeTopicFilter = item.value;
-        chipsEl.querySelectorAll(".exam-topic-chip").forEach((el) => {
-          const active = el.dataset.topic === item.value;
-          el.classList.toggle("active", active);
-          el.setAttribute("aria-selected", String(active));
-        });
-        this.applyExamFilters();
-      });
-      chipsEl.appendChild(btn);
+    topics.forEach((topic) => {
+      const opt = document.createElement("option");
+      opt.value = topic;
+      opt.textContent = topic;
+      selectEl.appendChild(opt);
     });
+
+    selectEl.value = this.state.activeTopicFilter || "all";
+    selectEl.classList.remove("hidden");
   },
 
   applyExamFilters() {
