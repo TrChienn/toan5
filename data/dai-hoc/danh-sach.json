@@ -14,6 +14,14 @@
       "duration": 60,
       "topic": "Đánh giá trong giáo dục",
       "file": "danh-gia-trong-giao-duc/de-1.json"
+    },
+    {
+      "id": "dh-dgtgd-de-2",
+      "title": "Đề 2: Đánh giá trong giáo dục",
+      "date": "2026-12-08",
+      "duration": 60,
+      "topic": "Đánh giá trong giáo dục",
+      "file": "danh-gia-trong-giao-duc/de-2.json"
     }
   ]
 }
