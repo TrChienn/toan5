@@ -97,6 +97,23 @@ body[data-level="thpt"] {
   --owl-belly: #eef2ff;
 }
 
+body[data-level="dai-hoc"] {
+  --bg-page: #f8f7ff;
+  --header-from: #581c87;
+  --header-to: #1e1b4b;
+  --primary: #6d28d9;
+  --primary-hover: #5b21b6;
+  --primary-soft: #ede9fe;
+  --primary-lip: #4c1d95;
+  --primary-ring: rgba(109, 40, 217, 0.22);
+  --bg-soft: #f5f3ff;
+  --bubble-border: #c4b5fd;
+  --page-dot: rgba(109, 40, 217, 0.05);
+  --owl-body: #8b5cf6;
+  --owl-dark: #4c1d95;
+  --owl-belly: #f5f3ff;
+}
+
 *,
 *::before,
 *::after {

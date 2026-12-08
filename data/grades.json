@@ -14,6 +14,11 @@
       "id": "thpt",
       "name": "THPT",
       "shortLabel": "THPT (Lớp 10–12)"
+    },
+    {
+      "id": "dai-hoc",
+      "name": "Đại học",
+      "shortLabel": "Đại học (Toán cao cấp & Đại cương)"
     }
   ],
   "grades": [
@@ -124,6 +129,15 @@
       "enabled": true,
       "examListPath": "data/lop-12/danh-sach.json",
       "studentsPath": "data/lop-12/hoc-sinh.json"
+    },
+    {
+      "grade": "dai-hoc",
+      "level": "dai-hoc",
+      "name": "Đại học",
+      "subtitle": "Giải tích, Đại số tuyến tính & Xác suất",
+      "enabled": true,
+      "examListPath": "data/dai-hoc/danh-sach.json",
+      "studentsPath": "data/dai-hoc/hoc-sinh.json"
     }
   ]
 }

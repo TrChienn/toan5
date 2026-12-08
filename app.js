@@ -302,8 +302,10 @@ const Storage = {
 
   getLastGrade() {
     try {
-      const val = Number(localStorage.getItem(this.KEY_LAST_GRADE));
-      return Number.isInteger(val) && val >= 1 && val <= 12 ? val : null;
+      const raw = localStorage.getItem(this.KEY_LAST_GRADE);
+      if (!raw) return null;
+      const trimmed = String(raw).trim();
+      return trimmed || null;
     } catch {
       return null;
     }
@@ -1913,12 +1915,16 @@ const UI = {
 
       // Ưu tiên ?lop=X trên URL -> lớp gần nhất trong localStorage -> lớp đầu tiên đang bật
       const urlParams = new URLSearchParams(window.location.search);
-      const urlGradeNum = Number(urlParams.get("lop"));
-      const lastGradeNum = Storage.getLastGrade();
+      const urlGradeParam = (urlParams.get("lop") || "").trim();
+      const lastGradeParam = Storage.getLastGrade();
 
       const targetGrade =
-        enabledGrades.find((g) => g.grade === urlGradeNum) ||
-        enabledGrades.find((g) => g.grade === lastGradeNum) ||
+        (urlGradeParam &&
+          enabledGrades.find((g) => String(g.grade) === urlGradeParam)) ||
+        (lastGradeParam &&
+          enabledGrades.find(
+            (g) => String(g.grade) === String(lastGradeParam),
+          )) ||
         enabledGrades[0];
 
       this.state.activeLevelId = targetGrade.level;
@@ -1932,6 +1938,22 @@ const UI = {
       box.textContent = err.message || "Không tải được cấu hình khối lớp.";
       this.els["grade-grid"].appendChild(box);
     }
+  },
+
+  getGradeLabel(grade) {
+    if (
+      this.state.gradesConfig &&
+      Array.isArray(this.state.gradesConfig.grades)
+    ) {
+      const found = this.state.gradesConfig.grades.find(
+        (g) => String(g.grade) === String(grade),
+      );
+      if (found && found.name) return found.name;
+    }
+    if (String(grade) === "dai-hoc") return "Đại học";
+    const num = Number(grade);
+    if (Number.isInteger(num) && num >= 1 && num <= 12) return `Lớp ${num}`;
+    return String(grade || "");
   },
 
   getVisibleLevels() {
@@ -2118,7 +2140,9 @@ const UI = {
         filtersEl.classList.add("hidden");
         statusEl.className = "status-box status-empty-friendly";
         statusEl.textContent =
-          "Lớp này chưa có đề. Thầy/cô sẽ cập nhật sớm nhé!";
+          gradeCfg.grade === "dai-hoc"
+            ? "Mục Đại học chưa có đề. Thầy/cô sẽ cập nhật sớm nhé!"
+            : "Lớp này chưa có đề. Thầy/cô sẽ cập nhật sớm nhé!";
         statusEl.classList.remove("hidden");
         this.updateStartButtonState();
         return;
@@ -2496,7 +2520,7 @@ const UI = {
             ? Number(examMeta.duration)
             : CONFIG.DEFAULT_DURATION_MIN;
       exam.id = exam.id || examMeta.id;
-      exam.grade = Number(exam.grade || gradeCfg.grade);
+      exam.grade = exam.grade || gradeCfg.grade;
       exam._file = examMeta.file;
 
       Storage.saveLastStudent(studentName);
@@ -2636,7 +2660,7 @@ const UI = {
       ? `Tự luyện câu chưa đúng • ${exam.title}`
       : exam.title;
     this.els["exam-student-label"].textContent =
-      `${gradeCfg ? gradeCfg.name : `Lớp ${exam.grade}`} • Học sinh: ${studentName}`;
+      `${gradeCfg ? gradeCfg.name : this.getGradeLabel(exam.grade)} • Học sinh: ${studentName}`;
 
     const hasEssay = exam.questions.some((q) => q.type === "essay");
     this.els["draft-photo-notice"].classList.toggle(
@@ -3567,7 +3591,7 @@ const UI = {
         ? "Hết giờ! Bài làm đã được tự động nộp"
         : "Hoàn thành bài làm!";
     this.els["result-meta"].textContent =
-      `Lớp ${exam.grade} • ${this.state.studentName} • ${exam.title} • Thời gian làm: ${durationUsedMin} phút`;
+      `${this.getGradeLabel(exam.grade)} • ${this.state.studentName} • ${exam.title} • Thời gian làm: ${durationUsedMin} phút`;
 
     if (graded.essayMaxScore > 0) {
       this.els["score-label"].textContent =
@@ -3979,8 +4003,11 @@ const UI = {
       (this.state.gradesConfig &&
         Array.isArray(this.state.gradesConfig.grades) &&
         this.state.gradesConfig.grades.find(
-          (g) => Number(g.grade) === Number(practiceExam.grade),
-        )) || { grade: practiceExam.grade, name: `Lớp ${practiceExam.grade}` };
+          (g) => String(g.grade) === String(practiceExam.grade),
+        )) || {
+        grade: practiceExam.grade,
+        name: this.getGradeLabel(practiceExam.grade),
+      };
 
     this.startExamSession(
       practiceExam,
@@ -4364,13 +4391,13 @@ const UI = {
 
   async resolveExamFileForHistory(grade, examId, hintFile) {
     if (hintFile) return hintFile;
-    if (this.state.exams && this.state.selectedGradeConfig && Number(this.state.selectedGradeConfig.grade) === Number(grade)) {
+    if (this.state.exams && this.state.selectedGradeConfig && String(this.state.selectedGradeConfig.grade) === String(grade)) {
       const found = this.state.exams.find((e) => e.id === examId);
       if (found && found.file) return found.file;
     }
     if (this.state.gradesConfig && Array.isArray(this.state.gradesConfig.grades)) {
       const gradeCfg = this.state.gradesConfig.grades.find(
-        (g) => Number(g.grade) === Number(grade),
+        (g) => String(g.grade) === String(grade),
       );
       if (gradeCfg) {
         const list = await ExamLoader.loadExamList(gradeCfg);
@@ -4398,7 +4425,7 @@ const UI = {
       }
       const exam = await ExamLoader.loadExam(examFile);
       exam.id = exam.id || savedReview.examId;
-      exam.grade = Number(exam.grade || savedReview.grade || historyItem.grade || 5);
+      exam.grade = exam.grade || savedReview.grade || historyItem.grade || 5;
 
       const graded = Grader.grade(exam, savedReview.answers || {});
       const flaggedSnapshot = {};
@@ -4622,7 +4649,7 @@ const UI = {
       const meta = document.createElement("div");
       meta.className = "history-item-meta";
       const metaParts = [
-        item.grade ? `Lớp ${item.grade}` : "",
+        item.grade ? this.getGradeLabel(item.grade) : "",
         item.studentName || "",
         this.formatHistoryTimestamp(item.submittedAt),
         `⏱ ${item.durationUsedMin || 0} phút`,

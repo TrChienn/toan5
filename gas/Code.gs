@@ -181,10 +181,15 @@ function validateAndNormalizeSubmission(payload) {
     return { ok: false, error: 'Mã đề (examId) chỉ được chứa chữ, số, dấu gạch ngang hoặc gạch dưới.' };
   }
 
-  const gradeNum = Number(payload.grade);
-  if (!Number.isInteger(gradeNum) || gradeNum < 1 || gradeNum > 12) {
-    return { ok: false, error: 'Khối lớp phải là số nguyên từ 1 đến 12.' };
+  const rawGrade = String(payload.grade !== undefined ? payload.grade : '').trim();
+  const gradeNum = Number(rawGrade);
+  const isK12 = Number.isInteger(gradeNum) && gradeNum >= 1 && gradeNum <= 12;
+  const isUni = rawGrade === 'dai-hoc';
+  if (!isK12 && !isUni) {
+    return { ok: false, error: 'Khối lớp phải là số nguyên từ 1 đến 12 hoặc dai-hoc.' };
   }
+  const normalizedGrade = isUni ? 'dai-hoc' : gradeNum;
+  const gradeLabel = isUni ? 'Đại học' : 'Lớp ' + gradeNum;
 
   const durationUsedMin = Number(payload.durationUsedMin);
   if (!isFinite(durationUsedMin) || durationUsedMin < 0 || durationUsedMin > 300) {
@@ -271,8 +276,8 @@ function validateAndNormalizeSubmission(payload) {
       submissionId: submissionId,
       studentName: studentName,
       examId: examId,
-      gradeNum: gradeNum,
-      gradeLabel: 'Lớp ' + gradeNum,
+      gradeNum: normalizedGrade,
+      gradeLabel: gradeLabel,
       durationUsedMin: durationUsedMin,
       autoScore: roundScore(autoScore),
       autoMaxScore: roundScore(autoMaxScore),
@@ -553,8 +558,9 @@ function handleGradeEssay(payload, sheetId) {
   // Từ đây KHÔNG còn giữ ScriptLock: đọc ảnh Drive và gọi Gemini
   let aiGrading;
   try {
+    const isUni = /đại học|dai-hoc/i.test(rowInfo.gradeLabel) || (aiContext && String(aiContext.grade) === 'dai-hoc');
     const gradeMatch = rowInfo.gradeLabel.match(/(\d+)/);
-    const gradeNum = (aiContext && Number(aiContext.grade)) || (gradeMatch ? Number(gradeMatch[1]) : 5);
+    const gradeNum = isUni ? 'dai-hoc' : ((aiContext && Number(aiContext.grade)) || (gradeMatch ? Number(gradeMatch[1]) : 5));
     const autoScore = aiContext && aiContext.autoScore !== undefined ? Number(aiContext.autoScore) : rowInfo.autoScore;
     const autoMaxScore = aiContext ? Number(aiContext.autoMaxScore) || 0 : 0;
     const essayMaxScore = aiContext ? Number(aiContext.essayMaxScore) || 0 : 0;
@@ -1038,10 +1044,13 @@ function gradeEssaysWithGemini(
   essayMaxScore
 ) {
   const parts = [];
-  const gradeLabel = 'Lớp ' + (Number(payload.grade) || 5);
+  const isUni = String(payload.grade) === 'dai-hoc';
+  const gradeLabel = isUni ? 'Đại học' : 'Lớp ' + (Number(payload.grade) || 5);
 
   const promptLines = [
-    `Bạn là giáo viên Toán tiểu học/THCS tại Việt Nam (${gradeLabel}).`,
+    isUni
+      ? 'Bạn là giảng viên Toán đại học tại Việt Nam (Đại học).'
+      : `Bạn là giáo viên Toán tiểu học/THCS/THPT tại Việt Nam (${gradeLabel}).`,
     'Hãy chấm bài tự luận của học sinh dựa vào đề bài, đáp án chuẩn, phần chữ học sinh gõ và ảnh chụp vở (nếu có).',
     'Quy tắc chấm:',
     '- Chấm công bằng, cho điểm từng phần (bước đúng vẫn có điểm thành phần, làm tròn theo mức 0.25 điểm).',
