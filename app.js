@@ -679,7 +679,7 @@ const ExamLoader = {
         `Tệp "${gradeConfig.examListPath}" phải có mảng "exams".`,
       );
     }
-    return data.exams
+    const list = data.exams
       .map((item) => {
         const isDisabled = Boolean(item.disable_timer) || Number(item.duration) === 0;
         return {
@@ -694,6 +694,10 @@ const ExamLoader = {
         };
       })
       .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+    list.configuredTopics = Array.isArray(data.topics)
+      ? data.topics.map((t) => String(t || "").trim()).filter(Boolean)
+      : [];
+    return list;
   },
 
   async loadExam(filePath, forceRefresh = false) {
@@ -2152,11 +2156,19 @@ const UI = {
       this.state.exams = exams;
       listEl.innerHTML = "";
 
+      const configuredTopics = Array.isArray(exams.configuredTopics)
+        ? exams.configuredTopics
+        : [];
       this.state.activeTopicFilter = "all";
-      if (exams.length === 0) {
+
+      if (this.els["exam-search-input"]) {
+        this.els["exam-search-input"].value = "";
+      }
+
+      if (exams.length === 0 && configuredTopics.length === 0) {
         this.state.filteredExams = [];
         filtersEl.classList.add("hidden");
-        this.renderTopicFilterChips([], gradeCfg);
+        this.renderTopicFilterChips([], gradeCfg, []);
         statusEl.className = "status-box status-empty-friendly";
         statusEl.textContent =
           gradeCfg.grade === "dai-hoc"
@@ -2167,16 +2179,13 @@ const UI = {
         return;
       }
 
-      if (this.els["exam-search-input"]) {
-        this.els["exam-search-input"].value = "";
-      }
-      this.renderTopicFilterChips(exams, gradeCfg);
+      this.renderTopicFilterChips(exams, gradeCfg, configuredTopics);
       filtersEl.classList.remove("hidden");
       this.applyExamFilters();
     } catch (err) {
       listEl.innerHTML = "";
       filtersEl.classList.add("hidden");
-      this.renderTopicFilterChips([], gradeCfg);
+      this.renderTopicFilterChips([], gradeCfg, []);
       statusEl.className = "status-box error";
       statusEl.innerHTML = "";
       const msg = document.createElement("span");
@@ -2194,12 +2203,19 @@ const UI = {
     }
   },
 
-  renderTopicFilterChips(exams, gradeCfg) {
+  renderTopicFilterChips(exams, gradeCfg, configuredTopics = []) {
     const chipsEl = this.els["exam-topic-chips"];
     if (!chipsEl) return;
 
     const topics = [];
     const seen = new Set();
+    (configuredTopics || []).forEach((rawTopic) => {
+      const topic = rawTopic ? String(rawTopic).trim() : "";
+      if (topic && !seen.has(topic)) {
+        seen.add(topic);
+        topics.push(topic);
+      }
+    });
     (exams || []).forEach((exam) => {
       const topic = exam && exam.topic ? String(exam.topic).trim() : "";
       if (topic && !seen.has(topic)) {
@@ -2286,9 +2302,26 @@ const UI = {
     this.state.selectedExamMeta = null;
 
     if (exams.length === 0) {
-      statusEl.className = "status-box";
-      statusEl.textContent =
-        "Không tìm thấy đề phù hợp với bộ lọc hoặc từ khóa tìm kiếm.";
+      const activeTopic = this.state.activeTopicFilter || "all";
+      const query = this.els["exam-search-input"]
+        ? this.els["exam-search-input"].value.trim()
+        : "";
+      const gradeCfg = this.state.selectedGradeConfig;
+
+      if (activeTopic !== "all" && !query) {
+        statusEl.className = "status-box status-empty-friendly";
+        statusEl.textContent = `Môn ${activeTopic} chưa có đề. Thầy/cô sẽ cập nhật sớm nhé!`;
+      } else if (this.state.exams.length === 0 && !query) {
+        statusEl.className = "status-box status-empty-friendly";
+        statusEl.textContent =
+          gradeCfg && gradeCfg.grade === "dai-hoc"
+            ? "Mục Đại học chưa có đề. Thầy/cô sẽ cập nhật sớm nhé!"
+            : "Lớp này chưa có đề. Thầy/cô sẽ cập nhật sớm nhé!";
+      } else {
+        statusEl.className = "status-box";
+        statusEl.textContent =
+          "Không tìm thấy đề phù hợp với bộ lọc hoặc từ khóa tìm kiếm.";
+      }
       statusEl.classList.remove("hidden");
       this.updateStartButtonState();
       return;

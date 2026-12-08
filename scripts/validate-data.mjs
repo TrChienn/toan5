@@ -116,6 +116,14 @@ try {
         fail(`${gradeObj.examListPath} phải có mảng exams`);
         continue;
       }
+      if (list.topics !== undefined) {
+        if (
+          !Array.isArray(list.topics) ||
+          list.topics.some((t) => typeof t !== "string" || !t.trim())
+        ) {
+          fail(`${gradeObj.examListPath}: topics phải là mảng chuỗi không rỗng`);
+        }
+      }
       ok(`${gradeObj.examListPath} (${list.exams.length} đề)`);
 
       for (const meta of list.exams) {
