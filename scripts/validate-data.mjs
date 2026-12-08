@@ -120,8 +120,16 @@ try {
 
       for (const meta of list.exams) {
         try {
-          const exam = readJson(meta.file);
-          validateExamData(exam, meta.file);
+          const rawFile = String(meta.file || "").trim();
+          const resolvedFile =
+            rawFile.startsWith("data/") || rawFile.startsWith("/")
+              ? rawFile
+              : path.posix.join(
+                  path.posix.dirname(gradeObj.examListPath),
+                  rawFile.replace(/^\.\//, ""),
+                );
+          const exam = readJson(resolvedFile);
+          validateExamData(exam, resolvedFile);
         } catch (e) {
           fail(e.message);
         }

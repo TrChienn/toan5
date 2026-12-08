@@ -25,9 +25,11 @@ toan5/
 └── data/
     ├── grades.json             # Cấu hình bật/tắt các cấp & khối lớp (Lớp 1–12 & Đại học)
     ├── lop-1/ ... lop-12/      # Đề và danh sách học sinh từng khối lớp 1–12
-    └── dai-hoc/                # Mục Đại học
-        ├── danh-sach.json      # Danh sách đề Đại học (Giải tích, Đại số tuyến tính, Xác suất...)
-        └── hoc-sinh.json       # Danh sách sinh viên (tùy chọn)
+    └── dai-hoc/                # Mục Đại học (chia thư mục con theo môn học)
+        ├── danh-sach.json      # Danh sách đề Đại học (khai báo "file" và "topic")
+        ├── hoc-sinh.json       # Danh sách sinh viên (tùy chọn)
+        └── toan-cao-cap/       # Ví dụ thư mục con theo môn học
+            └── de-1.json       # File đề của môn học tương ứng
 ```
 
 ---
@@ -62,19 +64,19 @@ Mọi dạng câu hỏi đều hỗ trợ công thức **KaTeX** (`$...$`, `$$..
    ```
 
 ### Thêm đề cho mục Đại học
-1. Tạo file đề mới trong thư mục `data/dai-hoc/`, ví dụ `data/dai-hoc/giai-tich-1.json` (trong file đề đặt `"grade": "dai-hoc"`).
-2. Khai báo đề mới vào mảng `"exams"` trong `data/dai-hoc/danh-sach.json`:
+1. Tạo thư mục con theo môn học bên trong `data/dai-hoc/`, ví dụ `data/dai-hoc/toan-cao-cap/`, rồi tạo file đề `de-1.json` bên trong (trong file đề đặt `"grade": "dai-hoc"`).
+2. Khai báo đề mới vào mảng `"exams"` trong `data/dai-hoc/danh-sach.json`, trỏ `"file"` vào đường dẫn tương đối trong thư mục con và ghi rõ tên môn học ở trường `"topic"`:
    ```json
    {
-     "id": "dh-giai-tich-1",
-     "title": "Đề ôn tập Giải tích 1 - Giữa kỳ",
+     "id": "dh-toan-cao-cap-de-1",
+     "title": "Đề ôn tập Toán cao cấp - Giữa kỳ",
      "date": "2026-12-10",
      "duration": 60,
-     "topic": "Giới hạn, Đạo hàm & Tích phân",
-     "file": "data/dai-hoc/giai-tich-1.json"
+     "topic": "Toán cao cấp",
+     "file": "toan-cao-cap/de-1.json"
    }
    ```
-   *(Có thể chia sẻ link trực tiếp tới mục Đại học bằng tham số `?lop=dai-hoc`.)*
+   *(Giao diện chọn đề sẽ tự động tạo thanh nút lọc theo từng `topic` và gắn huy hiệu tên môn học trên mỗi thẻ đề. Có thể chia sẻ link trực tiếp tới mục Đại học bằng tham số `?lop=dai-hoc`.)*
 
 3. Chạy kiểm tra nhanh JSON trước khi đẩy lên GitHub:
    ```bash

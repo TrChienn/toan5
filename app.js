@@ -658,6 +658,20 @@ const ExamLoader = {
     return data;
   },
 
+  resolveExamFilePath(examListPath, filePath) {
+    const raw = String(filePath || "").trim();
+    if (!raw) return "";
+    if (
+      /^(?:https?:)?\/\//i.test(raw) ||
+      raw.startsWith("/") ||
+      raw.startsWith("data/")
+    ) {
+      return raw;
+    }
+    const baseDir = String(examListPath || "").replace(/\/[^/]*$/, "");
+    return baseDir ? `${baseDir}/${raw.replace(/^\.\//, "")}` : raw;
+  },
+
   async loadExamList(gradeConfig, forceRefresh = false) {
     const data = await this.fetchJson(gradeConfig.examListPath, forceRefresh);
     if (!data || !Array.isArray(data.exams)) {
@@ -670,6 +684,7 @@ const ExamLoader = {
         const isDisabled = Boolean(item.disable_timer) || Number(item.duration) === 0;
         return {
           ...item,
+          file: this.resolveExamFilePath(gradeConfig.examListPath, item.file),
           disable_timer: isDisabled,
           duration: isDisabled
             ? 0
@@ -1398,6 +1413,7 @@ const UI = {
     selectedGradeConfig: null,
     exams: [],
     filteredExams: [],
+    activeTopicFilter: "all",
     selectedExamMeta: null,
     currentExam: null,
     studentName: "",
@@ -1550,6 +1566,7 @@ const UI = {
       "btn-reload-exams",
       "exam-filters",
       "exam-search-input",
+      "exam-topic-chips",
       "exam-list-status",
       "exam-list",
       "btn-start-exam",
@@ -2135,9 +2152,11 @@ const UI = {
       this.state.exams = exams;
       listEl.innerHTML = "";
 
+      this.state.activeTopicFilter = "all";
       if (exams.length === 0) {
         this.state.filteredExams = [];
         filtersEl.classList.add("hidden");
+        this.renderTopicFilterChips([], gradeCfg);
         statusEl.className = "status-box status-empty-friendly";
         statusEl.textContent =
           gradeCfg.grade === "dai-hoc"
@@ -2151,11 +2170,13 @@ const UI = {
       if (this.els["exam-search-input"]) {
         this.els["exam-search-input"].value = "";
       }
+      this.renderTopicFilterChips(exams, gradeCfg);
       filtersEl.classList.remove("hidden");
       this.applyExamFilters();
     } catch (err) {
       listEl.innerHTML = "";
       filtersEl.classList.add("hidden");
+      this.renderTopicFilterChips([], gradeCfg);
       statusEl.className = "status-box error";
       statusEl.innerHTML = "";
       const msg = document.createElement("span");
@@ -2173,12 +2194,75 @@ const UI = {
     }
   },
 
+  renderTopicFilterChips(exams, gradeCfg) {
+    const chipsEl = this.els["exam-topic-chips"];
+    if (!chipsEl) return;
+
+    const topics = [];
+    const seen = new Set();
+    (exams || []).forEach((exam) => {
+      const topic = exam && exam.topic ? String(exam.topic).trim() : "";
+      if (topic && !seen.has(topic)) {
+        seen.add(topic);
+        topics.push(topic);
+      }
+    });
+
+    const isUni = gradeCfg && gradeCfg.grade === "dai-hoc";
+    const shouldShow = topics.length > 1 || (isUni && topics.length >= 1);
+
+    chipsEl.innerHTML = "";
+    if (!shouldShow) {
+      chipsEl.classList.add("hidden");
+      this.state.activeTopicFilter = "all";
+      return;
+    }
+
+    if (
+      this.state.activeTopicFilter !== "all" &&
+      !seen.has(this.state.activeTopicFilter)
+    ) {
+      this.state.activeTopicFilter = "all";
+    }
+
+    chipsEl.classList.remove("hidden");
+    const chipItems = [{ value: "all", label: "Tất cả" }].concat(
+      topics.map((t) => ({ value: t, label: t })),
+    );
+
+    chipItems.forEach((item) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      const isActive = this.state.activeTopicFilter === item.value;
+      btn.className = `exam-topic-chip${isActive ? " active" : ""}`;
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", String(isActive));
+      btn.dataset.topic = item.value;
+      btn.textContent = item.label;
+      btn.addEventListener("click", () => {
+        this.state.activeTopicFilter = item.value;
+        chipsEl.querySelectorAll(".exam-topic-chip").forEach((el) => {
+          const active = el.dataset.topic === item.value;
+          el.classList.toggle("active", active);
+          el.setAttribute("aria-selected", String(active));
+        });
+        this.applyExamFilters();
+      });
+      chipsEl.appendChild(btn);
+    });
+  },
+
   applyExamFilters() {
     const query = Utils.removeDiacritics(
       this.els["exam-search-input"] ? this.els["exam-search-input"].value : "",
     );
+    const activeTopic = this.state.activeTopicFilter || "all";
 
     const filtered = this.state.exams.filter((exam) => {
+      if (activeTopic !== "all") {
+        const examTopic = exam && exam.topic ? String(exam.topic).trim() : "";
+        if (examTopic !== activeTopic) return false;
+      }
       if (query) {
         const haystack = Utils.removeDiacritics(
           `${exam.title || ""} ${exam.topic || ""} ${exam.id || ""}`,
@@ -2203,7 +2287,8 @@ const UI = {
 
     if (exams.length === 0) {
       statusEl.className = "status-box";
-      statusEl.textContent = "Không tìm thấy đề phù hợp với từ khóa tìm kiếm.";
+      statusEl.textContent =
+        "Không tìm thấy đề phù hợp với bộ lọc hoặc từ khóa tìm kiếm.";
       statusEl.classList.remove("hidden");
       this.updateStartButtonState();
       return;
@@ -2228,6 +2313,13 @@ const UI = {
 
       const tagsWrap = document.createElement("div");
       tagsWrap.className = "exam-card-tags";
+
+      if (exam.topic && String(exam.topic).trim()) {
+        const topicTag = document.createElement("span");
+        topicTag.className = "exam-tag exam-tag-topic";
+        topicTag.textContent = `📘 ${String(exam.topic).trim()}`;
+        tagsWrap.appendChild(topicTag);
+      }
 
       const history =
         typeof Storage.getExamHistoryForStudent === "function"
