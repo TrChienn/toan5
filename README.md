@@ -1,8 +1,8 @@
-# Hệ thống Ôn Tập Toán (Lớp 5 – 9) & Sẵn sàng mở rộng Lớp 1 – 12
+# Hệ thống Ôn Tập (Lớp 1 – 12 & Đại học)
 
 Ứng dụng web tĩnh (HTML + CSS + Vanilla JS + KaTeX), miễn phí 100%, chạy tốt trên điện thoại/máy tính bảng (hỗ trợ lưu ngoại tuyến qua Service Worker) với **GitHub Pages + Google Apps Script + Google Sheets**.
 
-Hiện tại dự án **kích hoạt sẵn Lớp 5 và khối THCS (Lớp 6, 7, 8, 9)** và đã thiết kế sẵn cấu trúc để mở rộng thêm các lớp khác (**Lớp 1–4**, **THPT 10–12**) mà không cần sửa code lõi.
+Hiện tại dự án **kích hoạt đầy đủ 4 cấp học: Tiểu học (Lớp 1–5), THCS (Lớp 6–9), THPT (Lớp 10–12) và Đại học** trong `data/grades.json`, hỗ trợ mở rộng thêm đề thi/môn học mà không cần sửa code lõi.
 
 ---
 
@@ -10,8 +10,8 @@ Hiện tại dự án **kích hoạt sẵn Lớp 5 và khối THCS (Lớp 6, 7, 
 
 ```text
 toan5/
-├── index.html                  # Giao diện chính (Chọn lớp/tên/đề -> Làm bài -> Kết quả & Phân tích)
-├── style.css                   # Giao diện mobile-first, chủ đề màu theo cấp học, WCAG AA
+├── index.html                  # Giao diện chính (Chọn cấp/lớp/tên/đề -> Làm bài -> Kết quả & Phân tích)
+├── style.css                   # Giao diện mobile-first, chủ đề màu theo cấp học (Tiểu học/THCS/THPT/Đại học), WCAG AA
 ├── app.js                      # Logic tải đề (có cache phiên), đồng hồ, chấm điểm, phân tích kết quả, lưu nháp, gửi GAS
 ├── sw.js                       # Service Worker hỗ trợ ngoại tuyến (Network-first cho HTML/JS/CSS/JSON đề)
 ├── manifest.webmanifest        # Cấu hình PWA để cài đặt như ứng dụng trên điện thoại
@@ -23,15 +23,11 @@ toan5/
 ├── scripts/
 │   └── validate-data.mjs       # Script kiểm tra toàn bộ JSON trước khi push
 └── data/
-    ├── grades.json             # Bật/tắt các khối lớp 1-12
-    ├── lop-5/                  # Đề và danh sách học sinh Lớp 5
-    ├── lop-6/
-    │   ├── danh-sach.json      # Danh sách đề lớp 6 (có bộ sách, học kỳ, chuyên đề)
-    │   ├── hoc-sinh.json       # Danh sách học sinh (tùy chọn)
-    │   └── de-1.json           # Đề mẫu lớp 6
-    ├── lop-7/ ...
-    ├── lop-8/ ...
-    └── lop-9/ ...
+    ├── grades.json             # Cấu hình bật/tắt các cấp & khối lớp (Lớp 1–12 & Đại học)
+    ├── lop-1/ ... lop-12/      # Đề và danh sách học sinh từng khối lớp 1–12
+    └── dai-hoc/                # Mục Đại học
+        ├── danh-sach.json      # Danh sách đề Đại học (Giải tích, Đại số tuyến tính, Xác suất...)
+        └── hoc-sinh.json       # Danh sách sinh viên (tùy chọn)
 ```
 
 ---
@@ -43,12 +39,13 @@ toan5/
 3. `short_answer`: Điền đáp án ngắn / số (tự chuẩn hóa dấu phẩy `,`, dấu chấm `.`, phân số `3/4`, dấu trừ Unicode).
 4. `essay`: Tự luận (nhập tóm tắt + chụp/tải ảnh bài làm trong vở, hỗ trợ AI chấm gợi ý 2 bước độc lập).
 
-Mọi dạng câu hỏi đều hỗ trợ công thức **KaTeX** (`$...$`, `$$...$$`), bảng biểu `<table>` và hình vẽ minh họa qua trường `"image": "assets/lop-X/ten-hinh.svg"`. Sau khi nộp bài, học sinh có bảng phân tích kết quả, bộ lọc câu sai, chế độ tự luyện lại câu chưa đúng tại chỗ và xem lại bài cũ từ Lịch sử.
+Mọi dạng câu hỏi đều hỗ trợ công thức **KaTeX** (`$...$`, `$$...$$`), bảng biểu `<table>` và hình vẽ minh họa qua trường `"image": "assets/lop-X/ten-hinh.svg"`. Sau khi nộp bài, người học có bảng phân tích kết quả, bộ lọc câu sai, chế độ tự luyện lại câu chưa đúng tại chỗ và xem lại bài cũ từ Lịch sử.
 
 ---
 
-## 3. Cách thêm đề mới cho Lớp 5 – 9
+## 3. Cách thêm đề mới (Lớp 1–12 & Đại học)
 
+### Thêm đề cho các lớp 1–12
 1. Tạo file đề mới trong thư mục lớp tương ứng, ví dụ `data/lop-8/de-2.json`.
 2. Khai báo đề mới vào mảng `"exams"` trong `data/lop-8/danh-sach.json`:
    ```json
@@ -63,6 +60,22 @@ Mọi dạng câu hỏi đều hỗ trợ công thức **KaTeX** (`$...$`, `$$..
      "file": "data/lop-8/de-2.json"
    }
    ```
+
+### Thêm đề cho mục Đại học
+1. Tạo file đề mới trong thư mục `data/dai-hoc/`, ví dụ `data/dai-hoc/giai-tich-1.json` (trong file đề đặt `"grade": "dai-hoc"`).
+2. Khai báo đề mới vào mảng `"exams"` trong `data/dai-hoc/danh-sach.json`:
+   ```json
+   {
+     "id": "dh-giai-tich-1",
+     "title": "Đề ôn tập Giải tích 1 - Giữa kỳ",
+     "date": "2026-12-10",
+     "duration": 60,
+     "topic": "Giới hạn, Đạo hàm & Tích phân",
+     "file": "data/dai-hoc/giai-tich-1.json"
+   }
+   ```
+   *(Có thể chia sẻ link trực tiếp tới mục Đại học bằng tham số `?lop=dai-hoc`.)*
+
 3. Chạy kiểm tra nhanh JSON trước khi đẩy lên GitHub:
    ```bash
    node scripts/validate-data.mjs
@@ -70,11 +83,11 @@ Mọi dạng câu hỏi đều hỗ trợ công thức **KaTeX** (`$...$`, `$$..
 
 ---
 
-## 4. Cách mở rộng thêm Tiểu học (1–5) hoặc THPT (10–12) sau này
+## 4. Quản lý cấp học & Google Sheets
 
-1. Tạo thư mục dữ liệu `data/lop-X/` gồm `danh-sach.json`, `hoc-sinh.json` (nếu có) và các file đề `.json`.
-2. Mở `data/grades.json`, tìm khối lớp tương ứng và đổi `"enabled": false` thành `"enabled": true`.
-3. Giao diện tự động hiển thị thêm tab chuyển cấp (**Tiểu học / THCS / THPT**), còn Google Sheets lưu tập trung trong sheet `NhatKy_LamBai` kèm cột **Khối lớp** (cột M) và tổng hợp riêng theo từng khối + học sinh trong `TienDo_HocSinh` mà không cần sửa `index.html` hay `app.js`.
+1. Trong `data/grades.json`, có thể bật/tắt từng khối lớp bằng `"enabled": true / false` hoặc cấu hình thêm mục mới trong `levels` và `grades`.
+2. Giao diện tự động hiển thị tab chuyển cấp (**Tiểu học / THCS / THPT / Đại học**) và đổi bảng màu chủ đề tương ứng (`body[data-level="..."]`).
+3. Google Sheets lưu tập trung trong sheet `NhatKy_LamBai` kèm cột **Khối lớp** (cột M, ví dụ `"Lớp 5"` hoặc `"Đại học"`) và tổng hợp riêng theo từng khối + người học trong `TienDo_HocSinh` mà không cần sửa `index.html` hay `app.js`.
 
 ---
 
