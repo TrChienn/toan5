@@ -1553,7 +1553,6 @@ const UI = {
       "pending-banner",
       "pending-text",
       "btn-retry-pending",
-      "active-level-label",
       "level-tabs",
       "grade-grid",
       "student-input",
@@ -2035,11 +2034,7 @@ const UI = {
   },
 
   renderGradeButtons() {
-    const { grades, levels } = this.state.gradesConfig;
-    const activeLevel = levels.find((l) => l.id === this.state.activeLevelId);
-    if (activeLevel) {
-      this.els["active-level-label"].textContent = activeLevel.shortLabel;
-    }
+    const { grades } = this.state.gradesConfig;
 
     const gradeGrid = this.els["grade-grid"];
     const hadFocus = Boolean(

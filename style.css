@@ -309,16 +309,6 @@ body.modal-open {
   margin-bottom: 0;
 }
 
-.level-pill {
-  background: var(--primary-soft);
-  color: var(--primary);
-  font-size: 0.82rem;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-
 /* === BỘ CHỌN CẤP HỌC & KHỐI LỚP === */
 .level-tabs {
   display: flex;
@@ -2099,10 +2089,6 @@ body {
 .quest-badge-history {
   background: #6d28d9;
   box-shadow: 0 3px 0 #3b0764;
-}
-
-.level-pill {
-  border: 2px solid var(--primary-soft);
 }
 
 /* --- Tab cấp học & thẻ chọn lớp 3D --- */
