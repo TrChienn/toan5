@@ -1,6 +1,16 @@
 {
   "exams": [
     {
+      "id": "tin-hoc-7-cpp",
+      "title": "Bài tập ôn tập lập trình C++ (Tách từng câu độc lập)",
+      "date": "2026-12-09",
+      "duration": 0,
+      "disable_timer": true,
+      "term": "Học kỳ 1",
+      "topic": "Tin học 7: Lập trình C++",
+      "file": "data/lop-7/tin-hoc-7-cpp.json"
+    },
+    {
       "id": "tin-hoc-7-hk1-html-css",
       "title": "Đề ôn tập tổng hợp Tin học TC – Lập trình Web (Bài 1–12)",
       "date": "2026-12-05",

@@ -1140,6 +1140,15 @@ body.modal-open {
   border-color: var(--primary);
 }
 
+.essay-textarea-code {
+  min-height: 180px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  tab-size: 4;
+  background: #f8fafc;
+}
+
 .photo-upload-area {
   margin-top: 12px;
 }
@@ -1370,7 +1379,8 @@ body.modal-open {
 
 .question-text pre,
 .solution-box pre,
-.explanation-box pre {
+.explanation-box pre,
+.student-code-answer {
   margin: 10px 0 0;
   padding: 14px 16px;
   border-radius: var(--radius-sm);
@@ -1380,9 +1390,25 @@ body.modal-open {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.9rem;
   line-height: 1.6;
+  text-align: left;
   white-space: pre-wrap;
   word-break: break-word;
   overflow-x: auto;
+}
+
+.question-text td pre {
+  margin: 0;
+  padding: 8px 10px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.question-text td {
+  vertical-align: top;
+}
+
+.student-code-answer {
+  margin: 6px 0 10px;
 }
 
 .question-text code,

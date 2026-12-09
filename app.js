@@ -2352,12 +2352,14 @@ const UI = {
       const doneTag = document.createElement("span");
       doneTag.className = "exam-tag exam-tag-done";
       if (history) {
-        const bestPct =
-          Number(history.autoMaxScore) > 0
-            ? Number(history.bestAutoScore) / Number(history.autoMaxScore)
-            : 0;
-        const medal = bestPct >= 0.8 ? "🏆" : "⭐";
-        doneTag.textContent = `${medal} Đã làm (${Utils.formatPoints(history.bestAutoScore)}/${Utils.formatPoints(history.autoMaxScore)} đ)`;
+        if (Number(history.autoMaxScore) > 0) {
+          const bestPct =
+            Number(history.bestAutoScore) / Number(history.autoMaxScore);
+          const medal = bestPct >= 0.8 ? "🏆" : "⭐";
+          doneTag.textContent = `${medal} Đã làm (${Utils.formatPoints(history.bestAutoScore)}/${Utils.formatPoints(history.autoMaxScore)} đ)`;
+        } else {
+          doneTag.textContent = "✅ Đã làm";
+        }
       } else {
         doneTag.classList.add("hidden");
       }
@@ -2490,12 +2492,14 @@ const UI = {
           : Storage.getExamHistory(gradeNum, examId);
       if (doneTag) {
         if (history) {
-          const bestPct =
-            Number(history.autoMaxScore) > 0
-              ? Number(history.bestAutoScore) / Number(history.autoMaxScore)
-              : 0;
-          const medal = bestPct >= 0.8 ? "🏆" : "⭐";
-          doneTag.textContent = `${medal} Đã làm (${Utils.formatPoints(history.bestAutoScore)}/${Utils.formatPoints(history.autoMaxScore)} đ)`;
+          if (Number(history.autoMaxScore) > 0) {
+            const bestPct =
+              Number(history.bestAutoScore) / Number(history.autoMaxScore);
+            const medal = bestPct >= 0.8 ? "🏆" : "⭐";
+            doneTag.textContent = `${medal} Đã làm (${Utils.formatPoints(history.bestAutoScore)}/${Utils.formatPoints(history.autoMaxScore)} đ)`;
+          } else {
+            doneTag.textContent = "✅ Đã làm";
+          }
           doneTag.classList.remove("hidden");
         } else {
           doneTag.classList.add("hidden");
@@ -3110,8 +3114,29 @@ const UI = {
     }
 
     const textarea = document.createElement("textarea");
-    textarea.className = "essay-textarea";
-    textarea.placeholder = "Nhập đáp số hoặc lời giải tóm tắt tại đây...";
+    textarea.className = q.code_mode
+      ? "essay-textarea essay-textarea-code"
+      : "essay-textarea";
+    textarea.placeholder = q.code_mode
+      ? "Nhập mã nguồn C++ tại đây (hỗ trợ phím Tab để thụt lề)..."
+      : "Nhập đáp số hoặc lời giải tóm tắt tại đây...";
+    if (q.code_mode) {
+      textarea.spellcheck = false;
+      textarea.setAttribute("autocomplete", "off");
+      textarea.setAttribute("autocorrect", "off");
+      textarea.setAttribute("autocapitalize", "off");
+      textarea.addEventListener("keydown", (e) => {
+        if (e.key === "Tab") {
+          e.preventDefault();
+          const start = textarea.selectionStart;
+          const end = textarea.selectionEnd;
+          const val = textarea.value;
+          textarea.value = `${val.slice(0, start)}    ${val.slice(end)}`;
+          textarea.selectionStart = textarea.selectionEnd = start + 4;
+          textarea.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+      });
+    }
     textarea.value = this.state.answers[q.no].text || "";
     textarea.addEventListener("input", () => {
       this.state.answers[q.no].text = textarea.value;
@@ -3709,7 +3734,14 @@ const UI = {
     this.els["result-meta"].textContent =
       `${this.getGradeLabel(exam.grade)} • ${this.state.studentName} • ${exam.title} • Thời gian làm: ${durationUsedMin} phút`;
 
-    if (graded.essayMaxScore > 0) {
+    if (graded.essayMaxScore > 0 && graded.autoMaxScore <= 0) {
+      this.els["score-label"].textContent =
+        `Bài Tự Luận (Tổng ${Utils.formatPoints(graded.essayMaxScore)} điểm)`;
+      this.els["result-score"].textContent = "Đang chấm...";
+      this.els["score-note"].textContent =
+        `Bài làm tự luận (${Utils.formatPoints(graded.essayMaxScore)} điểm) đang được gửi lên hệ thống để AI chấm gợi ý và thầy/cô duyệt lại.`;
+      this.els["score-note"].classList.remove("hidden");
+    } else if (graded.essayMaxScore > 0) {
       this.els["score-label"].textContent =
         "Điểm Chấm Tự Động (Trắc nghiệm & Điền số)";
       this.els["result-score"].textContent =
@@ -3874,10 +3906,20 @@ const UI = {
         const strong = document.createElement("strong");
         strong.textContent = "Bài làm của bạn: ";
         pTitle.appendChild(strong);
-        const ansSpan = document.createElement("span");
-        ansSpan.textContent = item.text || "(Không nhập nội dung chữ)";
-        pTitle.appendChild(ansSpan);
-        studentAns.appendChild(pTitle);
+        if (q.code_mode && item.text) {
+          studentAns.appendChild(pTitle);
+          const pre = document.createElement("pre");
+          pre.className = "student-code-answer";
+          const codeEl = document.createElement("code");
+          codeEl.textContent = item.text;
+          pre.appendChild(codeEl);
+          studentAns.appendChild(pre);
+        } else {
+          const ansSpan = document.createElement("span");
+          ansSpan.textContent = item.text || "(Không nhập nội dung chữ)";
+          pTitle.appendChild(ansSpan);
+          studentAns.appendChild(pTitle);
+        }
 
         if (item.images && item.images.length > 0) {
           const imgNote = document.createElement("p");
@@ -4145,12 +4187,20 @@ const UI = {
     const autoMaxScore = graded ? graded.autoMaxScore : Number(payload.autoMaxScore) || 0;
 
     if (aiGrading && aiGrading.status === "ok") {
-      this.els["score-label"].textContent =
-        "Tổng Điểm Dự Kiến (Tự động + AI chấm tự luận)";
-      this.els["result-score"].textContent =
-        `${Utils.formatPoints(aiGrading.totalScore)} / ${Utils.formatPoints(aiGrading.totalMaxScore)} đ`;
-      this.els["score-note"].textContent =
-        `Trắc nghiệm & Điền số: ${Utils.formatPoints(autoScore)}/${Utils.formatPoints(autoMaxScore)} đ • Tự luận (AI gợi ý): ${Utils.formatPoints(aiGrading.essayScore)}/${Utils.formatPoints(aiGrading.essayMaxScore)} đ (Thầy/cô sẽ kiểm tra lại trên bảng điểm).`;
+      if (autoMaxScore <= 0) {
+        this.els["score-label"].textContent = "Điểm Tự Luận Dự Kiến (AI gợi ý)";
+        this.els["result-score"].textContent =
+          `${Utils.formatPoints(aiGrading.essayScore)} / ${Utils.formatPoints(aiGrading.essayMaxScore)} đ`;
+        this.els["score-note"].textContent =
+          `Tự luận (AI gợi ý): ${Utils.formatPoints(aiGrading.essayScore)}/${Utils.formatPoints(aiGrading.essayMaxScore)} đ (Thầy/cô sẽ kiểm tra lại trên bảng điểm).`;
+      } else {
+        this.els["score-label"].textContent =
+          "Tổng Điểm Dự Kiến (Tự động + AI chấm tự luận)";
+        this.els["result-score"].textContent =
+          `${Utils.formatPoints(aiGrading.totalScore)} / ${Utils.formatPoints(aiGrading.totalMaxScore)} đ`;
+        this.els["score-note"].textContent =
+          `Trắc nghiệm & Điền số: ${Utils.formatPoints(autoScore)}/${Utils.formatPoints(autoMaxScore)} đ • Tự luận (AI gợi ý): ${Utils.formatPoints(aiGrading.essayScore)}/${Utils.formatPoints(aiGrading.essayMaxScore)} đ (Thầy/cô sẽ kiểm tra lại trên bảng điểm).`;
+      }
       this.els["score-note"].classList.remove("hidden");
       this.updateResultMascot(aiGrading.totalScore, aiGrading.totalMaxScore);
 
@@ -4190,6 +4240,9 @@ const UI = {
     }
 
     // Nếu chưa cấu hình AI hoặc AI lỗi tạm thời: giữ nguyên điểm tự động và cập nhật trạng thái rõ ràng
+    if (autoMaxScore <= 0) {
+      this.els["result-score"].textContent = "Chờ GV chấm";
+    }
     if (Array.isArray(payload.essayQuestions)) {
       payload.essayQuestions.forEach((q) => {
         const statusEl = document.getElementById(`review-status-${q.no}`);
@@ -4754,6 +4807,8 @@ const UI = {
       scoreEl.className = "history-item-score";
       if (item.aiStatus === "ok" && item.aiTotalScore !== undefined) {
         scoreEl.textContent = `${Utils.formatPoints(item.aiTotalScore)} / ${Utils.formatPoints(item.aiTotalMaxScore)} đ`;
+      } else if (Number(item.autoMaxScore) <= 0 && Number(item.essayMaxScore) > 0) {
+        scoreEl.textContent = "Chờ GV chấm";
       } else {
         scoreEl.textContent = `${Utils.formatPoints(item.autoScore)} / ${Utils.formatPoints(item.autoMaxScore)} đ`;
       }
@@ -4777,12 +4832,16 @@ const UI = {
       if (Number(item.essayMaxScore) > 0) {
         const sub = document.createElement("div");
         sub.className = "history-item-sub";
+        const autoPrefix =
+          Number(item.autoMaxScore) > 0
+            ? `Tự động: ${Utils.formatPoints(item.autoScore)}/${Utils.formatPoints(item.autoMaxScore)} đ • `
+            : "";
         if (item.aiStatus === "ok" && item.aiEssayScore !== undefined) {
-          sub.textContent = `Tự động: ${Utils.formatPoints(item.autoScore)}/${Utils.formatPoints(item.autoMaxScore)} đ • Tự luận (AI gợi ý): ${Utils.formatPoints(item.aiEssayScore)}/${Utils.formatPoints(item.essayMaxScore)} đ`;
+          sub.textContent = `${autoPrefix}Tự luận (AI gợi ý): ${Utils.formatPoints(item.aiEssayScore)}/${Utils.formatPoints(item.essayMaxScore)} đ`;
         } else if (item.aiStatus === "error" || item.aiStatus === "teacher_grade") {
-          sub.textContent = `Tự động: ${Utils.formatPoints(item.autoScore)}/${Utils.formatPoints(item.autoMaxScore)} đ • Tự luận (${Utils.formatPoints(item.essayMaxScore)} đ): GV chấm`;
+          sub.textContent = `${autoPrefix}Tự luận (${Utils.formatPoints(item.essayMaxScore)} đ): GV chấm`;
         } else {
-          sub.textContent = `Tự động: ${Utils.formatPoints(item.autoScore)}/${Utils.formatPoints(item.autoMaxScore)} đ • Tự luận: ${Utils.formatPoints(item.essayMaxScore)} đ`;
+          sub.textContent = `${autoPrefix}Tự luận: ${Utils.formatPoints(item.essayMaxScore)} đ`;
         }
         row.appendChild(sub);
       }
