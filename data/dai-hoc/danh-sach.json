@@ -22,6 +22,22 @@
       "duration": 60,
       "topic": "Đánh giá trong giáo dục",
       "file": "danh-gia-trong-giao-duc/de-2.json"
+    },
+    {
+      "id": "dh-tt2-de-1",
+      "title": "Đề thi cuối kì Tiếng Trung Quốc Sơ cấp 1 — Đề 1 (Mã đề A)",
+      "date": "2026-12-09",
+      "duration": 90,
+      "topic": "Tiếng Trung 2",
+      "file": "tieng-trung-2/de-1.json"
+    },
+    {
+      "id": "dh-tt2-de-2",
+      "title": "Đề thi cuối kì Tiếng Trung Quốc Sơ cấp 1 — Đề 2 (Mã đề B)",
+      "date": "2026-12-09",
+      "duration": 90,
+      "topic": "Tiếng Trung 2",
+      "file": "tieng-trung-2/de-2.json"
     }
   ]
 }

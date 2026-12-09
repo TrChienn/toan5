@@ -1,0 +1,774 @@
+{
+  "id": "dh-tt2-de-2",
+  "grade": "dai-hoc",
+  "title": "Đề thi cuối kì Tiếng Trung Quốc Sơ cấp 1 — Đề 2 (Mã đề B)",
+  "topic": "Tiếng Trung 2",
+  "duration": 90,
+  "total_points": 100,
+  "description": "HNUE • Giáo trình Hán ngữ Boya Sơ cấp Tập 1 (Bài 1 – Bài 19) • 50 câu (100 điểm)",
+  "questions": [
+    {
+      "no": 1,
+      "type": "mcq",
+      "points": 2,
+      "topic": "Phần I: Chọn phiên âm (pinyin) đúng",
+      "question": "Chọn phiên âm đúng cho từ: 游泳",
+      "options": {
+        "A": "yōuyǒng",
+        "B": "yóuyóng",
+        "C": "yóuyǒng",
+        "D": "yǒuyǒng"
+      },
+      "answer": "C",
+      "explanation": "[Bài 11] 游泳 đọc là yóuyǒng (bơi lội)."
+    },
+    {
+      "no": 2,
+      "type": "mcq",
+      "points": 2,
+      "topic": "Phần I: Chọn phiên âm (pinyin) đúng",
+      "question": "Chọn phiên âm đúng cho từ: 颜色",
+      "options": {
+        "A": "yǎnsè",
+        "B": "yánsē",
+        "C": "yángsè",
+        "D": "yánsè"
+      },
+      "answer": "D",
+      "explanation": "[Bài 14] 颜色 đọc là yánsè (màu sắc)."
+    },
+    {
+      "no": 3,
+      "type": "mcq",
+      "points": 2,
+      "topic": "Phần I: Chọn phiên âm (pinyin) đúng",
+      "question": "Chọn phiên âm đúng cho từ: 啤酒",
+      "options": {
+        "A": "bǐjiǔ",
+        "B": "píjiǔ",
+        "C": "píjiù",
+        "D": "pǐjiǔ"
+      },
+      "answer": "B",
+      "explanation": "[Bài 9] 啤酒 đọc là píjiǔ (bia)."
+    },
+    {
+      "no": 4,
+      "type": "mcq",
+      "points": 2,
+      "topic": "Phần I: Chọn phiên âm (pinyin) đúng",
+      "question": "Chọn phiên âm đúng cho từ: 教室",
+      "options": {
+        "A": "jiàoshì",
+        "B": "jiāoshì",
+        "C": "jiàosì",
+        "D": "jiǎoshì"
+      },
+      "answer": "A",
+      "explanation": "[Bài 13] 教室 đọc là jiàoshì (phòng học)."
+    },
+    {
+      "no": 5,
+      "type": "mcq",
+      "points": 2,
+      "topic": "Phần I: Chọn phiên âm (pinyin) đúng",
+      "question": "Chọn phiên âm đúng cho từ: 习惯",
+      "options": {
+        "A": "xīguàn",
+        "B": "xíguǎn",
+        "C": "xìguàn",
+        "D": "xíguàn"
+      },
+      "answer": "D",
+      "explanation": "[Bài 19] 习惯 đọc là xíguàn (thói quen, quen với)."
+    },
+    {
+      "no": 6,
+      "type": "mcq",
+      "points": 2,
+      "topic": "Phần I: Chọn phiên âm (pinyin) đúng",
+      "question": "Chọn phiên âm đúng cho từ: 礼物",
+      "options": {
+        "A": "lìwù",
+        "B": "lǐwù",
+        "C": "nǐwù",
+        "D": "lǐwū"
+      },
+      "answer": "B",
+      "explanation": "[Bài 15] 礼物 đọc là lǐwù (quà tặng)."
+    },
+    {
+      "no": 7,
+      "type": "mcq",
+      "points": 2,
+      "topic": "Phần I: Chọn phiên âm (pinyin) đúng",
+      "question": "Chọn phiên âm đúng cho từ: 图书馆",
+      "options": {
+        "A": "tūshūguǎn",
+        "B": "túshūguàn",
+        "C": "túshūguǎn",
+        "D": "túshūkuǎn"
+      },
+      "answer": "C",
+      "explanation": "[Bài 4] 图书馆 đọc là túshūguǎn (thư viện)."
+    },
+    {
+      "no": 8,
+      "type": "mcq",
+      "points": 2,
+      "topic": "Phần I: Chọn phiên âm (pinyin) đúng",
+      "question": "Chọn phiên âm đúng cho từ: 热情",
+      "options": {
+        "A": "rèqíng",
+        "B": "rèqīng",
+        "C": "rěqíng",
+        "D": "rèjīng"
+      },
+      "answer": "A",
+      "explanation": "[Bài 17] 热情 đọc là rèqíng (nhiệt tình)."
+    },
+    {
+      "no": 9,
+      "type": "mcq",
+      "points": 2,
+      "topic": "Phần I: Chọn phiên âm (pinyin) đúng",
+      "question": "Chọn phiên âm đúng cho từ: 季节",
+      "options": {
+        "A": "jǐjié",
+        "B": "jìjié",
+        "C": "jìjiē",
+        "D": "qìjié"
+      },
+      "answer": "B",
+      "explanation": "[Bài 11] 季节 đọc là jìjié (mùa)."
+    },
+    {
+      "no": 10,
+      "type": "mcq",
+      "points": 2,
+      "topic": "Phần I: Chọn phiên âm (pinyin) đúng",
+      "question": "Chọn phiên âm đúng cho từ: 跳舞",
+      "options": {
+        "A": "tiāowǔ",
+        "B": "tiàowù",
+        "C": "diàowǔ",
+        "D": "tiàowǔ"
+      },
+      "answer": "D",
+      "explanation": "[Bài 16] 跳舞 đọc là tiàowǔ (nhảy múa, khiêu vũ)."
+    },
+    {
+      "no": 11,
+      "type": "mcq",
+      "points": 2,
+      "topic": "Phần II: Chọn vị trí đúng",
+      "question": "Chọn vị trí đúng để điền từ trong ngoặc: 我们 [A] 每天 [B] 上午 [C] 八点 [D] 有汉语课。 （都）",
+      "options": {
+        "A": "Vị trí A",
+        "B": "Vị trí B",
+        "C": "Vị trí C",
+        "D": "Vị trí D"
+      },
+      "answer": "D",
+      "explanation": "[Bài 12 (15)] Cấu trúc 每……都……: phó từ 都 đứng sau cụm thời gian 每天上午八点 và trước động từ 有."
+    },
+    {
+      "no": 12,
+      "type": "mcq",
+      "points": 2,
+      "topic": "Phần II: Chọn vị trí đúng",
+      "question": "Chọn vị trí đúng để điền từ trong ngoặc: 今天的饺子 [A] 好吃 [B] 了，[C] 我 [D] 吃了二十个。 （太）",
+      "options": {
+        "A": "Vị trí A",
+        "B": "Vị trí B",
+        "C": "Vị trí C",
+        "D": "Vị trí D"
+      },
+      "answer": "A",
+      "explanation": "[Bài 16] Cấu trúc cảm thán 太 + adj. + 了: phó từ 太 đứng ngay trước tính từ 好吃 (今天的饺子太好吃了)."
+    },
+    {
+      "no": 13,
+      "type": "mcq",
+      "points": 2,
+      "topic": "Phần II: Chọn vị trí đúng",
+      "question": "Chọn vị trí đúng để điền từ trong ngoặc: 这件 [A] 蓝毛衣 [B] 颜色 [C] 好看 [D] 的。 （挺）",
+      "options": {
+        "A": "Vị trí A",
+        "B": "Vị trí B",
+        "C": "Vị trí C",
+        "D": "Vị trí D"
+      },
+      "answer": "C",
+      "explanation": "[Bài 14 (15)] Cấu trúc 挺 + adj. + 的: phó từ 挺 đứng ngay trước tính từ 好看 (颜色挺好看的)."
+    },
+    {
+      "no": 14,
+      "type": "mcq",
+      "points": 2,
+      "topic": "Phần II: Chọn vị trí đúng",
+      "question": "Chọn vị trí đúng để điền từ trong ngoặc: 昨天晚上 [A] 我 [B] 喝 [C] 啤酒，[D] 喝了茶。 （没有）",
+      "options": {
+        "A": "Vị trí A",
+        "B": "Vị trí B",
+        "C": "Vị trí C",
+        "D": "Vị trí D"
+      },
+      "answer": "B",
+      "explanation": "[Bài 7 (10)] Phó từ phủ định 没有 đứng sau chủ ngữ 我 và đứng trước động từ 喝: 昨天晚上我没有喝啤酒，喝了茶。"
+    },
+    {
+      "no": 15,
+      "type": "mcq",
+      "points": 2,
+      "topic": "Phần II: Chọn vị trí đúng",
+      "question": "Chọn vị trí đúng để điền từ trong ngoặc: 明天早上 [A] 八点有课，弟弟 [B] 六点半 [C] 起床 [D] 了。 （就）",
+      "options": {
+        "A": "Vị trí A",
+        "B": "Vị trí B",
+        "C": "Vị trí C",
+        "D": "Vị trí D"
+      },
+      "answer": "C",
+      "explanation": "[Bài 19] Phó từ 就 biểu thị hành động diễn ra sớm, đứng sau mốc thời gian 六点半 và trước động từ 起床."
+    },
+    {
+      "no": 16,
+      "type": "mcq",
+      "points": 2,
+      "topic": "Phần III: Điền vào chỗ trống",
+      "question": "今天外边刮大风，也很冷，______我不想去公园玩儿了。",
+      "options": {
+        "A": "不过",
+        "B": "如果",
+        "C": "所以",
+        "D": "然后"
+      },
+      "answer": "C",
+      "explanation": "[Bài 15] Liên từ 所以 biểu thị kết quả do nguyên nhân thời tiết lạnh ở vế trước."
+    },
+    {
+      "no": 17,
+      "type": "mcq",
+      "points": 2,
+      "topic": "Phần III: Điền vào chỗ trống",
+      "question": "张老师家有______个孩子，一个哥哥和一个妹妹。",
+      "options": {
+        "A": "二",
+        "B": "两",
+        "C": "几",
+        "D": "多少"
+      },
+      "answer": "B",
+      "explanation": "[Bài 8 (10)] Trước lượng từ 个 dùng 两 (两个孩子), không dùng 二."
+    },
+    {
+      "no": 18,
+      "type": "mcq",
+      "points": 2,
+      "topic": "Phần III: Điền vào chỗ trống",
+      "question": "玛丽是英国留学生，她喜欢吃中国菜，不过不______做。",
+      "options": {
+        "A": "在",
+        "B": "挺",
+        "C": "得",
+        "D": "会"
+      },
+      "answer": "D",
+      "explanation": "[Bài 17] Động từ năng nguyện 会 (不会做) biểu thị kỹ năng nấu ăn thông qua học tập."
+    },
+    {
+      "no": 19,
+      "type": "mcq",
+      "points": 2,
+      "topic": "Phần III: Điền vào chỗ trống",
+      "question": "A：听说你上个星期去北京了，那儿的天气______？\nB：每天都是晴天，非常舒服。",
+      "options": {
+        "A": "怎么样",
+        "B": "什么",
+        "C": "多少",
+        "D": "哪儿"
+      },
+      "answer": "A",
+      "explanation": "[Bài 11] Dùng đại từ nghi vấn 怎么样 ở cuối câu để hỏi tình hình thời tiết."
+    },
+    {
+      "no": 20,
+      "type": "mcq",
+      "points": 2,
+      "topic": "Phần III: Điền vào chỗ trống",
+      "question": "明天早上八点有汉语课，我今天晚上______早一点儿睡觉。",
+      "options": {
+        "A": "挺",
+        "B": "得",
+        "C": "刚",
+        "D": "很"
+      },
+      "answer": "B",
+      "explanation": "[Bài 18] Động từ năng nguyện 得 (děi) biểu thị sự cần thiết khách quan."
+    },
+    {
+      "no": 21,
+      "type": "mcq",
+      "points": 2,
+      "topic": "Phần III: Điền vào chỗ trống",
+      "question": "李军对大卫说：“现在已经十一点半了，______一起去食堂吃午饭吧。”",
+      "options": {
+        "A": "他们",
+        "B": "你们",
+        "C": "自己",
+        "D": "咱们"
+      },
+      "answer": "D",
+      "explanation": "[Bài 13] 咱们 bao gồm cả người nói (Lý Quân) và người nghe (Đại Vệ)."
+    },
+    {
+      "no": 22,
+      "type": "mcq",
+      "points": 2,
+      "topic": "Phần III: Điền vào chỗ trống",
+      "question": "昨天晚上他写作业写得很晚，夜里一点______睡觉。",
+      "options": {
+        "A": "就",
+        "B": "还",
+        "C": "才",
+        "D": "刚"
+      },
+      "answer": "C",
+      "explanation": "[Bài 19] Phó từ 才 biểu thị hành động diễn ra muộn hơn bình thường."
+    },
+    {
+      "no": 23,
+      "type": "mcq",
+      "points": 2,
+      "topic": "Phần III: Điền vào chỗ trống",
+      "question": "周末在家里的时候，我常常______音乐，觉得很舒服。",
+      "options": {
+        "A": "听听",
+        "B": "听了",
+        "C": "没听",
+        "D": "别听"
+      },
+      "answer": "A",
+      "explanation": "[Bài 16] Lặp động từ 听听 diễn tả hành động thư giãn, nhẹ nhàng."
+    },
+    {
+      "no": 24,
+      "type": "mcq",
+      "points": 2,
+      "topic": "Phần III: Điền vào chỗ trống",
+      "question": "哥哥昨天在商店买了一______新自行车，颜色很漂亮。",
+      "options": {
+        "A": "本",
+        "B": "件",
+        "C": "辆",
+        "D": "把"
+      },
+      "answer": "C",
+      "explanation": "[Bài 9 (10)] Lượng từ của xe đạp (自行车) là 辆."
+    },
+    {
+      "no": 25,
+      "type": "mcq",
+      "points": 2,
+      "topic": "Phần III: Điền vào chỗ trống",
+      "question": "这件红毛衣比较小，我想试一试那件蓝______。",
+      "options": {
+        "A": "了",
+        "B": "的",
+        "C": "呢",
+        "D": "吧"
+      },
+      "answer": "B",
+      "explanation": "[Bài 14] Cụm chữ 的 (蓝的 = 蓝毛衣) thay thế cho danh từ đã xuất hiện ở vế trước."
+    },
+    {
+      "no": 26,
+      "type": "mcq",
+      "points": 2,
+      "topic": "Phần IV: Chọn câu đúng ngữ pháp",
+      "question": "Chọn 1 câu đúng ngữ pháp và tự nhiên nhất:",
+      "options": {
+        "A": "这件衣服颜色有点儿深，我想看别的。",
+        "B": "这件衣服颜色一点儿深，我想看别的。",
+        "C": "这件衣服颜色深有点儿，我想看别的。",
+        "D": "这件衣服有点儿颜色深，我想看别的。"
+      },
+      "answer": "A",
+      "explanation": "[Bài 14] Phó từ mức độ 有点儿 đứng ngay trước tính từ 深 (颜色有点儿深)."
+    },
+    {
+      "no": 27,
+      "type": "mcq",
+      "points": 2,
+      "topic": "Phần IV: Chọn câu đúng ngữ pháp",
+      "question": "Chọn 1 câu đúng ngữ pháp và tự nhiên nhất:",
+      "options": {
+        "A": "超市里有很多食品，啦饺子、啦米饭、啦面包，都很方便。",
+        "B": "超市里有很多食品，饺子的、米饭的、面包的，都很方便。",
+        "C": "超市里有很多食品，饺子啦、米饭啦、面包啦，都很方便。",
+        "D": "超市里有很多食品，饺子啦、米饭啦、面包啦，都也很方便。"
+      },
+      "answer": "C",
+      "explanation": "[Bài 18] Trợ từ liệt kê 啦 đặt sau từng danh từ được liệt kê."
+    },
+    {
+      "no": 28,
+      "type": "mcq",
+      "points": 2,
+      "topic": "Phần IV: Chọn câu đúng ngữ pháp",
+      "question": "Chọn 1 câu đúng ngữ pháp và tự nhiên nhất:",
+      "options": {
+        "A": "你明天下午去不去图书馆借书吗？",
+        "B": "你明天下午去不去图书馆借书？",
+        "C": "你明天下午去不图书馆借书？",
+        "D": "你明天下午不去去图书馆借书？"
+      },
+      "answer": "B",
+      "explanation": "[Bài 13] Câu hỏi chính phản V不V (去不去) không dùng kèm trợ từ nghi vấn 吗 ở cuối câu."
+    },
+    {
+      "no": 29,
+      "type": "mcq",
+      "points": 2,
+      "topic": "Phần IV: Chọn câu đúng ngữ pháp",
+      "question": "Chọn 1 câu đúng ngữ pháp và tự nhiên nhất:",
+      "options": {
+        "A": "我们明天上午八点半见面在图书馆门口。",
+        "B": "我们在图书馆门口见面明天上午八点半。",
+        "C": "明天上午八点半在图书馆门口见面我们。",
+        "D": "我们明天上午八点半在图书馆门口见面。"
+      },
+      "answer": "D",
+      "explanation": "[Bài 5 & 16] Trật tự chuẩn: Chủ ngữ + Thời gian + 在 + Địa điểm + Động từ."
+    },
+    {
+      "no": 30,
+      "type": "mcq",
+      "points": 2,
+      "topic": "Phần IV: Chọn câu đúng ngữ pháp",
+      "question": "Chọn 1 câu đúng ngữ pháp và tự nhiên nhất:",
+      "options": {
+        "A": "以前我不习惯喝茶，现在已经我习惯了。",
+        "B": "以前我不习惯喝茶，现在我习惯已经了。",
+        "C": "以前我不习惯喝茶，现在我没已经习惯了。",
+        "D": "以前我不习惯喝茶，现在我已经习惯了。"
+      },
+      "answer": "D",
+      "explanation": "[Bài 19] Trật tự chuẩn: Chủ ngữ + 已经 + Động từ + 了."
+    },
+    {
+      "no": 31,
+      "type": "short_answer",
+      "points": 2,
+      "topic": "Phần V: Sắp xếp từ thành câu",
+      "question": "Sắp xếp các từ sau thành câu hoàn chỉnh: 不去  的话  就  时间  如果  我  了  没有",
+      "answer": "如果没有时间的话，我就不去了。",
+      "accepted_answers": [
+        "如果没有时间的话，我就不去了。",
+        "如果没有时间的话我就不去了",
+        "如果没有时间的话,我就不去了。"
+      ],
+      "explanation": "[Bài 18] Câu phức giả thiết 如果……的话，就……; phó từ 就 đứng sau chủ ngữ 我 và trước 不去."
+    },
+    {
+      "no": 32,
+      "type": "short_answer",
+      "points": 2,
+      "topic": "Phần V: Sắp xếp từ thành câu",
+      "question": "Sắp xếp các từ sau thành câu hoàn chỉnh: 很  留学生  多  图书馆  的",
+      "answer": "图书馆的留学生很多。",
+      "accepted_answers": [
+        "图书馆的留学生很多。",
+        "图书馆的留学生很多"
+      ],
+      "explanation": "[Bài 11] Cụm định ngữ 图书馆的留学生 làm chủ ngữ, phó từ 很 + tính từ 多 làm vị ngữ."
+    },
+    {
+      "no": 33,
+      "type": "short_answer",
+      "points": 2,
+      "topic": "Phần V: Sắp xếp từ thành câu",
+      "question": "Sắp xếp các từ sau thành câu hoàn chỉnh: 喝  你  不  茶  还是  喝",
+      "answer": "你喝茶还是不喝？",
+      "accepted_answers": [
+        "你喝茶还是不喝？",
+        "你喝茶还是不喝?",
+        "你喝茶还是不喝"
+      ],
+      "explanation": "[Bài 17] Câu hỏi lựa chọn dạng khẳng định – phủ định: V + O + 还是 + 不 + V？"
+    },
+    {
+      "no": 34,
+      "type": "short_answer",
+      "points": 2,
+      "topic": "Phần V: Sắp xếp từ thành câu",
+      "question": "Sắp xếp các từ sau thành câu hoàn chỉnh: 看书  回  我  借书  然后  图书馆  先  宿舍  去",
+      "answer": "我先去图书馆借书，然后回宿舍看书。",
+      "accepted_answers": [
+        "我先去图书馆借书，然后回宿舍看书。",
+        "我先去图书馆借书然后回宿舍看书",
+        "我先去图书馆借书,然后回宿舍看书。"
+      ],
+      "explanation": "[Bài 13] Câu liên động kết hợp trình tự thời gian 先……，然后……"
+    },
+    {
+      "no": 35,
+      "type": "short_answer",
+      "points": 2,
+      "topic": "Phần V: Sắp xếp từ thành câu",
+      "question": "Sắp xếp các từ sau thành câu hoàn chỉnh: 汉语  在  常常  我们  学习  教室里",
+      "answer": "我们常常在教室里学习汉语。",
+      "accepted_answers": [
+        "我们常常在教室里学习汉语。",
+        "我们常常在教室里学习汉语"
+      ],
+      "explanation": "[Bài 16] Trật tự chuẩn: Chủ ngữ + Phó từ tần suất (常常) + Trạng ngữ địa điểm (在教室里) + Động từ + Tân ngữ."
+    },
+    {
+      "no": 36,
+      "type": "short_answer",
+      "points": 2,
+      "topic": "Phần VI: Hoàn thành hội thoại",
+      "question": "Dùng từ gợi ý trong ngoặc hoàn thành hội thoại:\nA：今天天气很冷，我不去商店买东西了。\nB：____________________？（不是……吗）",
+      "answer": "你不是说今天要去买毛衣吗？",
+      "accepted_answers": [
+        "你不是说今天要去买毛衣吗？",
+        "你不是说今天要去买毛衣吗",
+        "咱们不是说好今天一起去买东西吗？",
+        "咱们不是说好今天一起去买东西吗",
+        "你不是想去买衣服吗？",
+        "你不是想去买衣服吗"
+      ],
+      "explanation": "[Bài 18] Câu hỏi phản vấn 不是……吗？ dùng để nhắc lại sự việc đã biết và nhấn mạnh khẳng định."
+    },
+    {
+      "no": 37,
+      "type": "short_answer",
+      "points": 2,
+      "topic": "Phần VI: Hoàn thành hội thoại",
+      "question": "Dùng từ gợi ý trong ngoặc hoàn thành hội thoại:\nA：你们国家秋天的天气怎么样？\nB：____________________。（不……不……）",
+      "answer": "我们国家秋天的天气不冷不热，非常舒服。",
+      "accepted_answers": [
+        "我们国家秋天的天气不冷不热，非常舒服。",
+        "我们国家秋天的天气不冷不热，非常舒服",
+        "不冷不热，非常舒服。",
+        "不冷不热，非常舒服",
+        "秋天不冷不热，很舒服。",
+        "秋天不冷不热，很舒服"
+      ],
+      "explanation": "[Bài 11] Cấu trúc 不A不B (不冷不热) biểu thị mức độ vừa phải, dễ chịu."
+    },
+    {
+      "no": 38,
+      "type": "short_answer",
+      "points": 2,
+      "topic": "Phần VI: Hoàn thành hội thoại",
+      "question": "Dùng từ gợi ý trong ngoặc hoàn thành hội thoại:\nA：请问，哪座楼是留学生宿舍？\nB：____________________。（就是）",
+      "answer": "那边那座白楼就是留学生宿舍。",
+      "accepted_answers": [
+        "那边那座白楼就是留学生宿舍。",
+        "那边那座白楼就是留学生宿舍",
+        "那座楼就是留学生宿舍。",
+        "那座楼就是留学生宿舍",
+        "图书馆东边那座楼就是留学生宿舍。",
+        "图书馆东边那座楼就是留学生宿舍"
+      ],
+      "explanation": "[Bài 17] Phó từ 就是 dùng để nhấn mạnh khẳng định."
+    },
+    {
+      "no": 39,
+      "type": "short_answer",
+      "points": 2,
+      "topic": "Phần VI: Hoàn thành hội thoại",
+      "question": "Dùng từ gợi ý trong ngoặc hoàn thành hội thoại:\nA：____________________？（多大年纪）\nB：我爷爷今年七十五岁了，身体非常好。",
+      "answer": "你爷爷今年多大年纪了？",
+      "accepted_answers": [
+        "你爷爷今年多大年纪了？",
+        "你爷爷今年多大年纪了",
+        "你爷爷今年多大年纪？",
+        "你爷爷今年多大年纪",
+        "请问，你爷爷多大年纪？",
+        "你爷爷多大年纪了？"
+      ],
+      "explanation": "[Bài 19] Dùng 多大年纪 để hỏi tuổi người lớn tuổi một cách lịch sự."
+    },
+    {
+      "no": 40,
+      "type": "short_answer",
+      "points": 2,
+      "topic": "Phần VI: Hoàn thành hội thoại",
+      "question": "Dùng từ gợi ý trong ngoặc hoàn thành hội thoại:\nA：喂，玛丽，你现在在宿舍吗？\nB：在，____________________。（正在……呢）",
+      "answer": "我正在做作业呢。",
+      "accepted_answers": [
+        "我正在做作业呢。",
+        "我正在做作业呢",
+        "我正在洗衣服呢。",
+        "我正在洗衣服呢",
+        "我正在看电视呢。",
+        "我正在看电视呢",
+        "我正在看书呢。",
+        "我正在看书呢"
+      ],
+      "explanation": "[Bài 12] Cấu trúc 正在 + V + O + 呢 biểu thị hành động đang diễn ra."
+    },
+    {
+      "no": 41,
+      "type": "short_answer",
+      "points": 2,
+      "topic": "Phần VII: Đọc hiểu (Đoạn văn 1)",
+      "question": "<strong>Đoạn văn 1 (Câu 41 – 45):</strong>\n昨天是星期六，张红和玛丽一起去王老师家做客。王老师家离学校不远，她们先去购物中心买了一些水果和饮料，一瓶果汁五块钱，一瓶啤酒八块钱，一共花了三十块钱。然后她们打车去王老师家。王老师非常热情，请她们喝茶、吃水果，中午还做了很多好吃的中国菜。玛丽是英国留学生，她最喜欢吃中国面条儿，觉得今天的面条儿味道特别好。下午四点半，她们才回学校。\n\n<strong>【Câu hỏi】</strong> 王老师请她们喝了什么、吃了什么？",
+      "answer": "王老师请她们喝了茶，吃了水果，中午还做了很多好吃的中国菜（面条儿）。",
+      "accepted_answers": [
+        "王老师请她们喝了茶，吃了水果，中午还做了很多好吃的中国菜（面条儿）。",
+        "王老师请她们喝了茶，吃了水果，中午还做了很多好吃的中国菜（面条儿）",
+        "王老师请她们喝茶、吃水果，中午还做了很多好吃的中国菜。",
+        "王老师请她们喝茶、吃水果，中午还做了很多好吃的中国菜"
+      ],
+      "explanation": "[Bài 17 & 18] Tổng hợp toàn bộ đồ uống và món ăn trong câu 4 và câu 5 đoạn văn 1."
+    },
+    {
+      "no": 42,
+      "type": "short_answer",
+      "points": 2,
+      "topic": "Phần VII: Đọc hiểu (Đoạn văn 1)",
+      "question": "<strong>Đoạn văn 1 (Câu 41 – 45):</strong>\n昨天是星期六，张红和玛丽一起去王老师家做客。王老师家离学校不远，她们先去购物中心买了一些水果和饮料，一瓶果汁五块钱，一瓶啤酒八块钱，一共花了三十块钱。然后她们打车去王老师家。王老师非常热情，请她们喝茶、吃水果，中午还做了很多好吃的中国菜。玛丽是英国留学生，她最喜欢吃中国面条儿，觉得今天的面条儿味道特别好。下午四点半，她们才回学校。\n\n<strong>【Câu hỏi】</strong> 为什么玛丽觉得今天的午饭特别好吃？",
+      "answer": "因为王老师做了很多好吃的中国菜，而且玛丽最喜欢吃中国面条儿，觉得今天的面条儿味道特别好。",
+      "accepted_answers": [
+        "因为王老师做了很多好吃的中国菜，而且玛丽最喜欢吃中国面条儿，觉得今天的面条儿味道特别好。",
+        "因为王老师做了很多好吃的中国菜，而且玛丽最喜欢吃中国面条儿，觉得今天的面条儿味道特别好",
+        "因为她最喜欢吃中国面条儿，觉得今天的面条儿味道特别好。",
+        "因为她最喜欢吃中国面条儿，觉得今天的面条儿味道特别好"
+      ],
+      "explanation": "[Bài 14 & 18] Tổng hợp thông tin ở câu 4 và câu 5 đoạn văn 1."
+    },
+    {
+      "no": 43,
+      "type": "short_answer",
+      "points": 2,
+      "topic": "Phần VII: Đọc hiểu (Đoạn văn 1)",
+      "question": "<strong>Đoạn văn 1 (Câu 41 – 45):</strong>\n昨天是星期六，张红和玛丽一起去王老师家做客。王老师家离学校不远，她们先去购物中心买了一些水果和饮料，一瓶果汁五块钱，一瓶啤酒八块钱，一共花了三十块钱。然后她们打车去王老师家。王老师非常热情，请她们喝茶、吃水果，中午还做了很多好吃的中国菜。玛丽是英国留学生，她最喜欢吃中国面条儿，觉得今天的面条儿味道特别好。下午四点半，她们才回学校。\n\n<strong>【Câu hỏi】</strong> 玛丽是哪国留学生？",
+      "answer": "玛丽是英国留学生。",
+      "accepted_answers": [
+        "玛丽是英国留学生。",
+        "玛丽是英国留学生",
+        "英国留学生。",
+        "英国留学生",
+        "英国。",
+        "英国"
+      ],
+      "explanation": "[Bài 2] Thông tin ở câu thứ 5 đoạn văn 1."
+    },
+    {
+      "no": 44,
+      "type": "short_answer",
+      "points": 2,
+      "topic": "Phần VII: Đọc hiểu (Đoạn văn 1)",
+      "question": "<strong>Đoạn văn 1 (Câu 41 – 45):</strong>\n昨天是星期六，张红和玛丽一起去王老师家做客。王老师家离学校不远，她们先去购物中心买了一些水果和饮料，一瓶果汁五块钱，一瓶啤酒八块钱，一共花了三十块钱。然后她们打车去王老师家。王老师非常热情，请她们喝茶、吃水果，中午还做了很多好吃的中国菜。玛丽是英国留学生，她最喜欢吃中国面条儿，觉得今天的面条儿味道特别好。下午四点半，她们才回学校。\n\n<strong>【Câu hỏi】</strong> 她们是怎么去王老师家的？",
+      "answer": "她们先去购物中心买东西，然后打车去王老师家的。",
+      "accepted_answers": [
+        "她们先去购物中心买东西，然后打车去王老师家的。",
+        "她们先去购物中心买东西，然后打车去王老师家的",
+        "她们打车去王老师家的。",
+        "她们打车去王老师家的",
+        "打车去的。",
+        "打车去的"
+      ],
+      "explanation": "[Bài 13 & 17] Thông tin ở câu 2 và câu 3 đoạn văn 1 (打车)."
+    },
+    {
+      "no": 45,
+      "type": "short_answer",
+      "points": 2,
+      "topic": "Phần VII: Đọc hiểu (Đoạn văn 1)",
+      "question": "<strong>Đoạn văn 1 (Câu 41 – 45):</strong>\n昨天是星期六，张红和玛丽一起去王老师家做客。王老师家离学校不远，她们先去购物中心买了一些水果和饮料，一瓶果汁五块钱，一瓶啤酒八块钱，一共花了三十块钱。然后她们打车去王老师家。王老师非常热情，请她们喝茶、吃水果，中午还做了很多好吃的中国菜。玛丽是英国留学生，她最喜欢吃中国面条儿，觉得今天的面条儿味道特别好。下午四点半，她们才回学校。\n\n<strong>【Câu hỏi】</strong> 张红和谁一起去王老师家做客？",
+      "answer": "张红和玛丽一起去王老师家做客。",
+      "accepted_answers": [
+        "张红和玛丽一起去王老师家做客。",
+        "张红和玛丽一起去王老师家做客",
+        "玛丽。",
+        "玛丽",
+        "和玛丽。",
+        "和玛丽"
+      ],
+      "explanation": "[Bài 17] Thông tin ở câu đầu tiên đoạn văn 1."
+    },
+    {
+      "no": 46,
+      "type": "short_answer",
+      "points": 2,
+      "topic": "Phần VII: Đọc hiểu (Đoạn văn 2)",
+      "question": "<strong>Đoạn văn 2 (Câu 46 – 50):</strong>\n大卫是美国留学生，今年二十岁，现在在北京大学学习汉语。刚来北京的时候，他每天晚上十二点半睡觉，早上八点半起床，常常不吃早饭就去教室上课。那时候他也不太习惯北京的天气，说冬天太冷了，常常刮风。现在他来北京已经半年了，他的生活习惯改了很多。他每天晚上十点半睡觉，早上七点起床，吃了早饭再去教室上课。周末的时候，他喜欢在宿舍里看看电视，有时候也和朋友一起去公园玩儿。\n\n<strong>【Câu hỏi】</strong> 现在大卫每天早上起床以后做什么？",
+      "answer": "他每天早上七点起床，吃了早饭再去教室上课。",
+      "accepted_answers": [
+        "他每天早上七点起床，吃了早饭再去教室上课。",
+        "他每天早上七点起床，吃了早饭再去教室上课",
+        "吃了早饭再去教室上课。",
+        "吃了早饭再去教室上课"
+      ],
+      "explanation": "[Bài 12 & 13] Thông tin ở câu thứ 5 đoạn văn 2."
+    },
+    {
+      "no": 47,
+      "type": "short_answer",
+      "points": 2,
+      "topic": "Phần VII: Đọc hiểu (Đoạn văn 2)",
+      "question": "<strong>Đoạn văn 2 (Câu 46 – 50):</strong>\n大卫是美国留学生，今年二十岁，现在在北京大学学习汉语。刚来北京的时候，他每天晚上十二点半睡觉，早上八点半起床，常常不吃早饭就去教室上课。那时候他也不太习惯北京的天气，说冬天太冷了，常常刮风。现在他来北京已经半年了，他的生活习惯改了很多。他每天晚上十点半睡觉，早上七点起床，吃了早饭再去教室上课。周末的时候，他喜欢在宿舍里看看电视，有时候也和朋友一起去公园玩儿。\n\n<strong>【Câu hỏi】</strong> 大卫周末的时候一般干什么？",
+      "answer": "他喜欢在宿舍里看看电视，有时候也和朋友一起去公园玩儿。",
+      "accepted_answers": [
+        "他喜欢在宿舍里看看电视，有时候也和朋友一起去公园玩儿。",
+        "他喜欢在宿舍里看看电视，有时候也和朋友一起去公园玩儿",
+        "在宿舍里看看电视，有时候也和朋友一起去公园玩儿。",
+        "在宿舍里看看电视，有时候也和朋友一起去公园玩儿"
+      ],
+      "explanation": "[Bài 16] Thông tin ở câu cuối đoạn văn 2."
+    },
+    {
+      "no": 48,
+      "type": "short_answer",
+      "points": 2,
+      "topic": "Phần VII: Đọc hiểu (Đoạn văn 2)",
+      "question": "<strong>Đoạn văn 2 (Câu 46 – 50):</strong>\n大卫是美国留学生，今年二十岁，现在在北京大学学习汉语。刚来北京的时候，他每天晚上十二点半睡觉，早上八点半起床，常常不吃早饭就去教室上课。那时候他也不太习惯北京的天气，说冬天太冷了，常常刮风。现在他来北京已经半年了，他的生活习惯改了很多。他每天晚上十点半睡觉，早上七点起床，吃了早饭再去教室上课。周末的时候，他喜欢在宿舍里看看电视，有时候也和朋友一起去公园玩儿。\n\n<strong>【Câu hỏi】</strong> 刚来北京的时候和现在，大卫每天晚上睡觉的时间有什么不一样？",
+      "answer": "刚来北京的时候，他每天晚上十二点半睡觉；现在他每天晚上十点半睡觉。",
+      "accepted_answers": [
+        "刚来北京的时候，他每天晚上十二点半睡觉；现在他每天晚上十点半睡觉。",
+        "刚来北京的时候，他每天晚上十二点半睡觉；现在他每天晚上十点半睡觉",
+        "以前十二点半睡觉，现在十点半睡觉。",
+        "以前十二点半睡觉，现在十点半睡觉"
+      ],
+      "explanation": "[Bài 19] Tổng hợp đối chiếu giờ đi ngủ trước đây (12:30) và hiện tại (10:30)."
+    },
+    {
+      "no": 49,
+      "type": "short_answer",
+      "points": 2,
+      "topic": "Phần VII: Đọc hiểu (Đoạn văn 2)",
+      "question": "<strong>Đoạn văn 2 (Câu 46 – 50):</strong>\n大卫是美国留学生，今年二十岁，现在在北京大学学习汉语。刚来北京的时候，他每天晚上十二点半睡觉，早上八点半起床，常常不吃早饭就去教室上课。那时候他也不太习惯北京的天气，说冬天太冷了，常常刮风。现在他来北京已经半年了，他的生活习惯改了很多。他每天晚上十点半睡觉，早上七点起床，吃了早饭再去教室上课。周末的时候，他喜欢在宿舍里看看电视，有时候也和朋友一起去公园玩儿。\n\n<strong>【Câu hỏi】</strong> 刚来北京的时候，大卫每天晚上睡几个小时？",
+      "answer": "刚来北京的时候，他每天晚上睡八个小时。",
+      "accepted_answers": [
+        "刚来北京的时候，他每天晚上睡八个小时。",
+        "刚来北京的时候，他每天晚上睡八个小时",
+        "八个小时。",
+        "八个小时",
+        "8个小时。",
+        "8个小时"
+      ],
+      "explanation": "[Bài 6 & 19] Suy luận từ mốc giờ: 12:30 đêm đến 8:30 sáng là 8 tiếng (八个小时)."
+    },
+    {
+      "no": 50,
+      "type": "short_answer",
+      "points": 2,
+      "topic": "Phần VII: Đọc hiểu (Đoạn văn 2)",
+      "question": "<strong>Đoạn văn 2 (Câu 46 – 50):</strong>\n大卫是美国留学生，今年二十岁，现在在北京大学学习汉语。刚来北京的时候，他每天晚上十二点半睡觉，早上八点半起床，常常不吃早饭就去教室上课。那时候他也不太习惯北京的天气，说冬天太冷了，常常刮风。现在他来北京已经半年了，他的生活习惯改了很多。他每天晚上十点半睡觉，早上七点起床，吃了早饭再去教室上课。周末的时候，他喜欢在宿舍里看看电视，有时候也和朋友一起去公园玩儿。\n\n<strong>【Câu hỏi】</strong> 为什么刚来北京的时候大卫不太习惯这里的天气？",
+      "answer": "因为北京的冬天太冷了，而且常常刮风。",
+      "accepted_answers": [
+        "因为北京的冬天太冷了，而且常常刮风。",
+        "因为北京的冬天太冷了，而且常常刮风",
+        "因为冬天太冷了，常常刮风。",
+        "因为冬天太冷了，常常刮风"
+      ],
+      "explanation": "[Bài 11 & 14] Thông tin ở câu thứ 3 đoạn văn 2."
+    }
+  ]
+}
