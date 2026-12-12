@@ -1,0 +1,610 @@
+{
+  "id": "lop5-cd1-hk1-2026",
+  "grade": 5,
+  "title": "Chủ đề 1: Ôn tập cuối học kì I năm 2026",
+  "topic": "Chủ đề 1: Ôn tập và bổ sung",
+  "duration": 45,
+  "total_points": 10,
+  "questions": [
+    {
+      "no": 1,
+      "type": "mcq",
+      "points": 0.25,
+      "topic": "Chủ đề 1: Ôn tập và bổ sung",
+      "question": "Phân số nào dưới đây là phân số thập phân?",
+      "options": {
+        "A": "$\\dfrac{3}{5}$",
+        "B": "$\\dfrac{7}{100}$",
+        "C": "$\\dfrac{10}{12}$",
+        "D": "$\\dfrac{9}{20}$"
+      },
+      "answer": "B",
+      "explanation": "[Nhận biết] Phân số thập phân là phân số có mẫu số là 10, 100, 1000,... nên $\\dfrac{7}{100}$ là phân số thập phân."
+    },
+    {
+      "no": 2,
+      "type": "mcq",
+      "points": 0.25,
+      "topic": "Chủ đề 1: Ôn tập và bổ sung",
+      "question": "Hỗn số $4\\dfrac{3}{5}$ đọc là:",
+      "options": {
+        "A": "Bốn ba phần năm",
+        "B": "Bốn và ba phần năm",
+        "C": "Ba phần năm bốn",
+        "D": "Bốn mươi ba phần năm"
+      },
+      "answer": "B",
+      "explanation": "[Nhận biết] Khi đọc hỗn số, ta đọc phần nguyên kèm chữ 'và' rồi đọc phần phân số: Bốn và ba phần năm."
+    },
+    {
+      "no": 3,
+      "type": "mcq",
+      "points": 0.25,
+      "topic": "Chủ đề 1: Ôn tập và bổ sung",
+      "question": "Chuyển hỗn số $2\\dfrac{1}{4}$ thành phân số ta được:",
+      "options": {
+        "A": "$\\dfrac{7}{4}$",
+        "B": "$\\dfrac{9}{4}$",
+        "C": "$\\dfrac{6}{4}$",
+        "D": "$\\dfrac{21}{4}$"
+      },
+      "answer": "B",
+      "explanation": "[Nhận biết] $2\\dfrac{1}{4} = \\dfrac{2 \\times 4 + 1}{4} = \\dfrac{9}{4}$."
+    },
+    {
+      "no": 4,
+      "type": "mcq",
+      "points": 0.25,
+      "topic": "Chủ đề 1: Ôn tập và bổ sung",
+      "question": "Trong hỗn số $5\\dfrac{7}{9}$, phần phân số là:",
+      "options": {
+        "A": "$5$",
+        "B": "$\\dfrac{5}{9}$",
+        "C": "$\\dfrac{7}{9}$",
+        "D": "$\\dfrac{7}{5}$"
+      },
+      "answer": "C",
+      "explanation": "[Nhận biết] Hỗn số $5\\dfrac{7}{9}$ gồm phần nguyên là $5$ và phần phân số là $\\dfrac{7}{9}$."
+    },
+    {
+      "no": 5,
+      "type": "mcq",
+      "points": 0.25,
+      "topic": "Chủ đề 1: Ôn tập và bổ sung",
+      "question": "Phân số $\\dfrac{45}{1000}$ viết dưới dạng số thập phân là:",
+      "options": {
+        "A": "$0,45$",
+        "B": "$4,5$",
+        "C": "$0,045$",
+        "D": "$0,0045$"
+      },
+      "answer": "C",
+      "explanation": "[Nhận biết] $\\dfrac{45}{1000} = 0,045$."
+    },
+    {
+      "no": 6,
+      "type": "mcq",
+      "points": 0.25,
+      "topic": "Chủ đề 1: Ôn tập và bổ sung",
+      "question": "Trên bản đồ tỉ lệ $1 : 1\\,000$, độ dài $1\\text{ cm}$ ứng với độ dài thật là:",
+      "options": {
+        "A": "$10\\text{ m}$",
+        "B": "$100\\text{ m}$",
+        "C": "$1\\text{ km}$",
+        "D": "$1\\text{ m}$"
+      },
+      "answer": "A",
+      "explanation": "[Nhận biết] Độ dài thật là $1\\text{ cm} \\times 1\\,000 = 1\\,000\\text{ cm} = 10\\text{ m}$."
+    },
+    {
+      "no": 7,
+      "type": "mcq",
+      "points": 0.25,
+      "topic": "Chủ đề 1: Ôn tập và bổ sung",
+      "question": "Tỉ số của $3$ và $8$ được viết là:",
+      "options": {
+        "A": "$\\dfrac{8}{3}$",
+        "B": "$\\dfrac{3}{8}$",
+        "C": "$3,8$",
+        "D": "$8,3$"
+      },
+      "answer": "B",
+      "explanation": "[Nhận biết] Tỉ số của $3$ và $8$ là $3 : 8$ hay $\\dfrac{3}{8}$."
+    },
+    {
+      "no": 8,
+      "type": "mcq",
+      "points": 0.25,
+      "topic": "Chủ đề 1: Ôn tập và bổ sung",
+      "question": "Kết quả của phép tính $\\dfrac{2}{3} + \\dfrac{1}{6}$ là:",
+      "options": {
+        "A": "$\\dfrac{3}{9}$",
+        "B": "$\\dfrac{5}{6}$",
+        "C": "$\\dfrac{3}{6}$",
+        "D": "$\\dfrac{1}{2}$"
+      },
+      "answer": "B",
+      "explanation": "[Nhận biết] $\\dfrac{2}{3} + \\dfrac{1}{6} = \\dfrac{4}{6} + \\dfrac{1}{6} = \\dfrac{5}{6}$."
+    },
+    {
+      "no": 9,
+      "type": "mcq",
+      "points": 0.25,
+      "topic": "Chủ đề 1: Ôn tập và bổ sung",
+      "question": "Phân số $\\dfrac{3}{4}$ viết thành phân số thập phân có mẫu số là $100$ là:",
+      "options": {
+        "A": "$\\dfrac{75}{100}$",
+        "B": "$\\dfrac{30}{100}$",
+        "C": "$\\dfrac{25}{100}$",
+        "D": "$\\dfrac{60}{100}$"
+      },
+      "answer": "A",
+      "explanation": "[Nhận biết] $\\dfrac{3}{4} = \\dfrac{3 \\times 25}{4 \\times 25} = \\dfrac{75}{100}$."
+    },
+    {
+      "no": 10,
+      "type": "mcq",
+      "points": 0.25,
+      "topic": "Chủ đề 1: Ôn tập và bổ sung",
+      "question": "Số tự nhiên $x$ thỏa mãn $\\dfrac{x}{10} = \\dfrac{30}{100}$ là:",
+      "options": {
+        "A": "$30$",
+        "B": "$300$",
+        "C": "$3$",
+        "D": "$1$"
+      },
+      "answer": "C",
+      "explanation": "[Nhận biết] Rút gọn $\\dfrac{30}{100} = \\dfrac{3}{10}$, suy ra $x = 3$."
+    },
+    {
+      "no": 11,
+      "type": "mcq",
+      "points": 0.25,
+      "topic": "Chủ đề 1: Ôn tập và bổ sung",
+      "question": "Kết quả của phép tính $\\dfrac{3}{8} + \\dfrac{2}{8}$ là:",
+      "options": {
+        "A": "$\\dfrac{5}{16}$",
+        "B": "$\\dfrac{5}{8}$",
+        "C": "$\\dfrac{6}{8}$",
+        "D": "$\\dfrac{1}{8}$"
+      },
+      "answer": "B",
+      "explanation": "[Nhận biết] $\\dfrac{3}{8} + \\dfrac{2}{8} = \\dfrac{3 + 2}{8} = \\dfrac{5}{8}$."
+    },
+    {
+      "no": 12,
+      "type": "mcq",
+      "points": 0.25,
+      "topic": "Chủ đề 1: Ôn tập và bổ sung",
+      "question": "Muốn cộng hai phân số khác mẫu số $\\dfrac{1}{2} + \\dfrac{1}{3}$, ta quy đồng thành phép tính nào?",
+      "options": {
+        "A": "$\\dfrac{1}{6} + \\dfrac{1}{6}$",
+        "B": "$\\dfrac{3}{6} + \\dfrac{2}{6}$",
+        "C": "$\\dfrac{2}{5} + \\dfrac{3}{5}$",
+        "D": "$\\dfrac{3}{5} + \\dfrac{2}{5}$"
+      },
+      "answer": "B",
+      "explanation": "[Nhận biết] Mẫu số chung là $6$: $\\dfrac{1}{2} = \\dfrac{3}{6}$ và $\\dfrac{1}{3} = \\dfrac{2}{6}$."
+    },
+    {
+      "no": 13,
+      "type": "mcq",
+      "points": 0.25,
+      "topic": "Chủ đề 1: Ôn tập và bổ sung",
+      "question": "Kết quả của phép tính $\\dfrac{3}{4} + \\dfrac{1}{8}$ là:",
+      "options": {
+        "A": "$\\dfrac{4}{12}$",
+        "B": "$\\dfrac{7}{8}$",
+        "C": "$\\dfrac{4}{8}$",
+        "D": "$\\dfrac{5}{8}$"
+      },
+      "answer": "B",
+      "explanation": "[Nhận biết] $\\dfrac{3}{4} + \\dfrac{1}{8} = \\dfrac{6}{8} + \\dfrac{1}{8} = \\dfrac{7}{8}$."
+    },
+    {
+      "no": 14,
+      "type": "mcq",
+      "points": 0.25,
+      "topic": "Chủ đề 1: Ôn tập và bổ sung",
+      "question": "Chuyển hỗn số $3\\dfrac{2}{5}$ thành phân số ta được:",
+      "options": {
+        "A": "$\\dfrac{11}{5}$",
+        "B": "$\\dfrac{17}{5}$",
+        "C": "$\\dfrac{13}{5}$",
+        "D": "$\\dfrac{32}{5}$"
+      },
+      "answer": "B",
+      "explanation": "[Nhận biết] $3\\dfrac{2}{5} = \\dfrac{3 \\times 5 + 2}{5} = \\dfrac{17}{5}$."
+    },
+    {
+      "no": 15,
+      "type": "mcq",
+      "points": 0.25,
+      "topic": "Chủ đề 1: Ôn tập và bổ sung",
+      "question": "Chuyển hỗn số $1\\dfrac{5}{7}$ thành phân số ta được:",
+      "options": {
+        "A": "$\\dfrac{12}{7}$",
+        "B": "$\\dfrac{6}{7}$",
+        "C": "$\\dfrac{15}{7}$",
+        "D": "$\\dfrac{8}{7}$"
+      },
+      "answer": "A",
+      "explanation": "[Nhận biết] $1\\dfrac{5}{7} = \\dfrac{1 \\times 7 + 5}{7} = \\dfrac{12}{7}$."
+    },
+    {
+      "no": 16,
+      "type": "mcq",
+      "points": 0.25,
+      "topic": "Chủ đề 1: Ôn tập và bổ sung",
+      "question": "Phép tính $1 + \\dfrac{3}{4}$ có kết quả viết dưới dạng hỗn số là:",
+      "options": {
+        "A": "$\\dfrac{4}{4}$",
+        "B": "$1\\dfrac{3}{4}$",
+        "C": "$4\\dfrac{1}{3}$",
+        "D": "$3\\dfrac{1}{4}$"
+      },
+      "answer": "B",
+      "explanation": "[Nhận biết] $1 + \\dfrac{3}{4} = 1\\dfrac{3}{4}$."
+    },
+    {
+      "no": 17,
+      "type": "mcq",
+      "points": 0.25,
+      "topic": "Chủ đề 1: Ôn tập và bổ sung",
+      "question": "Đổi hỗn số $2\\dfrac{1}{3}$ ra phân số rồi cộng với $\\dfrac{2}{3}$, ta được kết quả là:",
+      "options": {
+        "A": "$\\dfrac{7}{3}$",
+        "B": "$3$",
+        "C": "$\\dfrac{8}{3}$",
+        "D": "$2$"
+      },
+      "answer": "B",
+      "explanation": "[Nhận biết] $2\\dfrac{1}{3} + \\dfrac{2}{3} = \\dfrac{7}{3} + \\dfrac{2}{3} = \\dfrac{9}{3} = 3$."
+    },
+    {
+      "no": 18,
+      "type": "mcq",
+      "points": 0.25,
+      "topic": "Chủ đề 1: Ôn tập và bổ sung",
+      "question": "Kết quả của phép tính $1\\dfrac{1}{2} \\times 2$ là:",
+      "options": {
+        "A": "$2$",
+        "B": "$3$",
+        "C": "$\\dfrac{3}{4}$",
+        "D": "$2\\dfrac{1}{2}$"
+      },
+      "answer": "B",
+      "explanation": "[Nhận biết] $1\\dfrac{1}{2} \\times 2 = \\dfrac{3}{2} \\times 2 = 3$."
+    },
+    {
+      "no": 19,
+      "type": "mcq",
+      "points": 0.25,
+      "topic": "Chủ đề 1: Ôn tập và bổ sung",
+      "question": "Kết quả của phép chia $2\\dfrac{1}{4} : 3$ là:",
+      "options": {
+        "A": "$\\dfrac{3}{4}$",
+        "B": "$\\dfrac{27}{4}$",
+        "C": "$\\dfrac{4}{3}$",
+        "D": "$\\dfrac{9}{12}$"
+      },
+      "answer": "A",
+      "explanation": "[Nhận biết] $2\\dfrac{1}{4} : 3 = \\dfrac{9}{4} : 3 = \\dfrac{9}{4 \\times 3} = \\dfrac{3}{4}$."
+    },
+    {
+      "no": 20,
+      "type": "mcq",
+      "points": 0.25,
+      "topic": "Chủ đề 1: Ôn tập và bổ sung",
+      "question": "Phân số nào dưới đây bằng kết quả của phép cộng $\\dfrac{2}{5} + \\dfrac{3}{10}$?",
+      "options": {
+        "A": "$\\dfrac{5}{15}$",
+        "B": "$\\dfrac{7}{10}$",
+        "C": "$\\dfrac{1}{2}$",
+        "D": "$\\dfrac{5}{10}$"
+      },
+      "answer": "B",
+      "explanation": "[Nhận biết] $\\dfrac{2}{5} + \\dfrac{3}{10} = \\dfrac{4}{10} + \\dfrac{3}{10} = \\dfrac{7}{10}$."
+    },
+    {
+      "no": 21,
+      "type": "mcq",
+      "points": 0.25,
+      "topic": "Chủ đề 1: Ôn tập và bổ sung",
+      "question": "So sánh hai hỗn số: $3\\dfrac{2}{5} \\dots 3\\dfrac{3}{7}$. Dấu thích hợp điền vào chỗ chấm là:",
+      "options": {
+        "A": "$>$",
+        "B": "$<$",
+        "C": "$=$",
+        "D": "Không so sánh được"
+      },
+      "answer": "B",
+      "explanation": "[Thông hiểu] Phần nguyên đều bằng $3$. So sánh phần phân số: $\\dfrac{2}{5} = \\dfrac{14}{35} < \\dfrac{15}{35} = \\dfrac{3}{7}$ nên $3\\dfrac{2}{5} < 3\\dfrac{3}{7}$."
+    },
+    {
+      "no": 22,
+      "type": "mcq",
+      "points": 0.25,
+      "topic": "Chủ đề 1: Ôn tập và bổ sung",
+      "question": "Tổng của hai số là $45$, tỉ số của hai số đó là $\\dfrac{2}{3}$. Số bé là:",
+      "options": {
+        "A": "$9$",
+        "B": "$18$",
+        "C": "$27$",
+        "D": "$30$"
+      },
+      "answer": "B",
+      "explanation": "[Thông hiểu] Tổng số phần bằng nhau: $2 + 3 = 5$ (phần). Số bé là: $45 : 5 \\times 2 = 18$."
+    },
+    {
+      "no": 23,
+      "type": "mcq",
+      "points": 0.25,
+      "topic": "Chủ đề 1: Ôn tập và bổ sung",
+      "question": "Hiệu của hai số là $24$, số lớn gấp $4$ lần số bé. Số lớn là:",
+      "options": {
+        "A": "$8$",
+        "B": "$16$",
+        "C": "$32$",
+        "D": "$28$"
+      },
+      "answer": "C",
+      "explanation": "[Thông hiểu] Hiệu số phần bằng nhau: $4 - 1 = 3$ (phần). Số lớn là: $24 : 3 \\times 4 = 32$."
+    },
+    {
+      "no": 24,
+      "type": "mcq",
+      "points": 0.25,
+      "topic": "Chủ đề 1: Ôn tập và bổ sung",
+      "question": "Một mảnh đất hình chữ nhật trên bản đồ tỉ lệ $1 : 500$ có chiều dài $6\\text{ cm}$. Chiều dài thật của mảnh đất là:",
+      "options": {
+        "A": "$30\\text{ m}$",
+        "B": "$300\\text{ m}$",
+        "C": "$3\\text{ m}$",
+        "D": "$3\\,000\\text{ m}$"
+      },
+      "answer": "A",
+      "explanation": "[Thông hiểu] Chiều dài thật là: $6 \\times 500 = 3\\,000\\text{ cm} = 30\\text{ m}$."
+    },
+    {
+      "no": 25,
+      "type": "mcq",
+      "points": 0.25,
+      "topic": "Chủ đề 1: Ôn tập và bổ sung",
+      "question": "Giá trị của biểu thức $2\\dfrac{1}{2} \\times \\dfrac{4}{5}$ là:",
+      "options": {
+        "A": "$2$",
+        "B": "$\\dfrac{5}{2}$",
+        "C": "$1$",
+        "D": "$\\dfrac{8}{10}$"
+      },
+      "answer": "A",
+      "explanation": "[Thông hiểu] $2\\dfrac{1}{2} \\times \\dfrac{4}{5} = \\dfrac{5}{2} \\times \\dfrac{4}{5} = \\dfrac{4}{2} = 2$."
+    },
+    {
+      "no": 26,
+      "type": "mcq",
+      "points": 0.25,
+      "topic": "Chủ đề 1: Ôn tập và bổ sung",
+      "question": "Lớp 5A có $35$ học sinh, tỉ số giữa số học sinh nam và số học sinh nữ là $\\dfrac{3}{4}$. Số học sinh nữ của lớp 5A là:",
+      "options": {
+        "A": "$15$ bạn",
+        "B": "$20$ bạn",
+        "C": "$21$ bạn",
+        "D": "$12$ bạn"
+      },
+      "answer": "B",
+      "explanation": "[Thông hiểu] Tổng số phần bằng nhau: $3 + 4 = 7$ (phần). Số học sinh nữ là: $35 : 7 \\times 4 = 20$ (bạn)."
+    },
+    {
+      "no": 27,
+      "type": "mcq",
+      "points": 0.25,
+      "topic": "Chủ đề 1: Ôn tập và bổ sung",
+      "question": "Quãng đường từ nhà đến trường dài $2\\text{ km}$. Trên bản đồ tỉ lệ $1 : 10\\,000$, quãng đường đó dài bao nhiêu xăng-ti-mét?",
+      "options": {
+        "A": "$2\\text{ cm}$",
+        "B": "$20\\text{ cm}$",
+        "C": "$200\\text{ cm}$",
+        "D": "$0,2\\text{ cm}$"
+      },
+      "answer": "B",
+      "explanation": "[Thông hiểu] Đổi $2\\text{ km} = 200\\,000\\text{ cm}$. Độ dài trên bản đồ: $200\\,000 : 10\\,000 = 20\\text{ cm}$."
+    },
+    {
+      "no": 28,
+      "type": "mcq",
+      "points": 0.25,
+      "topic": "Chủ đề 1: Ôn tập và bổ sung",
+      "question": "Tìm $y$, biết: $y + 1\\dfrac{3}{4} = \\dfrac{11}{4}$.",
+      "options": {
+        "A": "$y = 1$",
+        "B": "$y = 2$",
+        "C": "$y = \\dfrac{4}{4}$",
+        "D": "Cả A và C đều đúng"
+      },
+      "answer": "D",
+      "explanation": "[Thông hiểu] $y + \\dfrac{7}{4} = \\dfrac{11}{4} \\Rightarrow y = \\dfrac{11}{4} - \\dfrac{7}{4} = \\dfrac{4}{4} = 1$."
+    },
+    {
+      "no": 29,
+      "type": "mcq",
+      "points": 0.25,
+      "topic": "Chủ đề 1: Ôn tập và bổ sung",
+      "question": "Mẹ hơn con $28$ tuổi. Biết tuổi con bằng $\\dfrac{1}{5}$ tuổi mẹ. Tính tuổi con hiện nay.",
+      "options": {
+        "A": "$6$ tuổi",
+        "B": "$7$ tuổi",
+        "C": "$8$ tuổi",
+        "D": "$5$ tuổi"
+      },
+      "answer": "B",
+      "explanation": "[Thông hiểu] Hiệu số phần bằng nhau: $5 - 1 = 4$ (phần). Tuổi con là: $28 : 4 \\times 1 = 7$ (tuổi)."
+    },
+    {
+      "no": 30,
+      "type": "mcq",
+      "points": 0.25,
+      "topic": "Chủ đề 1: Ôn tập và bổ sung",
+      "question": "Viết số đo $3\\text{ m } 7\\text{ cm}$ dưới dạng hỗn số với đơn vị mét:",
+      "options": {
+        "A": "$3\\dfrac{7}{10}\\text{ m}$",
+        "B": "$3\\dfrac{7}{100}\\text{ m}$",
+        "C": "$3\\dfrac{7}{1000}\\text{ m}$",
+        "D": "$37\\dfrac{1}{100}\\text{ m}$"
+      },
+      "answer": "B",
+      "explanation": "[Thông hiểu] Vì $1\\text{ cm} = \\dfrac{1}{100}\\text{ m}$ nên $3\\text{ m } 7\\text{ cm} = 3\\dfrac{7}{100}\\text{ m}$."
+    },
+    {
+      "no": 31,
+      "type": "mcq",
+      "points": 0.25,
+      "topic": "Chủ đề 1: Ôn tập và bổ sung",
+      "question": "Thực hiện phép tính: $2\\dfrac{1}{3} + 1\\dfrac{1}{6}$. Kết quả là:",
+      "options": {
+        "A": "$3\\dfrac{2}{9}$",
+        "B": "$\\dfrac{7}{2}$",
+        "C": "$\\dfrac{21}{18}$",
+        "D": "$3\\dfrac{1}{3}$"
+      },
+      "answer": "B",
+      "explanation": "[Thông hiểu] $2\\dfrac{1}{3} + 1\\dfrac{1}{6} = \\dfrac{7}{3} + \\dfrac{7}{6} = \\dfrac{14}{6} + \\dfrac{7}{6} = \\dfrac{21}{6} = \\dfrac{7}{2}$."
+    },
+    {
+      "no": 32,
+      "type": "mcq",
+      "points": 0.25,
+      "topic": "Chủ đề 1: Ôn tập và bổ sung",
+      "question": "Giá trị của biểu thức $3\\dfrac{1}{4} - 1\\dfrac{1}{2}$ là:",
+      "options": {
+        "A": "$2\\dfrac{1}{4}$",
+        "B": "$1\\dfrac{3}{4}$",
+        "C": "$2\\dfrac{3}{4}$",
+        "D": "$\\dfrac{5}{4}$"
+      },
+      "answer": "B",
+      "explanation": "[Thông hiểu] $3\\dfrac{1}{4} - 1\\dfrac{1}{2} = \\dfrac{13}{4} - \\dfrac{3}{2} = \\dfrac{13}{4} - \\dfrac{6}{4} = \\dfrac{7}{4} = 1\\dfrac{3}{4}$."
+    },
+    {
+      "no": 33,
+      "type": "mcq",
+      "points": 0.25,
+      "topic": "Chủ đề 1: Ôn tập và bổ sung",
+      "question": "Thực hiện phép nhân: $1\\dfrac{2}{3} \\times 2\\dfrac{2}{5}$. Kết quả tối giản là:",
+      "options": {
+        "A": "$2\\dfrac{4}{15}$",
+        "B": "$4$",
+        "C": "$\\dfrac{12}{5}$",
+        "D": "$3$"
+      },
+      "answer": "B",
+      "explanation": "[Thông hiểu] $1\\dfrac{2}{3} \\times 2\\dfrac{2}{5} = \\dfrac{5}{3} \\times \\dfrac{12}{5} = \\dfrac{12}{3} = 4$."
+    },
+    {
+      "no": 34,
+      "type": "mcq",
+      "points": 0.25,
+      "topic": "Chủ đề 1: Ôn tập và bổ sung",
+      "question": "Kết quả của phép chia $3\\dfrac{1}{2} : 1\\dfrac{3}{4}$ là:",
+      "options": {
+        "A": "$2$",
+        "B": "$\\dfrac{49}{8}$",
+        "C": "$3$",
+        "D": "$\\dfrac{1}{2}$"
+      },
+      "answer": "A",
+      "explanation": "[Thông hiểu] $3\\dfrac{1}{2} : 1\\dfrac{3}{4} = \\dfrac{7}{2} : \\dfrac{7}{4} = \\dfrac{7}{2} \\times \\dfrac{4}{7} = 2$."
+    },
+    {
+      "no": 35,
+      "type": "mcq",
+      "points": 0.25,
+      "topic": "Chủ đề 1: Ôn tập và bổ sung",
+      "question": "Giá trị của biểu thức $\\dfrac{3}{5} + 1\\dfrac{1}{5} \\times \\dfrac{1}{2}$ là:",
+      "options": {
+        "A": "$\\dfrac{9}{10}$",
+        "B": "$\\dfrac{6}{5}$",
+        "C": "$\\dfrac{3}{10}$",
+        "D": "$1\\dfrac{1}{5}$"
+      },
+      "answer": "B",
+      "explanation": "[Thông hiểu] $\\dfrac{3}{5} + \\dfrac{6}{5} \\times \\dfrac{1}{2} = \\dfrac{3}{5} + \\dfrac{3}{5} = \\dfrac{6}{5}$."
+    },
+    {
+      "no": 36,
+      "type": "mcq",
+      "points": 0.25,
+      "topic": "Chủ đề 1: Ôn tập và bổ sung",
+      "question": "Tính bằng cách thuận tiện: $1\\dfrac{3}{7} + \\dfrac{2}{5} + 2\\dfrac{4}{7} + \\dfrac{3}{5}$. Kết quả là:",
+      "options": {
+        "A": "$4$",
+        "B": "$5$",
+        "C": "$3$",
+        "D": "$6$"
+      },
+      "answer": "B",
+      "explanation": "[Thông hiểu] $\\left(1\\dfrac{3}{7} + 2\\dfrac{4}{7}\\right) + \\left(\\dfrac{2}{5} + \\dfrac{3}{5}\\right) = 4 + 1 = 5$."
+    },
+    {
+      "no": 37,
+      "type": "mcq",
+      "points": 0.25,
+      "topic": "Chủ đề 1: Ôn tập và bổ sung",
+      "question": "Tìm $x$, biết: $x \\times 1\\dfrac{1}{4} = \\dfrac{5}{2}$.",
+      "options": {
+        "A": "$x = 2$",
+        "B": "$x = \\dfrac{25}{8}$",
+        "C": "$x = \\dfrac{1}{2}$",
+        "D": "$x = 1$"
+      },
+      "answer": "A",
+      "explanation": "[Thông hiểu] $x \\times \\dfrac{5}{4} = \\dfrac{5}{2} \\Rightarrow x = \\dfrac{5}{2} : \\dfrac{5}{4} = \\dfrac{5}{2} \\times \\dfrac{4}{5} = 2$."
+    },
+    {
+      "no": 38,
+      "type": "mcq",
+      "points": 0.25,
+      "topic": "Chủ đề 1: Ôn tập và bổ sung",
+      "question": "Tìm $y$, biết: $y : 2\\dfrac{1}{2} = \\dfrac{4}{5}$.",
+      "options": {
+        "A": "$y = 2$",
+        "B": "$y = \\dfrac{8}{25}$",
+        "C": "$y = \\dfrac{25}{8}$",
+        "D": "$y = 1$"
+      },
+      "answer": "A",
+      "explanation": "[Thông hiểu] $y : \\dfrac{5}{2} = \\dfrac{4}{5} \\Rightarrow y = \\dfrac{4}{5} \\times \\dfrac{5}{2} = 2$."
+    },
+    {
+      "no": 39,
+      "type": "mcq",
+      "points": 0.25,
+      "topic": "Chủ đề 1: Ôn tập và bổ sung",
+      "question": "Một hình chữ nhật có chiều dài $2\\dfrac{1}{2}\\text{ m}$ và chiều rộng $1\\dfrac{1}{5}\\text{ m}$. Diện tích hình chữ nhật đó là:",
+      "options": {
+        "A": "$3\\text{ m}^2$",
+        "B": "$2\\dfrac{1}{10}\\text{ m}^2$",
+        "C": "$3\\dfrac{7}{10}\\text{ m}^2$",
+        "D": "$6\\text{ m}^2$"
+      },
+      "answer": "A",
+      "explanation": "[Thông hiểu] Diện tích hình chữ nhật: $2\\dfrac{1}{2} \\times 1\\dfrac{1}{5} = \\dfrac{5}{2} \\times \\dfrac{6}{5} = 3\\text{ (m}^2\\text{)}$."
+    },
+    {
+      "no": 40,
+      "type": "mcq",
+      "points": 0.25,
+      "topic": "Chủ đề 1: Ôn tập và bổ sung",
+      "question": "Có hai vòi nước cùng chảy vào một bể. Giờ thứ nhất chảy được $\\dfrac{1}{4}$ bể, giờ thứ hai chảy được $\\dfrac{2}{5}$ bể. Hỏi sau hai giờ, cả hai vòi chảy được bao nhiêu phần bể?",
+      "options": {
+        "A": "$\\dfrac{3}{9}$ bể",
+        "B": "$\\dfrac{13}{20}$ bể",
+        "C": "$\\dfrac{3}{20}$ bể",
+        "D": "$\\dfrac{7}{20}$ bể"
+      },
+      "answer": "B",
+      "explanation": "[Thông hiểu] Sau hai giờ cả hai vòi chảy được: $\\dfrac{1}{4} + \\dfrac{2}{5} = \\dfrac{5}{20} + \\dfrac{8}{20} = \\dfrac{13}{20}$ (bể)."
+    }
+  ]
+}

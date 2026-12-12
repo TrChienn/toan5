@@ -1,6 +1,15 @@
 {
   "exams": [
     {
+      "id": "lop5-cd1-hk1-2026",
+      "title": "Chủ đề 1: Ôn tập cuối học kì I năm 2026",
+      "date": "2026-12-12",
+      "duration": 45,
+      "term": "Học kỳ 1",
+      "topic": "Chủ đề 1: Ôn tập và bổ sung",
+      "file": "data/lop-5/chu-de-1-on-tap-hk1-2026.json"
+    },
+    {
       "id": "lop5-de-3",
       "title": "Phiếu ôn tập cuối học kì I – Toán 5 (Số 3 – Đoàn Thị Điểm)",
       "date": "2026-12-07",
