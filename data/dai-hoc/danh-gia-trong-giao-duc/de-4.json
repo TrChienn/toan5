@@ -1,0 +1,614 @@
+{
+  "id": "dh-dgtgd-de-4",
+  "grade": "dai-hoc",
+  "title": "Đề 4: Đánh giá trong giáo dục",
+  "topic": "Đánh giá trong giáo dục",
+  "duration": 60,
+  "total_points": 10,
+  "questions": [
+    {
+      "no": 1,
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Hoạt động sử dụng các kĩ thuật như bài viết, quan sát, hỏi – đáp để thu thập thông tin cụ thể về biểu hiện phẩm chất, năng lực của học sinh nhằm đối chiếu với chuẩn xác định thuộc khái niệm nào sau đây?",
+      "options": {
+        "A": "Đo lường trong giáo dục.",
+        "B": "Kiểm tra trong dạy học.",
+        "C": "Đánh giá tổng kết định kì.",
+        "D": "Kiểm định chất lượng giáo dục."
+      },
+      "answer": "B",
+      "explanation": "[NB] Trong dạy học, kiểm tra là kĩ thuật thu thập thông tin về hoạt động học của học sinh để đối chiếu với chuẩn xác định; đo lường thiên về định lượng hóa bằng con số."
+    },
+    {
+      "no": 2,
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Trong chu trình đánh giá kết quả học tập gồm tám bước, việc xác định xem giáo viên cần biết điều gì ở người học và sẽ sử dụng kết quả đó vào mục đích gì thuộc bước nào sau đây?",
+      "options": {
+        "A": "Xác định mục đích đánh giá.",
+        "B": "Lựa chọn phương pháp đánh giá.",
+        "C": "Thu thập minh chứng học tập.",
+        "D": "Phân tích và xử lí kết quả."
+      },
+      "answer": "A",
+      "explanation": "[NB] Chu trình đánh giá 8 bước khởi đầu từ Bước 1: Xác định mục đích đánh giá (đánh giá để biết điều gì và sử dụng kết quả vào mục đích gì)."
+    },
+    {
+      "no": 3,
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Điểm khác biệt cơ bản giữa mục đích đánh giá và mục tiêu bài học nằm ở phương diện nào sau đây?",
+      "options": {
+        "A": "Mục đích đánh giá liệt kê đơn vị kiến thức tiết dạy, còn mục tiêu bài học quy định thang điểm chấm.",
+        "B": "Mục đích đánh giá áp dụng cho kì thi cuối kì, còn mục tiêu bài học dùng trong đánh giá quá trình.",
+        "C": "Mục đích đánh giá do học sinh đề xuất đầu giờ, còn mục tiêu bài học do cơ quan quản lí ban hành.",
+        "D": "Mục đích đánh giá xác định thông tin cần thu thập và hướng sử dụng, còn mục tiêu bài học nêu yêu cầu cần đạt."
+      },
+      "answer": "D",
+      "explanation": "[TH] Mục đích đánh giá làm rõ thông tin cần thu thập và hướng sử dụng kết quả, khác với mục tiêu bài học (yêu cầu cần đạt về năng lực, phẩm chất của người học)."
+    },
+    {
+      "no": 4,
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Theo quan điểm của McMillan (2014), hoạt động đánh giá do ban giám hiệu và các tổ chuyên môn chủ trì triển khai đối với học sinh toàn trường hướng tới mục tiêu trọng tâm nào sau đây?",
+      "options": {
+        "A": "Khảo sát và đối chiếu mặt bằng chất lượng giáo dục giữa các địa phương.",
+        "B": "Tổng hợp kết quả học tập của học sinh và phát triển chương trình nhà trường.",
+        "C": "Điều chỉnh kịp thời thao tác sư phạm của giáo viên trong từng hoạt động lớp.",
+        "D": "Thẩm định điều kiện mở ngành và cấp chứng nhận kiểm định chất lượng quốc gia."
+      },
+      "answer": "B",
+      "explanation": "[TH] Theo McMillan (2014), đánh giá dựa vào nhà trường nhằm tổng hợp kết quả học tập của học sinh, phục vụ xếp loại và phát triển chương trình nhà trường."
+    },
+    {
+      "no": 5,
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Để kết quả đánh giá phản ánh trung thực năng lực người học mà không bị sai lệch bởi yếu tố cảm tính, giáo viên cần kiểm soát nhóm nguyên nhân gây nhiễu nào sau đây?",
+      "options": {
+        "A": "Thời lượng làm bài kiểm tra, sĩ số học sinh trong lớp và cấu trúc ma trận đề.",
+        "B": "Mức độ phân hóa của câu hỏi, tỉ lệ điểm trắc nghiệm và hình thức trình bày đề.",
+        "C": "Định kiến cá nhân của người chấm, tâm lí người học và độ chuẩn xác của công cụ.",
+        "D": "Thời điểm công bố tiêu chí đánh giá, tần suất kiểm tra và cách lưu trữ hồ sơ."
+      },
+      "answer": "C",
+      "explanation": "[TH] Bảo đảm tính khách quan đòi hỏi kiểm soát các yếu tố gây nhiễu từ người chấm (định kiến/thiên kiến), tâm lí người học và độ chuẩn xác của công cụ."
+    },
+    {
+      "no": 6,
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Sau bài kiểm tra chủ đề Phương trình bậc nhất một ẩn môn Toán lớp 8, cô Lan nhận thấy nhóm học sinh khá giỏi giải thành thạo các bài toán biến đổi đại số nhưng còn lúng túng khi mô hình hóa bài toán thực tiễn. Cô Lan nên vận dụng kết quả này theo hướng nào sau đây?",
+      "options": {
+        "A": "Bổ sung các bài tập tình huống thực tiễn phân hóa nâng cao dành cho nhóm học sinh này.",
+        "B": "Tổ chức lại bài kiểm tra với các dạng biến đổi đại số quen thuộc để cải thiện điểm trung bình.",
+        "C": "Cắt giảm yêu cầu vận dụng thực tế ở các chủ đề tiếp theo để bảo đảm tiến độ chương trình.",
+        "D": "Dành toàn bộ thời lượng tiết học sau để giảng lại quy tắc giải phương trình cơ bản cho lớp."
+      },
+      "answer": "A",
+      "explanation": "[VD] Khai thác kết quả đánh giá để cá biệt hóa dạy học: bổ sung nhiệm vụ tình huống thực tiễn nâng cao cho nhóm học sinh đã nắm vững kiến thức cơ bản."
+    },
+    {
+      "no": 7,
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Theo cách phân loại của Earl (2003), cách tiếp cận đánh giá tập trung đo lường mức độ đạt được kiến thức, kĩ năng thông qua các bài thi tổng kết cuối giai đoạn thuộc khái niệm nào sau đây?",
+      "options": {
+        "A": "Đánh giá vì sự tiến bộ của người học.",
+        "B": "Đánh giá như là hoạt động học tập.",
+        "C": "Đánh giá kết quả học tập.",
+        "D": "Đánh giá chẩn đoán đầu vào."
+      },
+      "answer": "C",
+      "explanation": "[NB] Theo Earl (2003), Đánh giá kết quả học tập (Assessment of Learning) đo lường kết quả học tập thông qua các bài thi tổng kết cuối giai đoạn."
+    },
+    {
+      "no": 8,
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Trong bảng kiểm đánh giá phẩm chất chủ yếu của học sinh phổ thông, nhóm hành vi \"vui vẻ nhận nhiệm vụ, lập kế hoạch thực hiện rõ ràng, hoàn thành đúng hạn và không đổ lỗi khi gặp sự cố\" là chỉ báo đặc trưng của phẩm chất nào sau đây?",
+      "options": {
+        "A": "Chăm chỉ.",
+        "B": "Trung thực.",
+        "C": "Nhân ái.",
+        "D": "Trách nhiệm."
+      },
+      "answer": "D",
+      "explanation": "[NB] Bảng kiểm phẩm chất Trách nhiệm gồm các chỉ báo hành vi: vui vẻ nhận nhiệm vụ, lập kế hoạch thực hiện rõ ràng, hoàn thành đúng hạn và không đổ lỗi khi gặp sự cố."
+    },
+    {
+      "no": 9,
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Xét về giá trị đo lường, ưu thế nổi bật của nhiệm vụ đánh giá thực so với bài kiểm tra trắc nghiệm khách quan truyền thống thể hiện ở điểm nào sau đây?",
+      "options": {
+        "A": "Rút ngắn thời gian chấm điểm trên diện rộng nhờ ứng dụng công nghệ quét quang học.",
+        "B": "Hạn chế sự may mắn đoán mò và cung cấp bằng chứng xác thực về năng lực giải quyết vấn đề.",
+        "C": "Bao quát đồng thời nhiều chương kiến thức lí thuyết trong một khung thời gian ngắn.",
+        "D": "Bảo đảm tính chuẩn hóa cao và dễ dàng so sánh thứ hạng giữa các cơ sở giáo dục."
+      },
+      "answer": "B",
+      "explanation": "[TH] Đánh giá thực hạn chế sự may mắn đoán mò của trắc nghiệm khách quan và cung cấp bằng chứng xác thực về năng lực giải quyết vấn đề."
+    },
+    {
+      "no": 10,
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Điểm cốt lõi giúp nguyên tắc đánh giá theo đường phát triển năng lực tạo động lực học tập bền vững hơn so với việc xếp hạng điểm số nằm ở nội dung nào sau đây?",
+      "options": {
+        "A": "Xác định rõ vị trí hiện tại của người học và phản hồi cách thức cụ thể để tiến lên bậc cao hơn.",
+        "B": "Quy đổi toàn bộ biểu hiện năng lực thành điểm số định lượng để dễ đối chiếu cuối năm học.",
+        "C": "Phân chia học sinh thành các nhóm cố định theo năng lực từ đầu năm để ổn định nề nếp lớp.",
+        "D": "Tổ chức kiểm tra đồng loạt vào cuối giai đoạn bằng một bộ đề chuẩn hóa chung cho khối lớp."
+      },
+      "answer": "A",
+      "explanation": "[TH] Đánh giá theo đường phát triển năng lực xác định vị trí hiện tại của học sinh để phản hồi cách thức tiến lên bậc cao hơn, tạo động lực tiến bộ so với chính mình."
+    },
+    {
+      "no": 11,
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Trong môn Ngữ văn lớp 10, thay vì yêu cầu viết bài nghị luận truyền thống về rác thải nhựa, thầy Minh tổ chức cho học sinh đóng vai thành viên câu lạc bộ Truyền thông thiết kế tờ rơi đề xuất giải pháp thay thế chai nhựa dùng một lần và phát thử nghiệm tại căng-tin trường. Nhiệm vụ này vận dụng nguyên tắc đánh giá nào sau đây?",
+      "options": {
+        "A": "Đánh giá chuẩn hóa theo ngưỡng điểm sàn giữa các lớp cùng khối.",
+        "B": "Đánh giá tổng kết nhằm xếp loại mức độ hoàn thành cuối học kì.",
+        "C": "Đánh giá thực gắn với bối cảnh đời sống và tạo ra sản phẩm có ý nghĩa.",
+        "D": "Đánh giá chẩn đoán nhằm phát hiện lỗ hổng kiến thức ngữ pháp của học sinh."
+      },
+      "answer": "C",
+      "explanation": "[VD] Đóng vai thiết kế tờ rơi đề xuất giải pháp thực tế và phát thử nghiệm tại căng-tin trường là nhiệm vụ đánh giá thực gắn với bối cảnh đời sống có ý nghĩa."
+    },
+    {
+      "no": 12,
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Khi theo dõi nhật kí học tập và quá trình thực hiện dự án cá nhân của học sinh THCS theo cơ chế tự điều chỉnh (Self-Regulated Learning), hành vi nào sau đây phản ánh mức độ đạt được cao nhất của năng lực tự chủ và tự học?",
+      "options": {
+        "A": "Lập được thời gian biểu học tập cá nhân theo biểu mẫu hướng dẫn có sẵn của giáo viên.",
+        "B": "Hoàn thành đầy đủ và đúng hạn các bài tập luyện tập cơ bản trong sách giáo khoa.",
+        "C": "Tiếp thu góp ý của bạn học cùng nhóm để chỉnh sửa các lỗi sai trong bản thảo bài viết.",
+        "D": "Chủ động tìm kiếm nguồn học liệu bổ trợ ngoài sách giáo khoa và chủ động sửa lỗi không cần nhắc."
+      },
+      "answer": "D",
+      "explanation": "[VD] Theo khung đánh giá PISA 2025 (cơ chế tự điều chỉnh Self-Regulated Learning), mức độ cao nhất của năng lực tự chủ và tự học là chủ động tìm kiếm nguồn học liệu bổ trợ ngoài sách giáo khoa và chủ động sửa lỗi không cần nhắc."
+    },
+    {
+      "no": 13,
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Ngoài phương pháp kiểm tra viết và đánh giá qua sản phẩm học tập, phương pháp nào sau đây được sử dụng trong đánh giá định kì nhằm tổng hợp minh chứng quá trình của học sinh suốt một giai đoạn học tập?",
+      "options": {
+        "A": "Quan sát không định trước hằng ngày.",
+        "B": "Đánh giá thông qua hồ sơ học tập.",
+        "C": "Hỏi – đáp gợi mở trong tiến trình tiết dạy.",
+        "D": "Đánh giá đồng đẳng qua phiếu học tập nhanh."
+      },
+      "answer": "B",
+      "explanation": "[NB] Các phương pháp đánh giá định kì gồm: kiểm tra viết, đánh giá qua sản phẩm học tập và đánh giá thông qua hồ sơ học tập."
+    },
+    {
+      "no": 14,
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Trong quy trình bốn bước thực hiện phương pháp quan sát, việc xác định rõ hành vi, kĩ năng nào cần theo dõi và đối tượng học sinh nào cần tập trung chú ý thuộc bước nào sau đây?",
+      "options": {
+        "A": "Xác định rõ mục tiêu quan sát.",
+        "B": "Lựa chọn hình thức và công cụ quan sát.",
+        "C": "Tiến hành quan sát và ghi chép minh chứng.",
+        "D": "Xử lí, phân tích và phản hồi kết quả."
+      },
+      "answer": "A",
+      "explanation": "[NB] Quy trình 4 bước thực hiện phương pháp quan sát mở đầu bằng Bước 1: Xác định rõ mục tiêu quan sát (hành vi, kĩ năng và đối tượng cần theo dõi)."
+    },
+    {
+      "no": 15,
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Căn cứ vào thời điểm tiến hành trong một tiết học, hoạt động đặt câu hỏi ở khâu hình thành kiến thức mới nhằm dẫn dắt học sinh khám phá nội dung bài học thuộc dạng nào sau đây?",
+      "options": {
+        "A": "Hỏi – đáp đầu giờ.",
+        "B": "Hỏi – đáp cuối bài.",
+        "C": "Hỏi – đáp trong bài.",
+        "D": "Hỏi – đáp tổng kết chương."
+      },
+      "answer": "C",
+      "explanation": "[NB] Căn cứ theo thời điểm tiến hành trong một tiết học, hỏi – đáp gồm: hỏi – đáp đầu giờ, hỏi – đáp trong bài (khâu hình thành kiến thức mới) và hỏi – đáp cuối bài."
+    },
+    {
+      "no": 16,
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Theo quan điểm của Hattie và Timperley (2007), lời nhận xét của giáo viên trong đánh giá thường xuyên thúc đẩy sự tiến bộ của học sinh hiệu quả nhất khi đáp ứng yêu cầu nào sau đây?",
+      "options": {
+        "A": "Công bố công khai điểm số cá nhân trước lớp để tạo động lực thi đua giữa các em.",
+        "B": "Tổng hợp các lỗi sai của học sinh vào thời điểm kết thúc một giai đoạn học tập.",
+        "C": "Sử dụng các lời khen chung chung như \"Tốt\", \"Cần cố gắng\" để tránh gây áp lực tâm lí.",
+        "D": "Cung cấp thông tin cụ thể, kịp thời chỉ ra điểm mạnh và cách thức khắc phục hạn chế."
+      },
+      "answer": "D",
+      "explanation": "[TH] Theo Hattie và Timperley (2007), phản hồi hiệu quả trong đánh giá thường xuyên phải cụ thể, kịp thời, chỉ ra điểm mạnh và cách thức khắc phục hạn chế."
+    },
+    {
+      "no": 17,
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Nguyên tắc bảo đảm tính nhất quán trong đánh giá định kì đòi hỏi sự thống nhất chặt chẽ giữa các thành phần nào sau đây?",
+      "options": {
+        "A": "Mục tiêu dạy học, phương pháp giảng dạy, thiết bị thí nghiệm và thời khóa biểu.",
+        "B": "Mục tiêu, nội dung, công cụ, quy trình tổ chức đánh giá và hướng dẫn chấm điểm.",
+        "C": "Kế hoạch hoạt động trải nghiệm, quy chế chuyên môn và tiêu chuẩn thi đua lớp.",
+        "D": "Số lượng bài kiểm tra thường xuyên, hệ số điểm trung bình và xếp loại rèn luyện."
+      },
+      "answer": "B",
+      "explanation": "[TH] Tính nhất quán trong đánh giá định kì đòi hỏi sự thống nhất từ mục tiêu, nội dung, công cụ, quy trình tổ chức đánh giá đến hướng dẫn chấm điểm."
+    },
+    {
+      "no": 18,
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Trong thiết kế đề kiểm tra viết định kì, việc kết hợp hợp lí giữa câu hỏi tự luận và câu hỏi trắc nghiệm khách quan mang lại lợi ích chuyên môn nào sau đây?",
+      "options": {
+        "A": "Giảm bớt yêu cầu xây dựng hướng dẫn chấm và thang điểm chi tiết cho từng phần.",
+        "B": "Rút ngắn thời gian tổ chức coi thi so với hình thức kiểm tra vấn đáp trên lớp.",
+        "C": "Đánh giá đồng thời năng lực lập luận sâu sắc và độ bao quát kiến thức trên diện rộng.",
+        "D": "Thu hẹp phạm vi kiến thức trọng tâm học sinh cần ôn tập trước khi bước vào kì thi."
+      },
+      "answer": "C",
+      "explanation": "[TH] Kết hợp câu hỏi tự luận với trắc nghiệm khách quan giúp đánh giá đồng thời năng lực lập luận sâu sắc và độ bao quát kiến thức trên diện rộng."
+    },
+    {
+      "no": 19,
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Khi sử dụng phương pháp hỏi – đáp trên lớp, giáo viên cần lưu ý khắc phục hạn chế cố hữu nào sau đây để bảo đảm tính công bằng và độ chính xác của thông tin thu thập?",
+      "options": {
+        "A": "Khó thu thập được phản hồi tức thời về mức độ hiểu bài của học sinh trong tiết dạy.",
+        "B": "Hạn chế cơ hội rèn luyện kĩ năng giao tiếp ngôn ngữ và tư duy phản biện cho người học.",
+        "C": "Thiếu tính linh hoạt khi giáo viên muốn điều chỉnh nhịp độ hoặc nội dung giảng dạy.",
+        "D": "Dễ biến thành đối thoại với vài học sinh quen thuộc và chịu chi phối bởi yếu tố tâm lí."
+      },
+      "answer": "D",
+      "explanation": "[TH] Phương pháp hỏi – đáp dễ biến thành cuộc đối thoại với một vài học sinh quen thuộc và chịu chi phối bởi yếu tố tâm lí của người học."
+    },
+    {
+      "no": 20,
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Điểm khác biệt cốt lõi về cấu trúc minh chứng và mục đích sử dụng giữa hồ sơ thành tích (Showcase Portfolio) và hồ sơ dự án thể hiện ở nội dung nào sau đây?",
+      "options": {
+        "A": "Hồ sơ thành tích lưu giữ các bản nháp sửa lỗi; hồ sơ dự án lưu giữ giấy khen cuối năm học.",
+        "B": "Hồ sơ thành tích tuyển chọn sản phẩm tiêu biểu nhất; hồ sơ dự án lưu quá trình và sản phẩm.",
+        "C": "Hồ sơ thành tích dùng cho đánh giá thường xuyên; hồ sơ dự án dùng trong thi tuyển sinh.",
+        "D": "Hồ sơ thành tích theo dõi thái độ chuyên cần; hồ sơ dự án thống kê điểm số kiểm tra viết."
+      },
+      "answer": "B",
+      "explanation": "[TH] Hồ sơ thành tích tuyển chọn các sản phẩm tiêu biểu nhất; hồ sơ dự án lưu giữ cả quá trình thực hiện, sản phẩm trung gian lẫn sản phẩm cuối cùng."
+    },
+    {
+      "no": 21,
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Trong tiết Giáo dục thể chất lớp 7, giáo viên cần đánh giá kĩ thuật xuất phát thấp và sự phối hợp nhịp nhàng giữa tay và chân khi học sinh thực hiện chạy cự li ngắn. Phương pháp đánh giá nào sau đây phù hợp nhất với yêu cầu này?",
+      "options": {
+        "A": "Kiểm tra viết tự luận mô tả quy trình kĩ thuật.",
+        "B": "Quan sát quá trình thực hiện động tác thực tế.",
+        "C": "Hỏi – đáp lí thuyết về luật điền kinh cơ bản.",
+        "D": "Đánh giá thông qua hồ sơ học tập cuối học kì."
+      },
+      "answer": "B",
+      "explanation": "[VD] Đánh giá kĩ thuật vận động và sự phối hợp thao tác thực hành sử dụng phương pháp quan sát quá trình thực hiện động tác thực tế là tối ưu."
+    },
+    {
+      "no": 22,
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Sau khi hướng dẫn học sinh lập dàn ý bài văn biểu cảm, cô Lan muốn kiểm tra nhanh mức độ hiểu cách triển khai luận điểm của một số em trên lớp trước khi chuyển sang bước viết bài hoàn chỉnh. Cô Lan nên áp dụng phương pháp nào sau đây?",
+      "options": {
+        "A": "Kiểm tra viết tự luận trong 45 phút.",
+        "B": "Đánh giá qua sản phẩm học tập hoàn chỉnh.",
+        "C": "Hỏi – đáp gợi mở kết hợp nhận xét nhanh.",
+        "D": "Đánh giá thông qua hồ sơ học tập cá nhân."
+      },
+      "answer": "C",
+      "explanation": "[VD] Kiểm tra nhanh mức độ hiểu bài của một số học sinh trong tiến trình tiết dạy sử dụng phương pháp hỏi – đáp gợi mở."
+    },
+    {
+      "no": 23,
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Cuối chủ đề \"Ứng dụng hình học trong thực tiễn\" môn Toán lớp 8, thầy Nam giao nhiệm vụ cho học sinh thiết kế mô hình ngôi nhà từ vật liệu tái chế bảo đảm đúng tỉ lệ bản vẽ kĩ thuật. Phương pháp nào sau đây giữ vai trò chủ đạo để đánh giá kết quả nhiệm vụ này?",
+      "options": {
+        "A": "Hỏi – đáp tái hiện định lí hình học.",
+        "B": "Kiểm tra viết trắc nghiệm khách quan.",
+        "C": "Quan sát không định trước trong giờ học.",
+        "D": "Đánh giá qua sản phẩm học tập."
+      },
+      "answer": "D",
+      "explanation": "[VD] Đánh giá mô hình thiết kế hoàn chỉnh theo tỉ lệ bản vẽ ở cuối chủ đề áp dụng phương pháp đánh giá qua sản phẩm học tập."
+    },
+    {
+      "no": 24,
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Theo Trần Bá Hoành (1997), cấu trúc ngôn ngữ diễn đạt một nhu cầu, một đòi hỏi hay một mệnh lệnh cần được giải quyết nhằm kích thích tư duy của người học thuộc khái niệm nào sau đây?",
+      "options": {
+        "A": "Tiêu chí đánh giá.",
+        "B": "Thang đo mức độ.",
+        "C": "Bảng kiểm hành vi.",
+        "D": "Câu hỏi dạy học."
+      },
+      "answer": "D",
+      "explanation": "[NB] Theo Trần Bá Hoành (1997), câu hỏi là cấu trúc ngôn ngữ diễn đạt một nhu cầu, đòi hỏi hoặc mệnh lệnh cần được giải quyết."
+    },
+    {
+      "no": 25,
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Trong quy trình bốn bước thiết kế thang đánh giá, tiếp theo bước xác định các tiêu chí quan trọng cần đo lường là công việc nào sau đây?",
+      "options": {
+        "A": "Lựa chọn hình thức thể hiện thang đo phù hợp.",
+        "B": "Mô tả chi tiết từng mức độ bằng ngôn từ quan sát được.",
+        "C": "Xác định số lượng mức độ chất lượng của thang đo.",
+        "D": "Thử nghiệm công cụ trên mẫu nhỏ và điều chỉnh."
+      },
+      "answer": "A",
+      "explanation": "[NB] Quy trình 4 bước thiết kế thang đánh giá: Bước 1 Xác định tiêu chí → Bước 2 Lựa chọn hình thức thể hiện thang đo → Bước 3 Xác định số mức độ → Bước 4 Mô tả mức độ."
+    },
+    {
+      "no": 26,
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Trong quy trình sáu bước thiết kế đề kiểm tra, hoạt động mời đồng nghiệp phản biện độc lập (peer review) và tổ chức thử nghiệm trên một nhóm nhỏ học sinh (pilot) thuộc bước nào sau đây?",
+      "options": {
+        "A": "Bước 1: Xác định mục tiêu và phạm vi đánh giá.",
+        "B": "Bước 3: Thiết kế ma trận và bản đặc tả đề kiểm tra.",
+        "C": "Bước 6: Rà soát, hoàn thiện và hiệu chỉnh đề kiểm tra.",
+        "D": "Bước 4: Biên soạn câu hỏi theo bản đặc tả."
+      },
+      "answer": "C",
+      "explanation": "[NB] Phản biện đồng nghiệp (peer review) và thử nghiệm nhỏ (pilot) thuộc Bước 6: Rà soát, hoàn thiện và hiệu chỉnh đề kiểm tra."
+    },
+    {
+      "no": 27,
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Theo hướng dẫn của Brookhart (2013), để Phiếu đánh giá theo tiêu chí (Rubric) phát huy tối đa vai trò định hướng học tập, giáo viên cần công bố các tiêu chí đánh giá vào thời điểm nào sau đây?",
+      "options": {
+        "A": "Vào lúc giao bài tập hoặc nhiệm vụ học tập cho học sinh.",
+        "B": "Sau khi đã chấm xong toàn bộ sản phẩm để giải thích điểm số.",
+        "C": "Vào buổi họp phụ huynh sơ kết và tổng kết kết quả học kì.",
+        "D": "Khi học sinh nộp bản thảo cuối cùng để lưu hồ sơ chuyên môn."
+      },
+      "answer": "A",
+      "explanation": "[NB] Theo Brookhart (2013), giáo viên cần công bố rõ các tiêu chí của Rubric vào lúc giao bài tập hoặc nhiệm vụ học tập cho học sinh."
+    },
+    {
+      "no": 28,
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Khi biên soạn câu hỏi trắc nghiệm khách quan dạng ghép hợp (nối đôi), số lượng phương án trả lời ở cột B cần nhiều hơn số lượng tiền đề cần ghép ở cột A vì lí do nào sau đây?",
+      "options": {
+        "A": "Để cân đối bố cục trình bày trên trang giấy thi và rút ngắn thời gian đọc đề của thí sinh.",
+        "B": "Để bảo đảm mỗi tiền đề ở cột A đều có nhiều phương án trả lời đúng tương đương nhau.",
+        "C": "Để thuận tiện cho việc chuyển đổi câu hỏi ghép hợp sang dạng câu hỏi trả lời ngắn.",
+        "D": "Để tăng độ phân hóa và hạn chế tình trạng thí sinh dùng phương pháp loại trừ đoán mò."
+      },
+      "answer": "D",
+      "explanation": "[TH] Câu hỏi ghép hợp cần có số phương án trả lời ở cột B nhiều hơn số tiền đề ở cột A để tăng độ phân hóa và hạn chế đoán mò bằng phương pháp loại trừ."
+    },
+    {
+      "no": 29,
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Theo quan điểm của Wiggins (1998), một bài tập đánh giá có giá trị phát triển năng lực người học cần bảo đảm yêu cầu cốt lõi nào sau đây?",
+      "options": {
+        "A": "Tập trung kiểm tra khả năng ghi nhớ và tái hiện chính xác định nghĩa trong sách giáo khoa.",
+        "B": "Đòi hỏi người học phân tích, tổng hợp, đánh giá và sáng tạo thay vì tái hiện đơn thuần.",
+        "C": "Giới hạn phạm vi giải quyết trong những dạng bài tập mẫu quen thuộc đã luyện trên lớp.",
+        "D": "Tách rời nội dung kiến thức môn học khỏi các tình huống thực tiễn phức tạp của đời sống."
+      },
+      "answer": "B",
+      "explanation": "[TH] Theo Wiggins (1998), bài tập đánh giá có giá trị phát triển năng lực đòi hỏi người học phân tích, tổng hợp, đánh giá và sáng tạo thay vì tái hiện đơn thuần."
+    },
+    {
+      "no": 30,
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Khi xây dựng hướng dẫn chấm cho câu hỏi tự luận mở theo phương thức chấm phân tích (chấm theo ý), giáo viên cần thực hiện thao tác kĩ thuật nào sau đây?",
+      "options": {
+        "A": "Quy định trừ điểm tuyệt đối nếu học sinh diễn đạt ý đúng nhưng khác từ ngữ trong đáp án mẫu.",
+        "B": "Chấm điểm tổng thể dựa trên cảm nhận chung về bố cục bài viết và hình thức trình bày.",
+        "C": "Xác định rõ các ý chính cần đạt và phân bổ mức điểm linh hoạt cho các lập luận hợp lí.",
+        "D": "Gom chung điểm của nhiều câu hỏi nhỏ thành một mức điểm duy nhất để dễ quy đổi."
+      },
+      "answer": "C",
+      "explanation": "[TH] Khi xây dựng hướng dẫn chấm tự luận theo phương thức chấm phân tích (chấm theo ý), giáo viên xác định các ý chính cần đạt và phân bổ mức điểm linh hoạt cho các lập luận hợp lí."
+    },
+    {
+      "no": 31,
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Trong Bước 6 của quy trình thiết kế đề kiểm tra, việc đối chiếu từng câu hỏi đã biên soạn với ma trận và bản đặc tả nhằm kiểm tra tiêu chí nào sau đây?",
+      "options": {
+        "A": "Sự tương đương về độ khó và thời gian làm bài giữa các mã đề hoán vị.",
+        "B": "Tính chuẩn xác của đáp án, thang điểm và hướng dẫn chấm phần tự luận.",
+        "C": "Mức độ rõ ràng, mạch lạc của ngôn ngữ diễn đạt trong từng câu dẫn.",
+        "D": "Độ bao phủ nội dung, đúng tỉ trọng điểm và đúng cấp độ tư duy đã phân bổ."
+      },
+      "answer": "D",
+      "explanation": "[TH] Đối chiếu câu hỏi với ma trận và bản đặc tả ở Bước 6 nhằm kiểm tra độ bao phủ nội dung, đúng tỉ trọng điểm và đúng cấp độ tư duy phân bổ."
+    },
+    {
+      "no": 32,
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Trong giờ Ngữ văn, cô Hà dự định sử dụng một bảng kiểm gồm 18 tiêu chí nhỏ để quan sát và đánh giá kĩ năng thảo luận nhóm của 45 học sinh trong một tiết học 45 phút. Kế hoạch sử dụng công cụ này cần điều chỉnh chủ yếu vì hạn chế nào sau đây?",
+      "options": {
+        "A": "Số lượng tiêu chí quá lớn so với quỹ thời gian làm giảm tính khả thi và độ chính xác.",
+        "B": "Bảng kiểm không thể ghi nhận được sự xuất hiện của các hành vi giao tiếp bằng lời.",
+        "C": "Bảng kiểm được thiết kế cho đánh giá sản phẩm viết chứ không dùng trong quan sát.",
+        "D": "Giáo viên không thể tổng hợp kết quả từ bảng kiểm để đưa ra nhận xét cho học sinh."
+      },
+      "answer": "A",
+      "explanation": "[VD] Dùng bảng kiểm 18 tiêu chí cho 45 học sinh trong 45 phút là quá tải về quỹ thời gian, làm giảm tính khả thi và độ chính xác khi quan sát."
+    },
+    {
+      "no": 33,
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Để đánh giá kĩ năng sử dụng kính hiển vi quang học, giáo viên thiết kế công cụ gồm 4 mức chất lượng được diễn đạt cụ thể (Mức 1: Chưa thực hiện được thao tác; Mức 2: Thực hiện được nhưng còn lúng túng; Mức 3: Thực hiện đúng quy trình nhưng còn chậm; Mức 4: Thực hiện thành thạo, chính xác). Công cụ này thuộc loại nào sau đây?",
+      "options": {
+        "A": "Thang đánh giá dạng đồ thị.",
+        "B": "Bảng kiểm ghi nhận nhị phân.",
+        "C": "Thang đánh giá dạng mô tả.",
+        "D": "Phiếu ghi chép sự kiện điển hình."
+      },
+      "answer": "C",
+      "explanation": "[VD] Thang đo trình bày các mức chất lượng bằng lời mô tả biểu hiện cụ thể (Mức 1 đến Mức 4) thuộc loại thang đánh giá dạng mô tả."
+    },
+    {
+      "no": 34,
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Khi rà soát kế hoạch đánh giá chủ đề \"Năng lượng tái tạo\" môn Khoa học tự nhiên, tổ chuyên môn nhận thấy kế hoạch sử dụng duy nhất một bài kiểm tra trắc nghiệm cuối chủ đề để đánh giá kiến thức lí thuyết lẫn kĩ năng thiết kế, chế tạo mô hình. Sai sót này ảnh hưởng đến tiêu chí rà soát nào sau đây?",
+      "options": {
+        "A": "Tính đa dạng công cụ và độ giá trị đo lường.",
+        "B": "Tính bảo mật thông tin và lưu trữ kết quả.",
+        "C": "Tính chuẩn hóa trên diện rộng của đề thi.",
+        "D": "Tính khách quan khi chấm điểm trắc nghiệm."
+      },
+      "answer": "A",
+      "explanation": "[VD] Dùng duy nhất một bài kiểm tra trắc nghiệm để đánh giá kiến thức lí thuyết lẫn kĩ năng chế tạo mô hình vi phạm tiêu chí rà soát tính đa dạng công cụ và độ giá trị đo lường."
+    },
+    {
+      "no": 35,
+      "type": "true_false",
+      "points": 0.8,
+      "question": "Đầu học kì II môn Vật lí lớp 9, thầy Tuấn cho lớp làm bài khảo sát ngắn 15 phút trước khi bắt đầu chương Điện từ học để nắm bắt kiến thức nền của học sinh. Qua thống kê kết quả, thầy nhận thấy nhiều em làm sai các câu hỏi liên hệ thực tiễn của chương trước. Từ dữ liệu này, thầy bổ sung thêm bài tập tình huống thực tế và ôn tập các kiến thức liên quan trong kế hoạch dạy chương mới, đồng thời chia nhóm hỗ trợ tạm thời cho học sinh.",
+      "sub_items": [
+        {
+          "key": "a",
+          "text": "Hoạt động khảo sát kiến thức nền của thầy Tuấn trước khi bắt đầu chương Điện từ học thuộc loại hình đánh giá chẩn đoán đầu vào.",
+          "answer": true,
+          "explanation": "[NB] Khảo sát ngắn kiến thức nền trước khi dạy chương mới thuộc loại hình đánh giá chẩn đoán đầu vào."
+        },
+        {
+          "key": "b",
+          "text": "Thầy Tuấn có thể sử dụng điểm số của bài khảo sát 15 phút này để thay thế điểm kiểm tra giữa học kì II theo quy định.",
+          "answer": false,
+          "explanation": "[TH] Bài khảo sát đầu vào nhằm thu thập thông tin điều chỉnh dạy học, không dùng thay thế điểm kiểm tra đánh giá định kì."
+        },
+        {
+          "key": "c",
+          "text": "Việc thầy Tuấn điều chỉnh kế hoạch dạy chương mới dựa trên dữ liệu thống kê lỗi sai của học sinh thể hiện bước ra quyết định cải tiến dạy học trong chu trình đánh giá.",
+          "answer": true,
+          "explanation": "[VD] Khai thác dữ liệu thống kê lỗi sai để bổ sung bài tập thực tế cho chương mới thể hiện bước ra quyết định cải tiến dạy học trong chu trình đánh giá."
+        },
+        {
+          "key": "d",
+          "text": "Khi phân nhóm học sinh để hỗ trợ bổ sung kiến thức thực tiễn sau bài khảo sát, thầy Tuấn cần giữ cố định danh sách các nhóm này đến hết năm học để ổn định nề nếp.",
+          "answer": false,
+          "explanation": "[TH] Việc phân nhóm hỗ trợ học tập cần thay đổi linh hoạt theo từng nội dung cụ thể, tránh dán nhãn cố định học sinh đến hết năm học."
+        }
+      ]
+    },
+    {
+      "no": 36,
+      "type": "true_false",
+      "points": 0.8,
+      "question": "Trong môn Khoa học tự nhiên lớp 8, cô Mai tổ chức cho học sinh đóng vai kĩ thuật viên nông nghiệp đi lấy mẫu đất tại vườn trường để đo độ pH, đối chiếu với tiêu chuẩn sinh trưởng của cây trồng và viết \"Phiếu tư vấn cải tạo đất\" đề xuất dùng vôi bột khử chua. Trong quá trình thực hành, một nhóm phát hiện số liệu đo bị sai lệch do thao tác nhầm nên đã chủ động ghi nhận trung thực số liệu thực tế và báo cáo nguyên nhân sai sót cho cô Mai.",
+      "sub_items": [
+        {
+          "key": "a",
+          "text": "Nhiệm vụ đóng vai kĩ thuật viên nông nghiệp xử lí mẫu đất thực tế tại vườn trường là biểu hiện đặc trưng của hình thức đánh giá thực.",
+          "answer": true,
+          "explanation": "[NB] Nhiệm vụ đóng vai kĩ thuật viên xử lí mẫu đất thực tế tại vườn trường là biểu hiện đặc trưng của đánh giá thực."
+        },
+        {
+          "key": "b",
+          "text": "Nhiệm vụ viết phiếu tư vấn cải tạo đất của cô Mai có độ giá trị thấp hơn bài tập tính độ pH trên giấy vì không sử dụng đáp án trắc nghiệm chuẩn hóa.",
+          "answer": false,
+          "explanation": "[VD] Đánh giá thực có độ giá trị cao trong đo lường năng lực vận dụng và giải quyết vấn đề thực tiễn, đồng thời loại bỏ may mắn đoán mò của trắc nghiệm."
+        },
+        {
+          "key": "c",
+          "text": "Để bảo đảm tính khách quan khi chấm \"Phiếu tư vấn cải tạo đất\", cô Mai cần đối chiếu mức độ trùng khớp câu chữ với lí thuyết trong sách giáo khoa là đủ.",
+          "answer": false,
+          "explanation": "[VD] Chấm \"Phiếu tư vấn cải tạo đất\" cần căn cứ vào kĩ năng thao tác thí nghiệm, độ chính xác của số liệu đo và tính đúng đắn, khả thi của lời khuyên thực tiễn, không áp đặt máy móc câu chữ sách giáo khoa."
+        },
+        {
+          "key": "d",
+          "text": "Hành vi chủ động ghi nhận trung thực số liệu đo thực tế và nhận lỗi thao tác của nhóm học sinh là chỉ báo quan trọng của phẩm chất Trung thực.",
+          "answer": true,
+          "explanation": "[TH] Chủ động ghi nhận trung thực số liệu đo thực tế và dũng cảm nhận lỗi thao tác là chỉ báo tiêu biểu của phẩm chất Trung thực."
+        }
+      ]
+    },
+    {
+      "no": 37,
+      "type": "true_false",
+      "points": 0.8,
+      "question": "Trong giờ dạy môn Địa lí lớp 7, thầy Nam sử dụng câu hỏi ngắn ở đầu giờ để kiểm tra kiến thức bài cũ, đặt câu hỏi gợi mở trong bài để dẫn dắt học sinh khai thác lược đồ và tổ chức hỏi – đáp vào cuối tiết để hệ thống kiến thức trọng tâm. Tuy nhiên, do chưa điều phối hợp lí nên hoạt động hỏi – đáp cuối tiết kéo dài quá thời gian dự kiến và phần lớn lượt phát biểu tập trung vào một vài học sinh quen thuộc.",
+      "sub_items": [
+        {
+          "key": "a",
+          "text": "Hoạt động hỏi – đáp gợi mở trong tiến trình tiết dạy của thầy Nam có chức năng chính là tổng kết, xếp loại năng lực học sinh sau một giai đoạn học tập.",
+          "answer": false,
+          "explanation": "[TH] Hỏi – đáp gợi mở trong tiến trình tiết dạy nhằm dẫn dắt học sinh khám phá kiến thức mới (đánh giá thường xuyên), không phải tổng kết và xếp loại cuối giai đoạn."
+        },
+        {
+          "key": "b",
+          "text": "Việc thầy Nam sử dụng hỏi – đáp đầu giờ giúp kiểm tra nhanh mức độ nắm vững kiến thức bài cũ và sự sẵn sàng của học sinh trước khi vào bài mới.",
+          "answer": true,
+          "explanation": "[NB] Hỏi – đáp đầu giờ giúp kiểm tra nhanh kiến thức bài cũ và mức độ sẵn sàng của học sinh trước khi học bài mới."
+        },
+        {
+          "key": "c",
+          "text": "Việc phần lớn lượt phát biểu ở cuối tiết tập trung vào một vài học sinh quen thuộc làm giảm cơ hội tham gia của các em khác và khiến thông tin đánh giá thiếu đại diện.",
+          "answer": true,
+          "explanation": "[TH] Chỉ gọi một vài học sinh quen thuộc phát biểu làm giảm cơ hội tham gia của các em khác và làm sai lệch tính đại diện của thông tin đánh giá."
+        },
+        {
+          "key": "d",
+          "text": "Để đánh giá đồng loạt mức độ hiểu bài của lớp học trong những phút cuối tiết Địa lí, thầy Nam nên tiếp tục dùng hỏi – đáp cá nhân từng em thay vì phiếu học tập ngắn.",
+          "answer": false,
+          "explanation": "[VD] Hỏi – đáp cá nhân tốn nhiều thời gian, không thể đánh giá đồng loạt lớp học trong ít phút cuối tiết bằng việc dùng phiếu học tập hoặc câu hỏi trắc nghiệm nhanh."
+        }
+      ]
+    },
+    {
+      "no": 38,
+      "type": "true_false",
+      "points": 0.8,
+      "question": "Để đánh giá kĩ năng đọc lược đồ địa lí của học sinh lớp 6, cô Hương thiết kế thang đo gồm 4 mức: Mức 1: Đọc được tên, kí hiệu rời rạc; Mức 2: Xác định đúng vị trí đối tượng trên lược đồ; Mức 3: Mô tả được đặc điểm đối tượng dựa trên lược đồ; Mức 4: Phân tích, rút ra mối quan hệ giữa các đối tượng từ lược đồ. Trước khi giao nhiệm vụ, cô Hương công bố rõ các mức độ này và hướng dẫn học sinh dùng thang đo để nhận xét bài làm của bạn cùng bàn.",
+      "sub_items": [
+        {
+          "key": "a",
+          "text": "Công cụ gồm bốn mức độ diễn đạt cụ thể từ đọc kí hiệu đến phân tích mối quan hệ của cô Hương thuộc loại thang đánh giá dạng mô tả.",
+          "answer": true,
+          "explanation": "[NB] Công cụ mô tả cụ thể các mức độ chất lượng từ Mức 1 đến Mức 4 thuộc loại thang đánh giá dạng mô tả."
+        },
+        {
+          "key": "b",
+          "text": "Việc công bố rõ các mức độ đánh giá trước khi giao nhiệm vụ giúp học sinh lớp 6 hiểu rõ yêu cầu cần đạt và định hướng cách thực hiện.",
+          "answer": true,
+          "explanation": "[TH] Công bố rõ các mức độ đánh giá trước khi giao nhiệm vụ giúp học sinh hiểu rõ yêu cầu cần đạt và tự định hướng cách thực hiện."
+        },
+        {
+          "key": "c",
+          "text": "Trong bài thực hành, bạn Minh xác định đúng vị trí các mỏ khoáng sản và mô tả được sự phân bố của chúng trên lược đồ nên đã đạt Mức 4 theo thang đo của cô Hương.",
+          "answer": false,
+          "explanation": "[VD] Bạn Minh mới xác định đúng vị trí (Mức 2) và mô tả được đặc điểm phân bố (Mức 3), chưa phân tích và rút ra mối quan hệ giữa các đối tượng địa lí nên chưa đạt Mức 4."
+        },
+        {
+          "key": "d",
+          "text": "Sau khi học sinh nhận xét bài của bạn cùng bàn theo thang đo, cô Hương có thể dùng kết quả đánh giá đồng đẳng này làm điểm kiểm tra định kì mà không cần thẩm định lại.",
+          "answer": false,
+          "explanation": "[VD] Kết quả đánh giá đồng đẳng của học sinh phục vụ phản hồi hỗ trợ học tập; giáo viên cần kiểm tra, thẩm định lại trước khi sử dụng để ghi nhận kết quả đánh giá định kì."
+        }
+      ]
+    }
+  ]
+}
