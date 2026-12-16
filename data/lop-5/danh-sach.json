@@ -1,6 +1,15 @@
 {
   "exams": [
     {
+      "id": "lop5-de-4",
+      "title": "Phiếu ôn tập cuối học kì I – Toán 5 (Đề số 4)",
+      "date": "2026-12-16",
+      "duration": 40,
+      "term": "Học kỳ 1",
+      "topic": "Số thập phân, Đơn vị đo & Hình học",
+      "file": "data/lop-5/de-4.json"
+    },
+    {
       "id": "lop5-cd1-hk1-2026",
       "title": "Chủ đề 1: Ôn tập cuối học kì I năm 2026",
       "date": "2026-12-12",

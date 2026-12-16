@@ -1,0 +1,158 @@
+{
+  "id": "lop5-de-4",
+  "grade": 5,
+  "title": "Phiếu ôn tập cuối học kì I – Toán 5 (Đề số 4)",
+  "duration": 40,
+  "total_points": 10,
+  "questions": [
+    {
+      "no": 1,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Hỗn số $4\\dfrac{23}{100}$ viết dưới dạng số thập phân được số:",
+      "options": {
+        "A": "$4{,}023$",
+        "B": "$4{,}3$",
+        "C": "$4{,}23$",
+        "D": "$40{,}23$"
+      },
+      "answer": "C",
+      "explanation": "Ta có $4\\dfrac{23}{100} = 4 + 0{,}23 = 4{,}23$."
+    },
+    {
+      "no": 2,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Số thập phân gồm có ba mươi hai đơn vị, sáu phần nghìn được viết là:",
+      "options": {
+        "A": "$32{,}600$",
+        "B": "$32{,}06$",
+        "C": "$32{,}006$",
+        "D": "$320{,}6$"
+      },
+      "answer": "C",
+      "explanation": "Số thập phân gồm $32$ đơn vị, $0$ phần mười, $0$ phần trăm và $6$ phần nghìn được viết là $32{,}006$."
+    },
+    {
+      "no": 3,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Số lớn nhất trong các số: $52{,}78$; $52{,}87$; $53{,}027$; $53{,}072$ là số nào?",
+      "options": {
+        "A": "$52{,}78$",
+        "B": "$52{,}87$",
+        "C": "$53{,}027$",
+        "D": "$53{,}072$"
+      },
+      "answer": "D",
+      "explanation": "So sánh phần nguyên: $53 > 52$. Giữa $53{,}027$ và $53{,}072$, chữ số hàng phần trăm là $7 > 2$ nên số lớn nhất là $53{,}072$."
+    },
+    {
+      "no": 4,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Làm tròn số $467{,}329$ đến hàng phần mười:",
+      "options": {
+        "A": "$467$",
+        "B": "$467{,}3$",
+        "C": "$467{,}33$",
+        "D": "$470$"
+      },
+      "answer": "B",
+      "explanation": "Chữ số hàng phần mười là $3$, chữ số đứng ngay sau nó (hàng phần trăm) là $2 < 5$ nên ta giữ nguyên hàng phần mười, được $467{,}3$."
+    },
+    {
+      "no": 5,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "$16\\text{ m}^2\\ 8\\text{ dm}^2 = \\dots\\dots\\dots\\text{ dm}^2$. Số thích hợp để điền vào chỗ chấm là:",
+      "options": {
+        "A": "$16{,}8$",
+        "B": "$16{,}08$",
+        "C": "$16{,}008$",
+        "D": "$1608$"
+      },
+      "answer": "D",
+      "explanation": "Vì $1\\text{ m}^2 = 100\\text{ dm}^2$ nên $16\\text{ m}^2\\ 8\\text{ dm}^2 = 1600\\text{ dm}^2 + 8\\text{ dm}^2 = 1608\\text{ dm}^2$."
+    },
+    {
+      "no": 6,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Hình thang có đặc điểm:",
+      "options": {
+        "A": "Một cặp cạnh đối diện song song",
+        "B": "Có một góc vuông",
+        "C": "Hai cặp cạnh đối diện song song",
+        "D": "Có hai góc vuông"
+      },
+      "answer": "A",
+      "explanation": "Hình thang là hình tứ giác có một cặp cạnh đối diện song song."
+    },
+    {
+      "no": 7,
+      "type": "true_false",
+      "points": 1.0,
+      "question": "Đúng ghi Đ, sai ghi S? (Quan sát hình chữ nhật $ABCD$ và hình tam giác $DEC$ trên lưới ô vuông cạnh $1\\text{ cm}$ dưới đây):",
+      "image": "assets/lop-5/de-4-cau-7.svg",
+      "image_alt": "Hình chữ nhật ABCD trên lưới ô vuông 9×6 cạnh mỗi ô 1 cm, có đỉnh E trên cạnh AB và tam giác DEC được tô đậm",
+      "sub_items": [
+        {
+          "key": "a",
+          "text": "Diện tích hình tam giác $DEC$ bằng $\\dfrac{1}{2}$ diện tích hình chữ nhật $ABCD$.",
+          "answer": true,
+          "explanation": "Tam giác $DEC$ có độ dài đáy $DC = 9\\text{ cm}$ và chiều cao hạ từ $E$ bằng chiều rộng $AD = 6\\text{ cm}$ của hình chữ nhật $ABCD$, nên $S_{DEC} = \\dfrac{DC \\times AD}{2} = \\dfrac{1}{2} S_{ABCD}$."
+        },
+        {
+          "key": "b",
+          "text": "Diện tích hình tam giác $DEC$ là $27\\text{ cm}^2$.",
+          "answer": true,
+          "explanation": "Hình chữ nhật $ABCD$ có chiều dài $DC = 9\\text{ cm}$, chiều rộng $AD = 6\\text{ cm}$ nên $S_{ABCD} = 9 \\times 6 = 54\\text{ (cm}^2)$. Do đó $S_{DEC} = \\dfrac{9 \\times 6}{2} = 27\\text{ (cm}^2)$."
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "type": "short_answer",
+      "points": 1.0,
+      "question": "Chu vi hình tròn có đường kính $12\\text{ cm}$ là: $\\dots\\dots\\dots\\dots\\dots\\text{ cm}$.",
+      "unit": "cm",
+      "hint": "Chỉ nhập số (dùng dấu phẩy hoặc dấu chấm đều được, ví dụ: 37,68)",
+      "placeholder": "Nhập chu vi (ví dụ: 37,68)",
+      "answer": "37,68",
+      "accepted_answers": [
+        "37,68",
+        "37.68",
+        "37,68 cm",
+        "37.68 cm",
+        "37,68cm",
+        "37.68cm"
+      ],
+      "explanation": "Chu vi hình tròn có đường kính $12\\text{ cm}$ là: $C = 12 \\times 3{,}14 = 37{,}68\\text{ (cm)}$."
+    },
+    {
+      "no": 9,
+      "type": "essay",
+      "points": 2.0,
+      "question": "<b>[Phần II – Câu 9 (2,0 điểm)]</b> Đặt tính rồi tính:<br>a) $758{,}45 + 41{,}28$<br>b) $93{,}84 - 32{,}507$<br>c) $7{,}42 \\times 3{,}7$<br>d) $25{,}85 : 2{,}5$",
+      "final_answer_hint": "Đặt tính thẳng hàng vào vở rồi chụp ảnh bài làm (có thể gõ thêm kết quả 4 ý a, b, c, d).",
+      "solution": "<b>Kết quả đặt tính rồi tính (mỗi phép tính đúng được 0,5 điểm):</b><br>a) $758{,}45 + 41{,}28 = 799{,}73$<br>b) $93{,}84 - 32{,}507 = 61{,}333$<br>c) $7{,}42 \\times 3{,}7 = 27{,}454$<br>d) $25{,}85 : 2{,}5 = 258{,}5 : 25 = 10{,}34$"
+    },
+    {
+      "no": 10,
+      "type": "essay",
+      "points": 2.0,
+      "question": "<b>[Phần II – Câu 10 (2,0 điểm)]</b> Một mảnh đất hình chữ nhật có chiều dài $30\\text{ m}$, chiều rộng bằng $\\dfrac{1}{4}$ chiều dài.<br>a) Tính diện tích mảnh đất đó? (1,0 điểm)<br>b) Biết rằng cứ $10\\text{ m}^2$ thì thu được $25\\text{ kg}$ rau. Hỏi cả mảnh đất đó người ta có thể thu được tất cả bao nhiêu ki-lô-gam rau? (1,0 điểm)",
+      "final_answer_hint": "Trình bày đầy đủ lời giải hai câu a, b kèm đơn vị và chụp ảnh bài làm trong vở.",
+      "solution": "<b>Bài giải:</b><br><b>a)</b> Chiều rộng mảnh đất hình chữ nhật là:<br>$$30 \\times \\frac{1}{4} = 7{,}5\\text{ (m)}$$<br>Diện tích mảnh đất hình chữ nhật là:<br>$$30 \\times 7{,}5 = 225\\text{ (m}^2)$$<br><b>b)</b> Cả mảnh đất đó thu được số ki-lô-gam rau là:<br>$$225 : 10 \\times 25 = 562{,}5\\text{ (kg)}$$<br><b>Đáp số:</b> a) $225\\text{ m}^2$; b) $562{,}5\\text{ kg}$ rau."
+    },
+    {
+      "no": 11,
+      "type": "essay",
+      "points": 1.0,
+      "question": "<b>[Phần II – Câu 11 (1,0 điểm)]</b> Tính giá trị biểu thức bằng cách thuận tiện nhất:<br>$$12{,}5 : 0{,}25 + 12{,}5 : 0{,}5 + 12{,}5 \\times 4$$",
+      "final_answer_hint": "Trình bày rõ các bước đổi phép chia thành phép nhân và đặt thừa số chung 12,5, sau đó chụp ảnh bài làm trong vở.",
+      "solution": "<b>Bài giải:</b><br>$$12{,}5 : 0{,}25 + 12{,}5 : 0{,}5 + 12{,}5 \\times 4$$<br>$$= 12{,}5 \\times 4 + 12{,}5 \\times 2 + 12{,}5 \\times 4$$<br>$$= 12{,}5 \\times (4 + 2 + 4)$$<br>$$= 12{,}5 \\times 10 = 125$$"
+    }
+  ]
+}
