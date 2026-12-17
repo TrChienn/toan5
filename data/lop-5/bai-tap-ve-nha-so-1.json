@@ -1,0 +1,146 @@
+{
+  "id": "lop5-btvn-1",
+  "grade": 5,
+  "title": "Bài tập về nhà số 1",
+  "duration": 40,
+  "total_points": 8,
+  "questions": [
+    {
+      "no": 1,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "(M1 – 0,5 điểm) Trong số thập phân $87{,}065$, chữ số $6$ thuộc hàng nào?",
+      "options": {
+        "A": "Hàng đơn vị",
+        "B": "Hàng phần mười",
+        "C": "Hàng phần nghìn",
+        "D": "Hàng phần trăm"
+      },
+      "answer": "D",
+      "explanation": "Trong số thập phân $87{,}065$, sau dấu phẩy lần lượt là hàng phần mười ($0$), hàng phần trăm ($6$), hàng phần nghìn ($5$). Vậy chữ số $6$ thuộc hàng phần trăm."
+    },
+    {
+      "no": 2,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "(M1 – 0,5 điểm) Dãy số nào được viết theo thứ tự từ bé đến lớn?",
+      "options": {
+        "A": "$12{,}059;\\ 12{,}095;\\ 12{,}509;\\ 12{,}59$",
+        "B": "$12{,}095;\\ 12{,}059;\\ 12{,}509;\\ 12{,}59$",
+        "C": "$12{,}059;\\ 12{,}509;\\ 12{,}095;\\ 12{,}59$",
+        "D": "$12{,}59;\\ 12{,}509;\\ 12{,}095;\\ 12{,}059$"
+      },
+      "answer": "A",
+      "explanation": "Ta có $12{,}059 < 12{,}095 < 12{,}509 < 12{,}59$. Vậy dãy số viết theo thứ tự từ bé đến lớn là $12{,}059;\\ 12{,}095;\\ 12{,}509;\\ 12{,}59$."
+    },
+    {
+      "no": 3,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "(M2 – 0,5 điểm) $0{,}025\\text{ km}^2$ bằng bao nhiêu héc-ta?",
+      "options": {
+        "A": "$0{,}25\\text{ ha}$",
+        "B": "$25\\text{ ha}$",
+        "C": "$2{,}5\\text{ ha}$",
+        "D": "$250\\text{ ha}$"
+      },
+      "answer": "C",
+      "explanation": "Vì $1\\text{ km}^2 = 100\\text{ ha}$ nên $0{,}025\\text{ km}^2 = 0{,}025 \\times 100 = 2{,}5\\text{ ha}$."
+    },
+    {
+      "no": 4,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "(M2 – 0,5 điểm) Tính thuận tiện: $(1{,}25 + 0{,}75) \\times 8$ bằng:",
+      "options": {
+        "A": "$10$",
+        "B": "$16$",
+        "C": "$18$",
+        "D": "$20$"
+      },
+      "answer": "B",
+      "explanation": "Ta có $(1{,}25 + 0{,}75) \\times 8 = 2 \\times 8 = 16$."
+    },
+    {
+      "no": 5,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "(M1 – 0,5 điểm) $0{,}35$ giờ bằng bao nhiêu phút?",
+      "options": {
+        "A": "$35$ phút",
+        "B": "$210$ phút",
+        "C": "$18$ phút",
+        "D": "$21$ phút"
+      },
+      "answer": "D",
+      "explanation": "Vì $1$ giờ $= 60$ phút nên $0{,}35$ giờ $= 0{,}35 \\times 60 = 21$ phút."
+    },
+    {
+      "no": 6,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "(M2 – 0,5 điểm) Diện tích hình tròn có bán kính $7\\text{ cm}$ là:",
+      "options": {
+        "A": "$153{,}86\\text{ cm}^2$",
+        "B": "$43{,}96\\text{ cm}^2$",
+        "C": "$21{,}98\\text{ cm}^2$",
+        "D": "$307{,}72\\text{ cm}^2$"
+      },
+      "answer": "A",
+      "explanation": "Diện tích hình tròn là $S = 7 \\times 7 \\times 3{,}14 = 49 \\times 3{,}14 = 153{,}86\\text{ (cm}^2)$."
+    },
+    {
+      "no": 7,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "(M2 – 0,5 điểm) Một cuộn dây dài $18{,}6\\text{ m}$. Người ta cắt $3$ đoạn, mỗi đoạn dài $2{,}4\\text{ m}$. Cuộn dây còn lại dài:",
+      "options": {
+        "A": "$16{,}2\\text{ m}$",
+        "B": "$7{,}2\\text{ m}$",
+        "C": "$11{,}4\\text{ m}$",
+        "D": "$12{,}4\\text{ m}$"
+      },
+      "answer": "C",
+      "explanation": "Độ dài $3$ đoạn dây đã cắt là $2{,}4 \\times 3 = 7{,}2\\text{ (m)}$. Cuộn dây còn lại dài $18{,}6 - 7{,}2 = 11{,}4\\text{ (m)}$."
+    },
+    {
+      "no": 8,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "(M1 – 0,5 điểm) Chu vi hình vuông có độ dài cạnh $2{,}5\\text{ m}$ là:",
+      "options": {
+        "A": "$6{,}25\\text{ m}$",
+        "B": "$10\\text{ m}$",
+        "C": "$5\\text{ m}$",
+        "D": "$12{,}5\\text{ m}$"
+      },
+      "answer": "B",
+      "explanation": "Chu vi hình vuông là $2{,}5 \\times 4 = 10\\text{ (m)}$."
+    },
+    {
+      "no": 9,
+      "type": "essay",
+      "points": 2.0,
+      "question": "<b>[Phần II – Bài 1 (M1 – 2 điểm)]</b> Đặt tính rồi tính:<br>a) $76{,}485 + 8{,}72$<br>b) $120{,}5 - 48{,}675$<br>c) $3{,}75 \\times 2{,}4$<br>d) $58{,}32 : 2{,}4$",
+      "final_answer_hint": "Đặt tính thẳng hàng vào vở rồi chụp ảnh bài làm (có thể gõ thêm kết quả 4 ý a, b, c, d).",
+      "solution": "<b>Kết quả:</b><br>a) $76{,}485 + 8{,}72 = 85{,}205$<br>b) $120{,}5 - 48{,}675 = 71{,}825$<br>c) $3{,}75 \\times 2{,}4 = 9$ (hay $9{,}000$)<br>d) $58{,}32 : 2{,}4 = 583{,}2 : 24 = 24{,}3$"
+    },
+    {
+      "no": 10,
+      "type": "essay",
+      "points": 1.0,
+      "question": "<b>[Phần II – Bài 2 (M2 – 1 điểm)]</b> Viết số thích hợp vào chỗ chấm:<br>a) $4\\text{ km}^2\\ 6\\text{ ha} = \\dots\\dots\\dots\\dots\\text{ ha}$<br>b) $0{,}53\\text{ tấn} = \\dots\\dots\\dots\\dots\\text{ kg}$<br>c) $9{,}2\\text{ dm}^2 = \\dots\\dots\\dots\\dots\\text{ cm}^2$<br>d) $2\\text{ giờ } 18\\text{ phút} = \\dots\\dots\\dots\\dots\\text{ giờ}$",
+      "final_answer_hint": "Ghi đáp án đầy đủ 4 ý a, b, c, d hoặc chụp ảnh bài làm trong vở.",
+      "solution": "<b>Kết quả:</b><br>a) $4\\text{ km}^2\\ 6\\text{ ha} = 406\\text{ ha}$<br>b) $0{,}53\\text{ tấn} = 530\\text{ kg}$<br>c) $9{,}2\\text{ dm}^2 = 920\\text{ cm}^2$<br>d) $2\\text{ giờ } 18\\text{ phút} = 2{,}3\\text{ giờ}$"
+    },
+    {
+      "no": 11,
+      "type": "essay",
+      "points": 1.0,
+      "question": "<b>[Phần II – Bài 3 (M2 – 1 điểm)]</b> Một tấm bìa hình chữ nhật $ABCD$ dài $18\\text{ cm}$, rộng $10\\text{ cm}$. Người ta cắt bỏ tam giác vuông $EBF$ ở góc $B$ có $BE = 6\\text{ cm}$ và $BF = 4\\text{ cm}$ (như hình vẽ). Tính diện tích tấm bìa còn lại.",
+      "image": "assets/lop-5/bai-tap-ve-nha-so-1-bai-3.svg",
+      "final_answer_hint": "Trình bày đầy đủ bài giải kèm đơn vị vào vở và chụp ảnh bài làm.",
+      "solution": "<b>Bài giải:</b><br>Diện tích tấm bìa hình chữ nhật $ABCD$ là:<br>$$18 \\times 10 = 180\\text{ (cm}^2)$$<br>Diện tích tam giác vuông $EBF$ bị cắt bỏ là:<br>$$\\frac{6 \\times 4}{2} = 12\\text{ (cm}^2)$$<br>Diện tích tấm bìa còn lại là:<br>$$180 - 12 = 168\\text{ (cm}^2)$$<br><b>Đáp số:</b> $168\\text{ cm}^2$."
+    }
+  ]
+}

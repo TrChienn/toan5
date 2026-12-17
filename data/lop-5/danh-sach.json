@@ -1,49 +1,13 @@
 {
   "exams": [
     {
-      "id": "lop5-de-4",
-      "title": "Phiếu ôn tập cuối học kì I – Toán 5 (Đề số 4)",
-      "date": "2026-12-16",
+      "id": "lop5-btvn-1",
+      "title": "Bài tập về nhà số 1",
+      "date": "2026-12-17",
       "duration": 40,
       "term": "Học kỳ 1",
-      "topic": "Số thập phân, Đơn vị đo & Hình học",
-      "file": "data/lop-5/de-4.json"
-    },
-    {
-      "id": "lop5-cd1-hk1-2026",
-      "title": "Chủ đề 1: Ôn tập cuối học kì I năm 2026",
-      "date": "2026-12-12",
-      "duration": 45,
-      "term": "Học kỳ 1",
-      "topic": "Chủ đề 1: Ôn tập và bổ sung",
-      "file": "data/lop-5/chu-de-1-on-tap-hk1-2026.json"
-    },
-    {
-      "id": "lop5-de-3",
-      "title": "Phiếu ôn tập cuối học kì I – Toán 5 (Số 3 – Đoàn Thị Điểm)",
-      "date": "2026-12-07",
-      "duration": 40,
-      "term": "Học kỳ 1",
-      "topic": "Số thập phân, Đơn vị đo & Hình học",
-      "file": "data/lop-5/de-3.json"
-    },
-    {
-      "id": "lop5-de-2",
-      "title": "Đề ôn tập Toán 5 – Phép chia số thập phân & Đơn vị đo lường",
-      "date": "2026-12-05",
-      "duration": 40,
-      "term": "Học kỳ 1",
-      "topic": "Phép chia số thập phân & Đơn vị đo",
-      "file": "data/lop-5/de-2.json"
-    },
-    {
-      "id": "lop5-de-1",
-      "title": "Đề ôn tập Toán 5 – Số thập phân & Hình học",
-      "date": "2026-12-05",
-      "duration": 40,
-      "term": "Học kỳ 1",
-      "topic": "Số thập phân, Đơn vị đo & Hình học",
-      "file": "data/lop-5/de-1.json"
+      "topic": "Đề ôn tập cuối học kỳ I",
+      "file": "data/lop-5/bai-tap-ve-nha-so-1.json"
     }
   ]
 }
