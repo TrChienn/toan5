@@ -107,7 +107,7 @@
       "grade": 10,
       "level": "thpt",
       "name": "Lớp 10",
-      "subtitle": "Mệnh đề, vectơ & hàm số bậc hai",
+      "subtitle": "Toán 10 & Tiếng Anh 10",
       "enabled": true,
       "examListPath": "data/lop-10/danh-sach.json",
       "studentsPath": "data/lop-10/hoc-sinh.json"

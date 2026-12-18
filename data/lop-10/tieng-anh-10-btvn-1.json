@@ -1,0 +1,621 @@
+{
+  "id": "ta10-btvn-1",
+  "grade": 10,
+  "subject": "Tiếng Anh 10",
+  "topic": "Tiếng Anh 10",
+  "title": "Bài tập về nhà 1 – Vocabulary Review Test (English 10)",
+  "duration": 20,
+  "total_points": 10,
+  "questions": [
+    {
+      "no": 1,
+      "id": 1,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Many students visit the countryside during the holidays to ________ after a stressful term.",
+      "options": {
+        "A": "repair",
+        "B": "refuse",
+        "C": "recharge",
+        "D": "remind"
+      },
+      "answer": "C",
+      "explanation": "recharge = relax – nạp lại năng lượng, thư giãn."
+    },
+    {
+      "no": 2,
+      "id": 2,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Please don't read my diary. It is full of ________ secrets.",
+      "options": {
+        "A": "personal",
+        "B": "public",
+        "C": "general",
+        "D": "foreign"
+      },
+      "answer": "A",
+      "explanation": "personal (adj) – cá nhân, riêng tư."
+    },
+    {
+      "no": 3,
+      "id": 3,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.2,
+      "question": "I'm very grateful ________ your help with my English homework last week.",
+      "options": {
+        "A": "at",
+        "B": "for",
+        "C": "with",
+        "D": "of"
+      },
+      "answer": "B",
+      "explanation": "be grateful for sth – biết ơn vì điều gì."
+    },
+    {
+      "no": 4,
+      "id": 4,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Jack can play three different musical ________: the guitar, the piano and the violin.",
+      "options": {
+        "A": "genres",
+        "B": "musicians",
+        "C": "aspects",
+        "D": "instruments"
+      },
+      "answer": "D",
+      "explanation": "instrument – nhạc cụ."
+    },
+    {
+      "no": 5,
+      "id": 5,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.2,
+      "question": "The little boy cried so loudly in the shop that his mother finally ________ and bought him the toy.",
+      "options": {
+        "A": "gave in",
+        "B": "took off",
+        "C": "set out",
+        "D": "showed up"
+      },
+      "answer": "A",
+      "explanation": "give in – nhượng bộ."
+    },
+    {
+      "no": 6,
+      "id": 6,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Vitamins are ________ for our body because they help us stay healthy.",
+      "options": {
+        "A": "optional",
+        "B": "unusual",
+        "C": "essential",
+        "D": "silly"
+      },
+      "answer": "C",
+      "explanation": "essential – thiết yếu, quan trọng."
+    },
+    {
+      "no": 7,
+      "id": 7,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.2,
+      "question": "________, Nam! Our team lost today, but we can win next time.",
+      "options": {
+        "A": "Look out",
+        "B": "Cheer up",
+        "C": "Hurry up",
+        "D": "Give in"
+      },
+      "answer": "B",
+      "explanation": "cheer up – vui lên."
+    },
+    {
+      "no": 8,
+      "id": 8,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Although Mr. Nam is very busy, he puts his phone away and spends ________ time with his children every weekend.",
+      "options": {
+        "A": "quick",
+        "B": "cheap",
+        "C": "heavy",
+        "D": "quality"
+      },
+      "answer": "D",
+      "explanation": "quality time – thời gian chất lượng bên nhau."
+    },
+    {
+      "no": 9,
+      "id": 9,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Pop, rock and jazz are different ________ of music.",
+      "options": {
+        "A": "instruments",
+        "B": "genres",
+        "C": "musicians",
+        "D": "spirits"
+      },
+      "answer": "B",
+      "explanation": "genre – thể loại."
+    },
+    {
+      "no": 10,
+      "id": 10,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Don't worry, Nam. I will always support you, ________ you decide to do.",
+      "options": {
+        "A": "whatever",
+        "B": "whoever",
+        "C": "wherever",
+        "D": "whenever"
+      },
+      "answer": "A",
+      "explanation": "whatever – bất cứ điều gì."
+    },
+    {
+      "no": 11,
+      "id": 11,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.2,
+      "question": "My uncle is a famous ________. He plays the piano in a big orchestra.",
+      "options": {
+        "A": "magician",
+        "B": "electrician",
+        "C": "musician",
+        "D": "politician"
+      },
+      "answer": "C",
+      "explanation": "musician – nhạc sĩ, nhạc công."
+    },
+    {
+      "no": 12,
+      "id": 12,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Minh has a passion for photography. He is very ________ about taking pictures of old streets in Hanoi.",
+      "options": {
+        "A": "patient",
+        "B": "polite",
+        "C": "peaceful",
+        "D": "passionate"
+      },
+      "answer": "D",
+      "explanation": "be passionate about / have a passion for sth – đam mê."
+    },
+    {
+      "no": 13,
+      "id": 13,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Can you tell me the ________ of this word? I can't find it in my dictionary.",
+      "options": {
+        "A": "decision",
+        "B": "definition",
+        "C": "direction",
+        "D": "decoration"
+      },
+      "answer": "B",
+      "explanation": "definition (n) – định nghĩa."
+    },
+    {
+      "no": 14,
+      "id": 14,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Romeo ________ Juliet at first sight, and they got married the next day.",
+      "options": {
+        "A": "fell for",
+        "B": "gave in",
+        "C": "went up",
+        "D": "turned down"
+      },
+      "answer": "A",
+      "explanation": "fall for – phải lòng."
+    },
+    {
+      "no": 15,
+      "id": 15,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Every old village has its own ________ charm that no modern city can copy.",
+      "options": {
+        "A": "similar",
+        "B": "ordinary",
+        "C": "unique",
+        "D": "common"
+      },
+      "answer": "C",
+      "explanation": "unique charm – nét quyến rũ độc đáo."
+    },
+    {
+      "no": 16,
+      "id": 16,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.2,
+      "question": "At the end of the party, Mai stood up and expressed her gratitude ________ her parents for their support.",
+      "options": {
+        "A": "in",
+        "B": "with",
+        "C": "for",
+        "D": "to"
+      },
+      "answer": "D",
+      "explanation": "express gratitude to sb – bày tỏ lòng biết ơn với ai."
+    },
+    {
+      "no": 17,
+      "id": 17,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Thank you for your ________ advice. It helped me choose the right university.",
+      "options": {
+        "A": "useless",
+        "B": "valuable",
+        "C": "harmful",
+        "D": "careless"
+      },
+      "answer": "B",
+      "explanation": "valuable (adj) – có giá trị."
+    },
+    {
+      "no": 18,
+      "id": 18,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.2,
+      "question": "The lively music lifted our ________ after a long and tiring day.",
+      "options": {
+        "A": "genres",
+        "B": "aspects",
+        "C": "spirits",
+        "D": "definitions"
+      },
+      "answer": "C",
+      "explanation": "spirits (n) – tinh thần, tâm trạng."
+    },
+    {
+      "no": 19,
+      "id": 19,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Sports clubs bring students together because they help ________ bridges between different classes.",
+      "options": {
+        "A": "build",
+        "B": "break",
+        "C": "borrow",
+        "D": "bend"
+      },
+      "answer": "A",
+      "explanation": "build bridges – xây dựng cầu nối."
+    },
+    {
+      "no": 20,
+      "id": 20,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.2,
+      "question": "It was a ________ holiday, and everyone laughed and sang all day.",
+      "options": {
+        "A": "painful",
+        "B": "harmful",
+        "C": "careful",
+        "D": "joyful"
+      },
+      "answer": "D",
+      "explanation": "joyful (adj) – vui vẻ."
+    },
+    {
+      "no": 21,
+      "id": 21,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Scientists say that sea levels will keep ________ if the Earth gets warmer.",
+      "options": {
+        "A": "giving in",
+        "B": "cheering up",
+        "C": "going up",
+        "D": "falling for"
+      },
+      "answer": "C",
+      "explanation": "go up = rise – tăng lên."
+    },
+    {
+      "no": 22,
+      "id": 22,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.2,
+      "question": "My sister has a lovely ________. She is kind, funny and always ready to help others.",
+      "options": {
+        "A": "appearance",
+        "B": "personality",
+        "C": "genre",
+        "D": "gratitude"
+      },
+      "answer": "B",
+      "explanation": "personality – tính cách."
+    },
+    {
+      "no": 23,
+      "id": 23,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.2,
+      "question": "A good photograph can ________ strong feelings without using a single word.",
+      "options": {
+        "A": "convey",
+        "B": "convince",
+        "C": "continue",
+        "D": "consider"
+      },
+      "answer": "A",
+      "explanation": "convey – truyền tải."
+    },
+    {
+      "no": 24,
+      "id": 24,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.2,
+      "question": "An ________ is one single person, not a group.",
+      "options": {
+        "A": "aspect",
+        "B": "instrument",
+        "C": "genre",
+        "D": "individual"
+      },
+      "answer": "D",
+      "explanation": "individual (n) = person – cá nhân."
+    },
+    {
+      "no": 25,
+      "id": 25,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.2,
+      "question": "The students are very enthusiastic ________ the new project, so they want to start it today.",
+      "options": {
+        "A": "of",
+        "B": "at",
+        "C": "about",
+        "D": "on"
+      },
+      "answer": "C",
+      "explanation": "be enthusiastic about – nhiệt tình, hào hứng về."
+    },
+    {
+      "no": 26,
+      "id": 26,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Volunteering is a ________ activity because it helps other people and makes us feel useful.",
+      "options": {
+        "A": "meaningless",
+        "B": "meaningful",
+        "C": "harmless",
+        "D": "careless"
+      },
+      "answer": "B",
+      "explanation": "meaningful – có ý nghĩa."
+    },
+    {
+      "no": 27,
+      "id": 27,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Watching the Olympic Games ________ many young people to start playing sports.",
+      "options": {
+        "A": "inspires",
+        "B": "stops",
+        "C": "wastes",
+        "D": "fears"
+      },
+      "answer": "A",
+      "explanation": "inspire (v) – truyền cảm hứng."
+    },
+    {
+      "no": 28,
+      "id": 28,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.2,
+      "question": "The ring only cost five dollars, but it is ________ to me because my grandmother gave it to me.",
+      "options": {
+        "A": "worthless",
+        "B": "valueless",
+        "C": "careless",
+        "D": "priceless"
+      },
+      "answer": "D",
+      "explanation": "priceless (≠ valueless = worthless) – vô giá (≠ vô giá trị)."
+    },
+    {
+      "no": 29,
+      "id": 29,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.2,
+      "question": "After losing the final match, the whole team began to ________ and nobody wanted to talk.",
+      "options": {
+        "A": "go up",
+        "B": "feel down",
+        "C": "give in",
+        "D": "fall for"
+      },
+      "answer": "B",
+      "explanation": "feel down – buồn, chán nản."
+    },
+    {
+      "no": 30,
+      "id": 30,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.2,
+      "question": "Time management is one of the most important ________ of student life.",
+      "options": {
+        "A": "genres",
+        "B": "spirits",
+        "C": "aspects",
+        "D": "musicians"
+      },
+      "answer": "C",
+      "explanation": "aspect – khía cạnh."
+    },
+    {
+      "no": 31,
+      "id": 31,
+      "section": "PART II. WORD FORMS",
+      "type": "short_answer",
+      "inputmode": "text",
+      "placeholder": "Nhập 1 từ tiếng Anh...",
+      "points": 0.4,
+      "question": "Exercise 1 – (1): Protecting the environment is (1) ________ (ESSENCE) for the future of our planet.",
+      "answer": "essential",
+      "rubric": "Đúng từ 'essential' (không phân biệt hoa/thường, bỏ khoảng trắng thừa): 0.4 điểm; sai chính tả hoặc sai dạng từ: 0 điểm.",
+      "explanation": "ESSENCE → essential (adj): thiết yếu; đứng sau “is”."
+    },
+    {
+      "no": 32,
+      "id": 32,
+      "section": "PART II. WORD FORMS",
+      "type": "short_answer",
+      "inputmode": "text",
+      "placeholder": "Nhập 1 từ tiếng Anh...",
+      "points": 0.4,
+      "question": "Exercise 1 – (2): In many big cities, the (2) ________ (POLLUTE) from cars and factories makes the air dirty and unhealthy.",
+      "answer": "pollution",
+      "rubric": "Đúng từ 'pollution' (không phân biệt hoa/thường, bỏ khoảng trắng thừa): 0.4 điểm; sai chính tả hoặc sai dạng từ: 0 điểm.",
+      "explanation": "POLLUTE → pollution (n): sự ô nhiễm; đứng sau “the”."
+    },
+    {
+      "no": 33,
+      "id": 33,
+      "section": "PART II. WORD FORMS",
+      "type": "short_answer",
+      "inputmode": "text",
+      "placeholder": "Nhập 1 từ tiếng Anh...",
+      "points": 0.4,
+      "question": "Exercise 1 – (3): Many young people feel (3) ________ (ENTHUSIASM) about joining green clubs at school.",
+      "answer": "enthusiastic",
+      "rubric": "Đúng từ 'enthusiastic' (không phân biệt hoa/thường, bỏ khoảng trắng thừa): 0.4 điểm; sai chính tả hoặc sai dạng từ: 0 điểm.",
+      "explanation": "ENTHUSIASM → enthusiastic (adj): nhiệt tình; đứng sau “feel”, đi với “about”."
+    },
+    {
+      "no": 34,
+      "id": 34,
+      "section": "PART II. WORD FORMS",
+      "type": "short_answer",
+      "inputmode": "text",
+      "placeholder": "Nhập 1 từ tiếng Anh...",
+      "points": 0.4,
+      "question": "Exercise 1 – (4): They believe that everyone can protect nature, even when they act (4) ________ (INDIVIDUAL), for example by using less plastic and saving energy.",
+      "answer": "individually",
+      "rubric": "Đúng từ 'individually' (không phân biệt hoa/thường, bỏ khoảng trắng thừa): 0.4 điểm; sai chính tả hoặc sai dạng từ: 0 điểm.",
+      "explanation": "INDIVIDUAL → individually (adv): một cách riêng lẻ; bổ nghĩa cho động từ “act”."
+    },
+    {
+      "no": 35,
+      "id": 35,
+      "section": "PART II. WORD FORMS",
+      "type": "short_answer",
+      "inputmode": "text",
+      "placeholder": "Nhập 1 từ tiếng Anh...",
+      "points": 0.4,
+      "question": "Exercise 1 – (5): These small actions can make our lives more (5) ________ (MEAN) and our Earth cleaner.",
+      "answer": "meaningful",
+      "rubric": "Đúng từ 'meaningful' (không phân biệt hoa/thường, bỏ khoảng trắng thừa): 0.4 điểm; sai chính tả hoặc sai dạng từ: 0 điểm.",
+      "explanation": "MEAN → meaningful (adj): có ý nghĩa; đứng sau “more”."
+    },
+    {
+      "no": 36,
+      "id": 36,
+      "section": "PART II. WORD FORMS",
+      "type": "short_answer",
+      "inputmode": "text",
+      "placeholder": "Nhập 1 từ tiếng Anh...",
+      "points": 0.4,
+      "question": "Exercise 2 – (6): Hanoi is famous for its long history and rich (6) ________ (CULTURE) traditions.",
+      "answer": "cultural",
+      "rubric": "Đúng từ 'cultural' (không phân biệt hoa/thường, bỏ khoảng trắng thừa): 0.4 điểm; sai chính tả hoặc sai dạng từ: 0 điểm.",
+      "explanation": "CULTURE → cultural (adj): thuộc văn hóa; đứng trước danh từ “traditions”."
+    },
+    {
+      "no": 37,
+      "id": 37,
+      "section": "PART II. WORD FORMS",
+      "type": "short_answer",
+      "inputmode": "text",
+      "placeholder": "Nhập 1 từ tiếng Anh...",
+      "points": 0.4,
+      "question": "Exercise 2 – (7): Every year, thousands of (7) ________ (TOUR) visit the Old Quarter to enjoy street food and traditional music.",
+      "answer": "tourists",
+      "rubric": "Đúng từ 'tourists' (không phân biệt hoa/thường, bỏ khoảng trắng thừa): 0.4 điểm; sai chính tả hoặc sai dạng từ/số ít: 0 điểm.",
+      "explanation": "TOUR → tourists (n, số nhiều): khách du lịch; đứng sau “thousands of”."
+    },
+    {
+      "no": 38,
+      "id": 38,
+      "section": "PART II. WORD FORMS",
+      "type": "short_answer",
+      "inputmode": "text",
+      "placeholder": "Nhập 1 từ tiếng Anh...",
+      "points": 0.4,
+      "question": "Exercise 2 – (8): Local (8) ________ (MUSIC) often play folk songs on traditional instruments, and many young Vietnamese find (9) ________ (INSPIRE) in these beautiful sounds.",
+      "answer": "musicians",
+      "rubric": "Đúng từ 'musicians' (không phân biệt hoa/thường, bỏ khoảng trắng thừa): 0.4 điểm; sai chính tả hoặc sai dạng từ/số ít: 0 điểm.",
+      "explanation": "MUSIC → musicians (n, số nhiều): nhạc công; làm chủ ngữ của động từ “play”."
+    },
+    {
+      "no": 39,
+      "id": 39,
+      "section": "PART II. WORD FORMS",
+      "type": "short_answer",
+      "inputmode": "text",
+      "placeholder": "Nhập 1 từ tiếng Anh...",
+      "points": 0.4,
+      "question": "Exercise 2 – (9): Local (8) ________ (MUSIC) often play folk songs on traditional instruments, and many young Vietnamese find (9) ________ (INSPIRE) in these beautiful sounds.",
+      "answer": "inspiration",
+      "rubric": "Đúng từ 'inspiration' (không phân biệt hoa/thường, bỏ khoảng trắng thừa): 0.4 điểm; sai chính tả hoặc sai dạng từ: 0 điểm.",
+      "explanation": "INSPIRE → inspiration (n): nguồn cảm hứng; làm tân ngữ của “find”."
+    },
+    {
+      "no": 40,
+      "id": 40,
+      "section": "PART II. WORD FORMS",
+      "type": "short_answer",
+      "inputmode": "text",
+      "placeholder": "Nhập 1 từ tiếng Anh...",
+      "points": 0.4,
+      "question": "Exercise 2 – (10): Keeping these traditions helps us stay proud of what makes our country (10) ________ (DIFFER) from others.",
+      "answer": "different",
+      "rubric": "Đúng từ 'different' (không phân biệt hoa/thường, bỏ khoảng trắng thừa): 0.4 điểm; sai chính tả hoặc sai dạng từ: 0 điểm.",
+      "explanation": "DIFFER → different (adj): khác biệt; cấu trúc “different from”."
+    }
+  ]
+}

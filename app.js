@@ -2875,7 +2875,18 @@ const UI = {
       essay: "Tự luận",
     };
 
+    let lastSection = "";
+
     exam.questions.forEach((q) => {
+      const currentSection = q.section ? String(q.section).trim() : "";
+      if (currentSection && currentSection !== lastSection) {
+        lastSection = currentSection;
+        const secEl = document.createElement("div");
+        secEl.className = "question-section-heading";
+        secEl.textContent = currentSection;
+        fragment.appendChild(secEl);
+      }
+
       const card = document.createElement("article");
       card.className = "question-card";
       card.id = `question-card-${q.no}`;

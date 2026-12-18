@@ -867,6 +867,22 @@ body.modal-open {
 }
 
 /* === THẺ CÂU HỎI === */
+.question-section-heading {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--primary-dark, #0f766e);
+  background: var(--bg-soft, #f0fdfa);
+  border-left: 4px solid var(--primary, #0f766e);
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin: 18px 0 12px;
+  letter-spacing: 0.02em;
+}
+
+.question-section-heading:first-child {
+  margin-top: 0;
+}
+
 .question-card {
   background: var(--bg-card);
   border-radius: var(--radius-lg);

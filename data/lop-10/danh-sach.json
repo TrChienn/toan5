@@ -1,4 +1,17 @@
 {
   "grade": 10,
-  "exams": []
+  "topics": [
+    "Tiếng Anh 10"
+  ],
+  "exams": [
+    {
+      "id": "ta10-btvn-1",
+      "title": "Bài tập về nhà 1 – Vocabulary Review Test (English 10)",
+      "date": "2026-12-18",
+      "duration": 20,
+      "term": "Học kỳ 1",
+      "topic": "Tiếng Anh 10",
+      "file": "data/lop-10/tieng-anh-10-btvn-1.json"
+    }
+  ]
 }
