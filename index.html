@@ -477,14 +477,40 @@
         class="screen hidden"
         aria-labelledby="exam-title-heading"
       >
-        <!-- Thanh trên dính cố định -->
-        <div class="sticky-exam-bar">
-          <div class="exam-bar-top">
-            <div class="exam-meta">
-              <h2 id="exam-title-heading" class="exam-bar-title">Đề ôn tập</h2>
-              <p id="exam-student-label" class="exam-bar-student"></p>
+        <!-- Topbar cố định -->
+        <header class="sticky-exam-bar">
+          <div class="exam-topbar-inner">
+            <div class="exam-topbar-left">
+              <div class="exam-brand" aria-label="MITE - Càng học càng thấy mình cần học">
+                <svg
+                  class="exam-brand-icon"
+                  width="32"
+                  height="32"
+                  viewBox="0 0 32 32"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <defs>
+                    <linearGradient id="mite-exam-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#8b5cf6" />
+                      <stop offset="100%" stop-color="#5b21b6" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="32" height="32" rx="8" fill="url(#mite-exam-grad)" />
+                  <rect x="0.5" y="0.5" width="31" height="31" rx="7.5" stroke="#c4b5fd" stroke-opacity="0.35" />
+                  <text x="8.5" y="13.5" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800" font-family="inherit">π</text>
+                  <text x="23" y="13.5" text-anchor="middle" fill="#e9d5ff" font-size="8.5" font-weight="800" font-family="inherit">&lt;/&gt;</text>
+                  <text x="16" y="26.5" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800" font-family="inherit">A</text>
+                </svg>
+                <span class="exam-brand-name">MITE</span>
+                <span class="exam-brand-divider" aria-hidden="true"></span>
+                <span class="exam-brand-slogan">Càng học càng thấy mình cần học</span>
+              </div>
             </div>
-            <div class="exam-bar-controls">
+
+            <div class="exam-topbar-center">
               <div
                 id="timer-box"
                 class="timer-box"
@@ -499,48 +525,18 @@
                   >⚠ Sắp hết giờ</span
                 >
               </div>
+            </div>
+
+            <div class="exam-topbar-right">
               <button
                 type="button"
                 id="btn-toggle-timer"
                 class="btn btn-outline btn-sm"
                 title="Tạm dừng hoặc tiếp tục đồng hồ"
               >
-                ⏸ <span class="btn-timer-text">Dừng giờ</span>
+                ⏸ Dừng giờ
               </button>
-              <button
-                type="button"
-                id="btn-open-submit-top"
-                class="btn btn-success btn-sm btn-submit-top"
-              >
-                NỘP BÀI
-              </button>
-              <div class="exam-more-wrap">
-                <button
-                  type="button"
-                  id="btn-exam-more"
-                  class="btn btn-outline btn-sm btn-exam-more"
-                  aria-haspopup="menu"
-                  aria-expanded="false"
-                  aria-label="Tùy chọn bài làm"
-                  title="Tùy chọn"
-                >
-                  ⋯
-                </button>
-                <div
-                  id="exam-more-menu"
-                  class="exam-more-menu hidden"
-                  role="menu"
-                >
-                  <button
-                    type="button"
-                    id="btn-cancel-exam"
-                    class="exam-more-item exam-more-danger"
-                    role="menuitem"
-                  >
-                    ✕ Hủy bài
-                  </button>
-                </div>
-              </div>
+              <p id="exam-student-label" class="exam-bar-student"></p>
             </div>
           </div>
           <div
@@ -548,40 +544,77 @@
             class="visually-hidden"
             aria-live="assertive"
           ></div>
+        </header>
 
-          <!-- Bảng điều hướng câu hỏi -->
-          <nav class="question-nav" aria-label="Điều hướng câu hỏi">
-            <div id="question-nav-list" class="question-nav-list"></div>
-          </nav>
-        </div>
+        <!-- Thân trang 2 cột -->
+        <div class="exam-layout">
+          <div class="exam-main-col">
+            <div class="exam-header-card">
+              <h2 id="exam-title-heading" class="exam-bar-title">Đề ôn tập</h2>
+            </div>
 
-        <div
-          id="draft-photo-notice"
-          class="alert alert-info hidden"
-          role="status"
-        >
-          Bài làm trước đó đã được khôi phục. Lưu ý: ảnh bài tự luận không lưu
-          trên máy, nếu bạn đã chụp trước đó hãy chụp lại nhé!
-        </div>
-        <div
-          id="practice-mode-notice"
-          class="alert alert-practice hidden"
-          role="status"
-        >
-          🎯 Chế độ tự luyện câu chưa đúng: kết quả chỉ chấm tại chỗ để bạn rèn
-          thêm, không gửi lên bảng điểm của giáo viên.
-        </div>
+            <div
+              id="draft-photo-notice"
+              class="alert alert-info hidden"
+              role="status"
+            >
+              Bài làm trước đó đã được khôi phục. Lưu ý: ảnh bài tự luận không lưu
+              trên máy, nếu bạn đã chụp trước đó hãy chụp lại nhé!
+            </div>
+            <div
+              id="practice-mode-notice"
+              class="alert alert-practice hidden"
+              role="status"
+            >
+              🎯 Chế độ tự luyện câu chưa đúng: kết quả chỉ chấm tại chỗ để bạn rèn
+              thêm, không gửi lên bảng điểm của giáo viên.
+            </div>
 
-        <div id="questions-container" class="questions-container"></div>
+            <div id="questions-container" class="questions-container"></div>
+          </div>
 
-        <div class="submit-footer">
-          <button
-            type="button"
-            id="btn-open-submit"
-            class="btn btn-success btn-lg"
-          >
-            NỘP BÀI
-          </button>
+          <aside class="exam-sidebar-col" aria-label="Bảng tiến độ và điều hướng câu hỏi">
+            <div class="exam-sidebar-card">
+              <div class="exam-progress-box">
+                <div class="exam-progress-header">
+                  <span class="exam-progress-title">Tiến độ làm bài</span>
+                </div>
+                <div class="exam-progress-stats">
+                  <span class="exam-progress-stat">
+                    Đã làm: <strong id="exam-progress-answered" class="exam-progress-value">0</strong>/<span id="exam-progress-total" class="exam-progress-value">0</span>
+                  </span>
+                  <span class="exam-progress-stat exam-progress-stat-flagged">
+                    Đánh dấu: <strong id="exam-progress-flagged" class="exam-progress-value">0</strong>
+                  </span>
+                </div>
+                <div class="exam-progress-track" aria-hidden="true">
+                  <div id="exam-progress-fill" class="exam-progress-fill" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <!-- Lưới 5 cột danh sách câu hỏi -->
+              <nav class="question-nav" aria-label="Điều hướng câu hỏi">
+                <div id="question-nav-list" class="question-nav-list"></div>
+              </nav>
+
+              <div class="exam-sidebar-actions">
+                <button
+                  type="button"
+                  id="btn-open-submit"
+                  class="btn btn-success btn-lg exam-submit-btn"
+                >
+                  NỘP BÀI
+                </button>
+                <button
+                  type="button"
+                  id="btn-cancel-exam"
+                  class="btn btn-outline btn-sm exam-cancel-btn"
+                >
+                  ✕ Hủy bài
+                </button>
+              </div>
+            </div>
+          </aside>
         </div>
       </section>
 

@@ -3473,6 +3473,30 @@ const UI = {
       navList.appendChild(btn);
       this.updateNavItemState(q.no);
     });
+    this.updateExamProgress();
+  },
+
+  updateExamProgress() {
+    const exam = this.state.currentExam;
+    if (!exam) return;
+    const total = exam.questions.length;
+    let answeredCount = 0;
+    let flaggedCount = 0;
+    exam.questions.forEach((q) => {
+      if (this.isQuestionAnswered(q)) answeredCount += 1;
+      if (this.state.flaggedQuestions[q.no]) flaggedCount += 1;
+    });
+    const elAnswered = document.getElementById("exam-progress-answered");
+    const elTotal = document.getElementById("exam-progress-total");
+    const elFlagged = document.getElementById("exam-progress-flagged");
+    const elFill = document.getElementById("exam-progress-fill");
+    if (elAnswered) elAnswered.textContent = String(answeredCount);
+    if (elTotal) elTotal.textContent = String(total);
+    if (elFlagged) elFlagged.textContent = String(flaggedCount);
+    if (elFill) {
+      const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+      elFill.style.width = `${pct}%`;
+    }
   },
 
   isQuestionAnswered(q) {
@@ -3524,6 +3548,7 @@ const UI = {
     tags.push(answered ? "đã làm" : "chưa làm");
     if (flagged) tags.push("đã đánh dấu xem lại");
     btn.setAttribute("aria-label", `Câu ${questionNo} (${tags.join(", ")})`);
+    this.updateExamProgress();
   },
 
   setCurrentQuestion(questionNo) {
