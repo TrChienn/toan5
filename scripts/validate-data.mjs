@@ -36,7 +36,7 @@ function validateExamData(exam, filePath) {
     let sum = 0;
     for (const q of exam.questions) {
       const label = `Câu ${q.no}`;
-      if (!["mcq", "true_false", "short_answer", "essay"].includes(q.type)) {
+      if (!["mcq", "true_false", "short_answer", "word_form_passage", "essay"].includes(q.type)) {
         errors.push(`${label}: type không hợp lệ (${q.type})`);
       }
       if (typeof q.points !== "number" || q.points <= 0) {
@@ -66,6 +66,16 @@ function validateExamData(exam, filePath) {
           errors.push(`${label}: thiếu sub_items`);
         } else if (q.scoring_mode === "thpt_2025" && q.sub_items.length !== 4) {
           errors.push(`${label}: scoring_mode thpt_2025 cần đúng 4 ý`);
+        }
+      } else if (q.type === "word_form_passage") {
+        if (!Array.isArray(q.sub_items) || q.sub_items.length === 0) {
+          errors.push(`${label}: word_form_passage thiếu sub_items`);
+        } else {
+          for (const sub of q.sub_items) {
+            if (!sub || (sub.no === undefined && !sub.key) || !sub.answer) {
+              errors.push(`${label}: sub_item thiếu no/key hoặc answer`);
+            }
+          }
         }
       } else if (q.type === "short_answer") {
         const hasArr = Array.isArray(q.accepted_answers) && q.accepted_answers.length > 0;

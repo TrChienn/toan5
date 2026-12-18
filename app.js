@@ -728,7 +728,7 @@ const ExamLoader = {
     }
 
     let sumPoints = 0;
-    const validTypes = ["mcq", "true_false", "short_answer", "essay"];
+    const validTypes = ["mcq", "true_false", "short_answer", "word_form_passage", "essay"];
 
     exam.questions.forEach((q, idx) => {
       const label = `Câu ${q && q.no ? q.no : idx + 1}`;
@@ -738,7 +738,7 @@ const ExamLoader = {
       }
       if (!validTypes.includes(q.type)) {
         errors.push(
-          `${label}: "type" phải là mcq, true_false, short_answer hoặc essay.`,
+          `${label}: "type" phải là mcq, true_false, short_answer, word_form_passage hoặc essay.`,
         );
       }
       if (typeof q.points !== "number" || q.points <= 0) {
@@ -792,6 +792,28 @@ const ExamLoader = {
               errors.push(
                 `${label} ý ${sub && sub.key ? sub.key : sIdx + 1}: "answer" phải là true hoặc false.`,
               );
+            }
+          });
+        }
+      }
+
+      if (q.type === "word_form_passage") {
+        if (!Array.isArray(q.sub_items) || q.sub_items.length === 0) {
+          errors.push(`${label}: bài điền từ đoạn văn phải có mảng "sub_items".`);
+        } else {
+          q.sub_items.forEach((sub, sIdx) => {
+            const subLabel =
+              sub && sub.no !== undefined ? `(${sub.no})` : `ô ${sIdx + 1}`;
+            if (!sub || (sub.no === undefined && !sub.key)) {
+              errors.push(`${label} ${subLabel}: thiếu số thứ tự "no" hoặc "key".`);
+            }
+            if (
+              !sub ||
+              sub.answer === undefined ||
+              sub.answer === null ||
+              String(sub.answer).trim() === ""
+            ) {
+              errors.push(`${label} ${subLabel}: thiếu đáp án "answer".`);
             }
           });
         }
@@ -1089,6 +1111,7 @@ const Grader = {
       mcq: { key: "mcq", label: "Trắc nghiệm", count: 0, correctCount: 0, earned: 0, maxPoints: 0 },
       true_false: { key: "true_false", label: "Đúng / Sai", count: 0, correctCount: 0, earned: 0, maxPoints: 0 },
       short_answer: { key: "short_answer", label: "Điền đáp án", count: 0, correctCount: 0, earned: 0, maxPoints: 0 },
+      word_form_passage: { key: "word_form_passage", label: "Điền từ (Đoạn văn)", count: 0, correctCount: 0, earned: 0, maxPoints: 0 },
     };
     const topicMap = {};
     const counts = {
@@ -1259,6 +1282,62 @@ const Grader = {
           earned,
         });
         recordBreakdown(q, status, earned);
+      } else if (q.type === "word_form_passage") {
+        autoMaxScore += q.points;
+        const ansObj = ans && typeof ans === "object" ? ans : {};
+        let correctCount = 0;
+        let answeredSubCount = 0;
+        let earned = 0;
+        const subSummary = [];
+
+        const subResults = (q.sub_items || []).map((sub, sIdx) => {
+          const subKey = String(
+            sub.no !== undefined ? sub.no : sub.key !== undefined ? sub.key : sIdx + 1,
+          );
+          const rawInput =
+            typeof ansObj[subKey] === "string" ? ansObj[subKey].trim() : "";
+          const isSubAnswered = rawInput.length > 0;
+          if (isSubAnswered) answeredSubCount += 1;
+
+          const expected = String(sub.answer || "").trim().toLowerCase();
+          const isCorrect =
+            isSubAnswered && rawInput.toLowerCase() === expected;
+          const subPoints =
+            typeof sub.points === "number" && sub.points > 0
+              ? sub.points
+              : q.points / q.sub_items.length;
+          const subEarned = isCorrect ? Number(subPoints.toFixed(2)) : 0;
+          if (isCorrect) {
+            correctCount += 1;
+            earned += subEarned;
+          }
+
+          subSummary.push(`(${subKey})=${rawInput || "-"}`);
+          return { sub, subKey, rawInput, isCorrect, subEarned };
+        });
+
+        const earnedRounded = Number(earned.toFixed(2));
+        const isUnanswered = answeredSubCount === 0;
+        const status =
+          earnedRounded >= q.points - 1e-6
+            ? "correct"
+            : isUnanswered
+              ? "unanswered"
+              : earnedRounded > 0
+                ? "partial"
+                : "wrong";
+
+        autoScore += earnedRounded;
+        detailParts.push(`C${q.no}:${subSummary.join(",")}`);
+        perQuestion.push({
+          question: q,
+          subResults,
+          correctCount,
+          isUnanswered,
+          status,
+          earned: earnedRounded,
+        });
+        recordBreakdown(q, status, earnedRounded);
       } else if (q.type === "essay") {
         essayMaxScore += q.points;
         const text = (ans && ans.text ? ans.text : "").trim();
@@ -2872,6 +2951,7 @@ const UI = {
       mcq: "Trắc nghiệm",
       true_false: "Đúng / Sai",
       short_answer: "Điền đáp án",
+      word_form_passage: "Điền từ (Đoạn văn)",
       essay: "Tự luận",
     };
 
@@ -2927,6 +3007,23 @@ const UI = {
       header.appendChild(flagBtn);
       card.appendChild(header);
 
+      if (q.type === "word_form_passage" && (q.title || q.instruction)) {
+        const metaEl = document.createElement("div");
+        metaEl.className = "word-form-passage-meta";
+        if (q.title) {
+          const titleEl = document.createElement("strong");
+          titleEl.textContent = q.title;
+          metaEl.appendChild(titleEl);
+        }
+        if (q.instruction) {
+          const instrEl = document.createElement("span");
+          instrEl.className = "word-form-passage-instruction";
+          instrEl.textContent = q.title ? ` — ${q.instruction}` : q.instruction;
+          metaEl.appendChild(instrEl);
+        }
+        card.appendChild(metaEl);
+      }
+
       const qText = document.createElement("div");
       qText.className = "question-text";
       qText.innerHTML = Utils.sanitize(q.question);
@@ -2940,6 +3037,8 @@ const UI = {
         card.appendChild(this.buildTrueFalseInput(q));
       } else if (q.type === "short_answer") {
         card.appendChild(this.buildShortAnswerInput(q));
+      } else if (q.type === "word_form_passage") {
+        card.appendChild(this.buildWordFormPassageInput(q));
       } else if (q.type === "essay") {
         card.appendChild(this.buildEssayInput(q));
       }
@@ -3101,6 +3200,64 @@ const UI = {
     }
 
     wrap.appendChild(row);
+    return wrap;
+  },
+
+  buildWordFormPassageInput(q) {
+    if (
+      !this.state.answers[q.no] ||
+      typeof this.state.answers[q.no] !== "object"
+    ) {
+      this.state.answers[q.no] = {};
+    }
+
+    const wrap = document.createElement("div");
+    wrap.className = "word-form-sub-items";
+
+    (q.sub_items || []).forEach((sub, sIdx) => {
+      const subKey = String(
+        sub.no !== undefined ? sub.no : sub.key !== undefined ? sub.key : sIdx + 1,
+      );
+
+      const row = document.createElement("div");
+      row.className = "word-form-row";
+
+      const label = document.createElement("label");
+      label.className = "word-form-label";
+      const inputId = `wf-input-${q.no}-${subKey}`;
+      label.setAttribute("for", inputId);
+      label.textContent = sub.base_word
+        ? `(${subKey}) ${sub.base_word}`
+        : `(${subKey})`;
+
+      const input = document.createElement("input");
+      input.type = "text";
+      input.id = inputId;
+      input.className = "short-answer-input word-form-input";
+      input.maxLength = 80;
+      input.autocomplete = "off";
+      input.autocapitalize = "off";
+      input.spellcheck = false;
+      input.inputMode = "text";
+      input.placeholder = "Nhập 1 từ tiếng Anh...";
+      input.value =
+        typeof this.state.answers[q.no][subKey] === "string"
+          ? this.state.answers[q.no][subKey]
+          : "";
+      input.setAttribute("aria-label", `Ô trống (${subKey}) câu ${q.no}`);
+
+      input.addEventListener("input", () => {
+        this.state.answers[q.no][subKey] = input.value;
+        this.setCurrentQuestion(q.no);
+        this.updateNavItemState(q.no);
+        this.debouncedSaveDraft();
+      });
+
+      row.appendChild(label);
+      row.appendChild(input);
+      wrap.appendChild(row);
+    });
+
     return wrap;
   },
 
@@ -3329,6 +3486,13 @@ const UI = {
         ans &&
         typeof ans === "object" &&
         Object.values(ans).some((v) => typeof v === "boolean")
+      );
+    }
+    if (q.type === "word_form_passage") {
+      return (
+        ans &&
+        typeof ans === "object" &&
+        Object.values(ans).some((v) => typeof v === "string" && v.trim().length > 0)
       );
     }
     if (q.type === "essay") {
@@ -3829,7 +3993,7 @@ const UI = {
           status.className = "review-status review-wrong";
           status.textContent = "❌ Chưa đúng (0 đ)";
         }
-      } else if (q.type === "true_false") {
+      } else if (q.type === "true_false" || q.type === "word_form_passage") {
         const fullCorrect = item.earned >= q.points - 1e-6;
         if (fullCorrect) {
           status.className = "review-status review-correct";
@@ -3879,6 +4043,18 @@ const UI = {
           row.innerHTML = `<div><strong>${Utils.sanitize(sub.key)})</strong> ${Utils.sanitize(sub.text)}</div>
             <div style="margin-top:6px;">
               <strong>${isCorrect ? "✅ Đúng" : "❌ Sai"}</strong> — Bạn chọn: <strong>${chosenLabel}</strong> | Đáp án: <strong>${correctLabel}</strong>
+            </div>
+            ${sub.explanation ? `<div style="margin-top:4px;font-size:0.92rem;"><em>Giải thích:</em> ${Utils.sanitize(sub.explanation)}</div>` : ""}`;
+          card.appendChild(row);
+        });
+      } else if (q.type === "word_form_passage") {
+        item.subResults.forEach(({ sub, subKey, rawInput, isCorrect, subEarned }) => {
+          const row = document.createElement("div");
+          row.className = `tf-review-item ${isCorrect ? "is-correct" : "is-wrong"}`;
+          const baseLabel = sub.base_word ? ` (${Utils.sanitize(sub.base_word)})` : "";
+          row.innerHTML = `<div><strong>Ô (${Utils.sanitize(subKey)})${baseLabel}:</strong> <strong>${isCorrect ? `✅ Đúng (+${Utils.formatPoints(subEarned)} đ)` : "❌ Sai (0 đ)"}</strong></div>
+            <div style="margin-top:6px;">
+              Bạn điền: <strong>${rawInput ? Utils.sanitize(rawInput) : "<em>Chưa nhập</em>"}</strong> | Đáp án: <strong>${Utils.sanitize(String(sub.answer || ""))}</strong>
             </div>
             ${sub.explanation ? `<div style="margin-top:4px;font-size:0.92rem;"><em>Giải thích:</em> ${Utils.sanitize(sub.explanation)}</div>` : ""}`;
           card.appendChild(row);

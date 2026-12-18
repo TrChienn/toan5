@@ -491,131 +491,97 @@
       "no": 31,
       "id": 31,
       "section": "PART II. WORD FORMS",
-      "type": "short_answer",
-      "inputmode": "text",
-      "placeholder": "Nhập 1 từ tiếng Anh...",
-      "points": 0.4,
-      "question": "Exercise 1 – (1): Protecting the environment is (1) ________ (ESSENCE) for the future of our planet.",
-      "answer": "essential",
-      "rubric": "Đúng từ 'essential' (không phân biệt hoa/thường, bỏ khoảng trắng thừa): 0.4 điểm; sai chính tả hoặc sai dạng từ: 0 điểm.",
-      "explanation": "ESSENCE → essential (adj): thiết yếu; đứng sau “is”."
+      "type": "word_form_passage",
+      "title": "Exercise 1",
+      "instruction": "Write the correct form of each word in brackets to complete the passage.",
+      "points": 2,
+      "question": "Protecting the environment is (1) ________ (ESSENCE) for the future of our planet. In many big cities, the (2) ________ (POLLUTE) from cars and factories makes the air dirty and unhealthy. Many young people feel (3) ________ (ENTHUSIASM) about joining green clubs at school. They believe that everyone can protect nature, even when they act (4) ________ (INDIVIDUAL), for example by using less plastic and saving energy. These small actions can make our lives more (5) ________ (MEAN) and our Earth cleaner.",
+      "sub_items": [
+        {
+          "no": 1,
+          "base_word": "ESSENCE",
+          "points": 0.4,
+          "answer": "essential",
+          "explanation": "ESSENCE → essential (adj): thiết yếu; đứng sau “is”."
+        },
+        {
+          "no": 2,
+          "base_word": "POLLUTE",
+          "points": 0.4,
+          "answer": "pollution",
+          "explanation": "POLLUTE → pollution (n): sự ô nhiễm; đứng sau “the”."
+        },
+        {
+          "no": 3,
+          "base_word": "ENTHUSIASM",
+          "points": 0.4,
+          "answer": "enthusiastic",
+          "explanation": "ENTHUSIASM → enthusiastic (adj): nhiệt tình; đứng sau “feel”, đi với “about”."
+        },
+        {
+          "no": 4,
+          "base_word": "INDIVIDUAL",
+          "points": 0.4,
+          "answer": "individually",
+          "explanation": "INDIVIDUAL → individually (adv): một cách riêng lẻ; bổ nghĩa cho động từ “act”."
+        },
+        {
+          "no": 5,
+          "base_word": "MEAN",
+          "points": 0.4,
+          "answer": "meaningful",
+          "explanation": "MEAN → meaningful (adj): có ý nghĩa; đứng sau “more”."
+        }
+      ],
+      "rubric": "Mỗi ô trống đúng từ chuẩn (bỏ khoảng trắng thừa, không phân biệt hoa/thường): 0.4 điểm; sai chính tả hoặc sai dạng từ: 0 điểm. Tổng tối đa 2.0 điểm."
     },
     {
       "no": 32,
       "id": 32,
       "section": "PART II. WORD FORMS",
-      "type": "short_answer",
-      "inputmode": "text",
-      "placeholder": "Nhập 1 từ tiếng Anh...",
-      "points": 0.4,
-      "question": "Exercise 1 – (2): In many big cities, the (2) ________ (POLLUTE) from cars and factories makes the air dirty and unhealthy.",
-      "answer": "pollution",
-      "rubric": "Đúng từ 'pollution' (không phân biệt hoa/thường, bỏ khoảng trắng thừa): 0.4 điểm; sai chính tả hoặc sai dạng từ: 0 điểm.",
-      "explanation": "POLLUTE → pollution (n): sự ô nhiễm; đứng sau “the”."
-    },
-    {
-      "no": 33,
-      "id": 33,
-      "section": "PART II. WORD FORMS",
-      "type": "short_answer",
-      "inputmode": "text",
-      "placeholder": "Nhập 1 từ tiếng Anh...",
-      "points": 0.4,
-      "question": "Exercise 1 – (3): Many young people feel (3) ________ (ENTHUSIASM) about joining green clubs at school.",
-      "answer": "enthusiastic",
-      "rubric": "Đúng từ 'enthusiastic' (không phân biệt hoa/thường, bỏ khoảng trắng thừa): 0.4 điểm; sai chính tả hoặc sai dạng từ: 0 điểm.",
-      "explanation": "ENTHUSIASM → enthusiastic (adj): nhiệt tình; đứng sau “feel”, đi với “about”."
-    },
-    {
-      "no": 34,
-      "id": 34,
-      "section": "PART II. WORD FORMS",
-      "type": "short_answer",
-      "inputmode": "text",
-      "placeholder": "Nhập 1 từ tiếng Anh...",
-      "points": 0.4,
-      "question": "Exercise 1 – (4): They believe that everyone can protect nature, even when they act (4) ________ (INDIVIDUAL), for example by using less plastic and saving energy.",
-      "answer": "individually",
-      "rubric": "Đúng từ 'individually' (không phân biệt hoa/thường, bỏ khoảng trắng thừa): 0.4 điểm; sai chính tả hoặc sai dạng từ: 0 điểm.",
-      "explanation": "INDIVIDUAL → individually (adv): một cách riêng lẻ; bổ nghĩa cho động từ “act”."
-    },
-    {
-      "no": 35,
-      "id": 35,
-      "section": "PART II. WORD FORMS",
-      "type": "short_answer",
-      "inputmode": "text",
-      "placeholder": "Nhập 1 từ tiếng Anh...",
-      "points": 0.4,
-      "question": "Exercise 1 – (5): These small actions can make our lives more (5) ________ (MEAN) and our Earth cleaner.",
-      "answer": "meaningful",
-      "rubric": "Đúng từ 'meaningful' (không phân biệt hoa/thường, bỏ khoảng trắng thừa): 0.4 điểm; sai chính tả hoặc sai dạng từ: 0 điểm.",
-      "explanation": "MEAN → meaningful (adj): có ý nghĩa; đứng sau “more”."
-    },
-    {
-      "no": 36,
-      "id": 36,
-      "section": "PART II. WORD FORMS",
-      "type": "short_answer",
-      "inputmode": "text",
-      "placeholder": "Nhập 1 từ tiếng Anh...",
-      "points": 0.4,
-      "question": "Exercise 2 – (6): Hanoi is famous for its long history and rich (6) ________ (CULTURE) traditions.",
-      "answer": "cultural",
-      "rubric": "Đúng từ 'cultural' (không phân biệt hoa/thường, bỏ khoảng trắng thừa): 0.4 điểm; sai chính tả hoặc sai dạng từ: 0 điểm.",
-      "explanation": "CULTURE → cultural (adj): thuộc văn hóa; đứng trước danh từ “traditions”."
-    },
-    {
-      "no": 37,
-      "id": 37,
-      "section": "PART II. WORD FORMS",
-      "type": "short_answer",
-      "inputmode": "text",
-      "placeholder": "Nhập 1 từ tiếng Anh...",
-      "points": 0.4,
-      "question": "Exercise 2 – (7): Every year, thousands of (7) ________ (TOUR) visit the Old Quarter to enjoy street food and traditional music.",
-      "answer": "tourists",
-      "rubric": "Đúng từ 'tourists' (không phân biệt hoa/thường, bỏ khoảng trắng thừa): 0.4 điểm; sai chính tả hoặc sai dạng từ/số ít: 0 điểm.",
-      "explanation": "TOUR → tourists (n, số nhiều): khách du lịch; đứng sau “thousands of”."
-    },
-    {
-      "no": 38,
-      "id": 38,
-      "section": "PART II. WORD FORMS",
-      "type": "short_answer",
-      "inputmode": "text",
-      "placeholder": "Nhập 1 từ tiếng Anh...",
-      "points": 0.4,
-      "question": "Exercise 2 – (8): Local (8) ________ (MUSIC) often play folk songs on traditional instruments, and many young Vietnamese find (9) ________ (INSPIRE) in these beautiful sounds.",
-      "answer": "musicians",
-      "rubric": "Đúng từ 'musicians' (không phân biệt hoa/thường, bỏ khoảng trắng thừa): 0.4 điểm; sai chính tả hoặc sai dạng từ/số ít: 0 điểm.",
-      "explanation": "MUSIC → musicians (n, số nhiều): nhạc công; làm chủ ngữ của động từ “play”."
-    },
-    {
-      "no": 39,
-      "id": 39,
-      "section": "PART II. WORD FORMS",
-      "type": "short_answer",
-      "inputmode": "text",
-      "placeholder": "Nhập 1 từ tiếng Anh...",
-      "points": 0.4,
-      "question": "Exercise 2 – (9): Local (8) ________ (MUSIC) often play folk songs on traditional instruments, and many young Vietnamese find (9) ________ (INSPIRE) in these beautiful sounds.",
-      "answer": "inspiration",
-      "rubric": "Đúng từ 'inspiration' (không phân biệt hoa/thường, bỏ khoảng trắng thừa): 0.4 điểm; sai chính tả hoặc sai dạng từ: 0 điểm.",
-      "explanation": "INSPIRE → inspiration (n): nguồn cảm hứng; làm tân ngữ của “find”."
-    },
-    {
-      "no": 40,
-      "id": 40,
-      "section": "PART II. WORD FORMS",
-      "type": "short_answer",
-      "inputmode": "text",
-      "placeholder": "Nhập 1 từ tiếng Anh...",
-      "points": 0.4,
-      "question": "Exercise 2 – (10): Keeping these traditions helps us stay proud of what makes our country (10) ________ (DIFFER) from others.",
-      "answer": "different",
-      "rubric": "Đúng từ 'different' (không phân biệt hoa/thường, bỏ khoảng trắng thừa): 0.4 điểm; sai chính tả hoặc sai dạng từ: 0 điểm.",
-      "explanation": "DIFFER → different (adj): khác biệt; cấu trúc “different from”."
+      "type": "word_form_passage",
+      "title": "Exercise 2",
+      "instruction": "Write the correct form of each word in brackets to complete the passage.",
+      "points": 2,
+      "question": "Hanoi is famous for its long history and rich (6) ________ (CULTURE) traditions. Every year, thousands of (7) ________ (TOUR) visit the Old Quarter to enjoy street food and traditional music. Local (8) ________ (MUSIC) often play folk songs on traditional instruments, and many young Vietnamese find (9) ________ (INSPIRE) in these beautiful sounds. Keeping these traditions helps us stay proud of what makes our country (10) ________ (DIFFER) from others.",
+      "sub_items": [
+        {
+          "no": 6,
+          "base_word": "CULTURE",
+          "points": 0.4,
+          "answer": "cultural",
+          "explanation": "CULTURE → cultural (adj): thuộc văn hóa; đứng trước danh từ “traditions”."
+        },
+        {
+          "no": 7,
+          "base_word": "TOUR",
+          "points": 0.4,
+          "answer": "tourists",
+          "explanation": "TOUR → tourists (n, số nhiều): khách du lịch; đứng sau “thousands of”."
+        },
+        {
+          "no": 8,
+          "base_word": "MUSIC",
+          "points": 0.4,
+          "answer": "musicians",
+          "explanation": "MUSIC → musicians (n, số nhiều): nhạc công; làm chủ ngữ của động từ “play”."
+        },
+        {
+          "no": 9,
+          "base_word": "INSPIRE",
+          "points": 0.4,
+          "answer": "inspiration",
+          "explanation": "INSPIRE → inspiration (n): nguồn cảm hứng; làm tân ngữ của “find”."
+        },
+        {
+          "no": 10,
+          "base_word": "DIFFER",
+          "points": 0.4,
+          "answer": "different",
+          "explanation": "DIFFER → different (adj): khác biệt; cấu trúc “different from”."
+        }
+      ],
+      "rubric": "Mỗi ô trống đúng từ chuẩn (bỏ khoảng trắng thừa, không phân biệt hoa/thường): 0.4 điểm; sai chính tả hoặc sai dạng từ/số ít: 0 điểm. Tổng tối đa 2.0 điểm."
     }
   ]
 }
