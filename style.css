@@ -1977,13 +1977,12 @@ body {
 }
 
 .brand-mascot {
-  width: 46px;
-  height: 46px;
+  width: 42px;
+  height: 42px;
   flex-shrink: 0;
-  padding: 3px;
-  border-radius: 50%;
-  background: #ffffff;
-  box-shadow: 0 3px 0 rgba(15, 23, 42, 0.2);
+  display: block;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.22);
 }
 
 .header-grade-badge {
@@ -3546,12 +3545,12 @@ body:not([data-screen="screen-home"]) .header-home-actions {
 }
 
 /* =====================================================================
-   MÀN HÌNH LÀM BÀI (#screen-exam): TOPBAR CỐ ĐỊNH + 2 CỘT + DARK THEME
+   MÀN HÌNH LÀM BÀI (#screen-exam): TOPBAR CỐ ĐỊNH + 2 CỘT + LIGHT THEME
    ===================================================================== */
 body[data-screen="screen-exam"] {
-  background-color: #0b1120;
+  background-color: #f1f5f9;
   background-image: none;
-  color: #f1f5f9;
+  color: #0f172a;
 }
 
 body[data-screen="screen-exam"] .site-header {
@@ -3574,7 +3573,7 @@ body[data-screen="screen-exam"] .main-content {
     "Helvetica Neue",
     Arial,
     sans-serif;
-  color: #f1f5f9;
+  color: #0f172a;
 }
 
 #screen-exam button,
@@ -3604,10 +3603,10 @@ body[data-screen="screen-exam"] .main-content {
   margin: 0;
   border-radius: 0;
   border: none;
-  border-bottom: 1px solid rgba(139, 92, 246, 0.38);
-  background: rgba(15, 23, 42, 0.94);
+  border-bottom: 1px solid #e2e8f0;
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(12px);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
 }
 
 #screen-exam .exam-topbar-inner {
@@ -3645,7 +3644,7 @@ body[data-screen="screen-exam"] .main-content {
 #screen-exam .exam-brand-name {
   font-size: 1.05rem;
   font-weight: 800;
-  color: #f8fafc;
+  color: #0f172a;
   letter-spacing: 0.03em;
   flex-shrink: 0;
 }
@@ -3653,14 +3652,14 @@ body[data-screen="screen-exam"] .main-content {
 #screen-exam .exam-brand-divider {
   width: 1px;
   height: 18px;
-  background: rgba(148, 163, 184, 0.35);
+  background: #cbd5e1;
   flex-shrink: 0;
 }
 
 #screen-exam .exam-brand-slogan {
   font-size: 14.5px;
   font-weight: 500;
-  color: #cbd5e1;
+  color: #475569;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -3679,26 +3678,26 @@ body[data-screen="screen-exam"] .main-content {
   min-height: 38px;
   padding: 6px 16px;
   border-radius: 999px;
-  border: 1.5px solid #a78bfa;
-  background: rgba(109, 40, 217, 0.24);
-  color: #f5f3ff;
+  border: 1.5px solid #c4b5fd;
+  background: #f5f3ff;
+  color: #5b21b6;
   font-weight: 800;
   font-size: 1.05rem;
-  box-shadow: 0 0 14px rgba(139, 92, 246, 0.25);
+  box-shadow: 0 2px 8px rgba(109, 40, 217, 0.1);
 }
 
 #screen-exam .timer-box.is-paused {
-  background: rgba(217, 119, 6, 0.22);
-  color: #fde68a;
+  background: #fef3c7;
+  color: #b45309;
   border-color: #f59e0b;
   box-shadow: none;
 }
 
 #screen-exam .timer-box.warning {
-  background: rgba(185, 28, 28, 0.28);
-  color: #fecaca;
+  background: #fee2e2;
+  color: #b91c1c;
   border-color: #f87171;
-  box-shadow: 0 0 14px rgba(239, 68, 68, 0.3);
+  box-shadow: 0 2px 10px rgba(239, 68, 68, 0.15);
 }
 
 #screen-exam .exam-topbar-right {
@@ -3710,9 +3709,9 @@ body[data-screen="screen-exam"] .main-content {
 }
 
 #screen-exam #btn-toggle-timer {
-  background: rgba(30, 41, 59, 0.9);
-  border: 1px solid rgba(148, 163, 184, 0.35);
-  color: #e2e8f0;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #334155;
   min-height: 36px;
   padding: 6px 12px;
   border-radius: 10px;
@@ -3724,16 +3723,16 @@ body[data-screen="screen-exam"] .main-content {
 }
 
 #screen-exam #btn-toggle-timer:hover {
-  background: rgba(51, 65, 85, 0.95);
-  border-color: #a78bfa;
-  color: #ffffff;
+  background: #f8fafc;
+  border-color: #8b5cf6;
+  color: #5b21b6;
 }
 
 #screen-exam .exam-bar-student {
   margin: 0;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #cbd5e1;
+  color: #475569;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -3756,11 +3755,12 @@ body[data-screen="screen-exam"] .main-content {
 }
 
 #screen-exam .exam-header-card {
-  background: #161e31;
-  border: 1px solid rgba(139, 92, 246, 0.25);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 16px;
   padding: 16px 20px;
   margin-bottom: 16px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
 }
 
 #screen-exam .exam-bar-title {
@@ -3768,19 +3768,19 @@ body[data-screen="screen-exam"] .main-content {
   font-size: 1.32rem;
   font-weight: 800;
   line-height: 1.35;
-  color: #f8fafc;
+  color: #0f172a;
 }
 
 #screen-exam .alert-info {
-  background: rgba(30, 58, 138, 0.32);
-  border-color: rgba(96, 165, 250, 0.4);
-  color: #dbeafe;
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1e40af;
 }
 
 #screen-exam .alert-practice {
-  background: rgba(88, 28, 135, 0.32);
-  border-color: rgba(167, 139, 250, 0.4);
-  color: #ede9fe;
+  background: #f5f3ff;
+  border-color: #ddd6fe;
+  color: #5b21b6;
 }
 
 /* --- Cột phải (Sidebar 268px) --- */
@@ -3792,17 +3792,17 @@ body[data-screen="screen-exam"] .main-content {
 }
 
 #screen-exam .exam-sidebar-card {
-  background: #161e31;
-  border: 1px solid rgba(139, 92, 246, 0.28);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 16px;
   padding: 14px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
 }
 
 #screen-exam .exam-progress-box {
   margin-bottom: 12px;
   padding-bottom: 12px;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  border-bottom: 1px solid #e2e8f0;
 }
 
 #screen-exam .exam-progress-header {
@@ -3815,7 +3815,7 @@ body[data-screen="screen-exam"] .main-content {
 #screen-exam .exam-progress-title {
   font-size: 0.88rem;
   font-weight: 700;
-  color: #f8fafc;
+  color: #0f172a;
 }
 
 #screen-exam .exam-progress-stats {
@@ -3824,26 +3824,26 @@ body[data-screen="screen-exam"] .main-content {
   justify-content: space-between;
   gap: 8px;
   font-size: 0.82rem;
-  color: #cbd5e1;
+  color: #475569;
   margin-bottom: 8px;
 }
 
 #screen-exam .exam-progress-value {
-  color: #f8fafc;
+  color: #0f172a;
   font-weight: 800;
 }
 
 #screen-exam .exam-progress-stat-flagged .exam-progress-value {
-  color: #fbbf24;
+  color: #d97706;
 }
 
 #screen-exam .exam-progress-track {
   width: 100%;
   height: 7px;
   border-radius: 999px;
-  background: #0f172a;
+  background: #e2e8f0;
   overflow: hidden;
-  border: 1px solid rgba(148, 163, 184, 0.18);
+  border: 1px solid #cbd5e1;
 }
 
 #screen-exam .exam-progress-fill {
@@ -3876,9 +3876,9 @@ body[data-screen="screen-exam"] .main-content {
   padding: 0;
   margin-bottom: 0;
   border-radius: 10px;
-  border: 1.5px solid #334155;
-  background: #0f172a;
-  color: #e2e8f0;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
   font-size: 0.88rem;
   font-weight: 700;
   box-shadow: none;
@@ -3888,35 +3888,36 @@ body[data-screen="screen-exam"] .main-content {
 }
 
 #screen-exam .nav-item:hover {
-  border-color: #a78bfa;
-  color: #ffffff;
+  border-color: #8b5cf6;
+  background: #f5f3ff;
+  color: #5b21b6;
 }
 
 #screen-exam .nav-item.answered {
-  background: rgba(21, 128, 61, 0.28);
+  background: #dcfce7;
   border-color: #22c55e;
-  color: #bbf7d0;
+  color: #166534;
   box-shadow: none;
 }
 
 #screen-exam .nav-item.flagged {
-  background: rgba(217, 119, 6, 0.22);
+  background: #fef3c7;
   border-color: #f59e0b;
-  color: #fde68a;
+  color: #b45309;
   box-shadow: none;
 }
 
 #screen-exam .nav-item.answered.flagged {
-  background: rgba(21, 128, 61, 0.28);
+  background: #dcfce7;
   border-color: #f59e0b;
-  color: #fde68a;
+  color: #b45309;
 }
 
 #screen-exam .nav-item.current {
-  border-color: #a78bfa;
-  box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.4);
-  background: rgba(109, 40, 217, 0.35);
-  color: #ffffff;
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.25);
+  background: #ede9fe;
+  color: #5b21b6;
 }
 
 #screen-exam .exam-sidebar-actions {
@@ -3925,7 +3926,7 @@ body[data-screen="screen-exam"] .main-content {
   gap: 8px;
   margin-top: 14px;
   padding-top: 12px;
-  border-top: 1px solid rgba(148, 163, 184, 0.16);
+  border-top: 1px solid #e2e8f0;
 }
 
 #screen-exam .exam-submit-btn {
@@ -3936,7 +3937,7 @@ body[data-screen="screen-exam"] .main-content {
   color: #ffffff;
   font-weight: 800;
   border-radius: 12px;
-  box-shadow: 0 4px 14px rgba(22, 163, 74, 0.32);
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.22);
 }
 
 #screen-exam .exam-submit-btn:hover {
@@ -3946,158 +3947,158 @@ body[data-screen="screen-exam"] .main-content {
 #screen-exam .exam-cancel-btn {
   width: 100%;
   min-height: 38px;
-  background: transparent;
-  border: 1px solid rgba(248, 113, 113, 0.4);
-  color: #fca5a5;
+  background: #ffffff;
+  border: 1px solid #fca5a5;
+  color: #dc2626;
   font-weight: 700;
   border-radius: 10px;
   box-shadow: none;
 }
 
 #screen-exam .exam-cancel-btn:hover {
-  background: rgba(239, 68, 68, 0.14);
-  border-color: #f87171;
-  color: #fecaca;
+  background: #fef2f2;
+  border-color: #ef4444;
+  color: #b91c1c;
 }
 
-/* --- Thẻ câu hỏi & các dạng câu hỏi trong nền tối --- */
+/* --- Thẻ câu hỏi & các dạng câu hỏi trong nền sáng --- */
 #screen-exam .exam-section-header {
-  background: rgba(109, 40, 217, 0.16);
-  border-color: rgba(139, 92, 246, 0.35);
-  color: #e9d5ff;
+  background: #f5f3ff;
+  border-color: #ddd6fe;
+  color: #5b21b6;
 }
 
 #screen-exam .question-card {
-  background: #161e31;
-  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 16px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
-  color: #f1f5f9;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  color: #0f172a;
 }
 
 #screen-exam .question-badge {
-  background: rgba(109, 40, 217, 0.35);
-  border: 1px solid rgba(167, 139, 250, 0.45);
-  color: #f5f3ff;
+  background: #ede9fe;
+  border: 1px solid #c4b5fd;
+  color: #5b21b6;
   box-shadow: none;
 }
 
 #screen-exam .question-type-tag {
-  background: #0f172a;
-  border: 1px solid #334155;
-  color: #cbd5e1;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #475569;
 }
 
 #screen-exam .flag-btn {
-  background: #0f172a;
-  border: 1.5px solid #334155;
-  color: #cbd5e1;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  color: #475569;
   box-shadow: none;
 }
 
 #screen-exam .flag-btn.flagged {
-  background: rgba(217, 119, 6, 0.22);
+  background: #fef3c7;
   border-color: #f59e0b;
-  color: #fde68a;
+  color: #b45309;
   box-shadow: none;
 }
 
 #screen-exam .question-text {
-  color: #f1f5f9;
+  color: #0f172a;
 }
 
 #screen-exam .mcq-option {
-  background: #0f172a;
-  border: 1.5px solid #334155;
-  color: #e2e8f0;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  color: #1e293b;
   box-shadow: none;
 }
 
 #screen-exam .mcq-option:hover {
   border-color: #8b5cf6;
-  background: rgba(30, 41, 59, 0.9);
+  background: #f5f3ff;
 }
 
 #screen-exam .mcq-option:has(input:checked) {
-  background: rgba(109, 40, 217, 0.22);
-  border-color: #a78bfa;
-  color: #ffffff;
+  background: #ede9fe;
+  border-color: #7c3aed;
+  color: #0f172a;
   box-shadow: none;
 }
 
 #screen-exam .mcq-key {
-  background: #1e293b;
-  border-color: #475569;
-  color: #cbd5e1;
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #475569;
 }
 
 #screen-exam .mcq-option:has(input:checked) .mcq-key {
   background: #7c3aed;
-  border-color: #a78bfa;
+  border-color: #7c3aed;
   color: #ffffff;
 }
 
 #screen-exam .tf-row {
-  background: #0f172a;
-  border: 1.5px solid #334155;
-  color: #e2e8f0;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  color: #1e293b;
 }
 
 #screen-exam .tf-btn {
-  background: #1e293b;
-  border: 1.5px solid #475569;
-  color: #e2e8f0;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  color: #334155;
   box-shadow: none;
 }
 
 #screen-exam .tf-btn.selected-true {
-  background: rgba(21, 128, 61, 0.28);
+  background: #dcfce7;
   border-color: #22c55e;
-  color: #bbf7d0;
+  color: #166534;
   box-shadow: none;
 }
 
 #screen-exam .tf-btn.selected-false {
-  background: rgba(185, 28, 28, 0.28);
-  border-color: #f87171;
-  color: #fecaca;
+  background: #fee2e2;
+  border-color: #ef4444;
+  color: #b91c1c;
   box-shadow: none;
 }
 
 #screen-exam .word-form-passage-meta {
-  color: #cbd5e1;
+  color: #475569;
 }
 
 #screen-exam .word-form-passage-meta strong {
-  color: #c4b5fd;
+  color: #6d28d9;
 }
 
 #screen-exam .word-form-row {
-  background: #0f172a;
-  border: 1px solid #334155;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
 }
 
 #screen-exam .word-form-label {
-  color: #e2e8f0;
+  color: #1e293b;
 }
 
 #screen-exam .short-answer-input,
 #screen-exam .essay-textarea,
 #screen-exam .essay-textarea-code {
-  background: #0f172a;
-  border: 1.5px solid #334155;
-  color: #f8fafc;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  color: #0f172a;
 }
 
 #screen-exam .short-answer-input:focus,
 #screen-exam .essay-textarea:focus {
-  border-color: #a78bfa;
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25);
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.16);
 }
 
 #screen-exam .short-answer-unit,
 #screen-exam .essay-hint {
-  color: #94a3b8;
+  color: #64748b;
 }
 
 /* --- Responsive đồng bộ 3 thiết bị --- */
