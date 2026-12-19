@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 180" width="280" height="180" role="img" aria-label="Tam giác ABC với đường cao AH ứng với cạnh đáy BC và đường BK">
+  <rect width="280" height="180" fill="#ffffff" rx="8"/>
+  <line x1="40" y1="140" x2="90" y2="140" stroke="#000" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <line x1="90" y1="140" x2="240" y2="140" stroke="#000" stroke-width="2"/>
+  <line x1="40" y1="30" x2="90" y2="140" stroke="#000" stroke-width="2"/>
+  <line x1="40" y1="30" x2="240" y2="140" stroke="#000" stroke-width="2"/>
+  <line x1="40" y1="30" x2="40" y2="140" stroke="#000" stroke-width="1.5"/>
+  <rect x="40" y="128" width="12" height="12" fill="none" stroke="#000" stroke-width="1"/>
+  <line x1="90" y1="140" x2="136.6" y2="83.1" stroke="#000" stroke-width="1.5"/>
+  <polyline points="128.5,78.6 123,88.6 132.5,93.8" fill="none" stroke="#000" stroke-width="1"/>
+  <text x="32" y="24" font-family="Arial, sans-serif" font-size="14" fill="#000">A</text>
+  <text x="86" y="160" font-family="Arial, sans-serif" font-size="14" fill="#000">B</text>
+  <text x="246" y="145" font-family="Arial, sans-serif" font-size="14" fill="#000">C</text>
+  <text x="32" y="160" font-family="Arial, sans-serif" font-size="14" fill="#000">H</text>
+  <text x="139" y="78" font-family="Arial, sans-serif" font-size="14" fill="#000">K</text>
+</svg>

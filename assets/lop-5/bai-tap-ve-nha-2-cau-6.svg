@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 170" width="260" height="170" role="img" aria-label="Vườn hoa dạng nửa hình tròn có đường kính 38 m">
+  <rect width="260" height="170" fill="#ffffff" rx="8"/>
+  <path d="M 30 115 A 100 100 0 0 1 230 115 Z" fill="none" stroke="#000" stroke-width="2"/>
+  <line x1="30" y1="138" x2="230" y2="138" stroke="#000" stroke-width="1.5"/>
+  <polygon points="30,138 38,134 38,142" fill="#000"/>
+  <polygon points="230,138 222,134 222,142" fill="#000"/>
+  <text x="115" y="158" font-family="Arial, sans-serif" font-size="14" fill="#000">38 m</text>
+</svg>

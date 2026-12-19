@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 240" width="280" height="240" role="img" aria-label="Mảnh đất hình thang vuông đáy nhỏ 9 m, đáy lớn 12 m, chiều cao 14 m, chia thành khu nhà ở và khu sân vườn hình tam giác">
+  <rect width="280" height="240" fill="#ffffff" rx="8"/>
+  <polygon points="60,40 190,40 235,190 60,190" fill="none" stroke="#000" stroke-width="2"/>
+  <line x1="190" y1="40" x2="190" y2="190" stroke="#000" stroke-width="1.5"/>
+  <rect x="180" y="180" width="10" height="10" fill="none" stroke="#000" stroke-width="1"/>
+  <line x1="60" y1="25" x2="190" y2="25" stroke="#000" stroke-width="1.2"/>
+  <polygon points="60,25 67,22 67,28" fill="#000"/>
+  <polygon points="190,25 183,22 183,28" fill="#000"/>
+  <text x="115" y="19" font-family="Arial, sans-serif" font-size="13" fill="#000">9 m</text>
+  <line x1="40" y1="40" x2="40" y2="190" stroke="#000" stroke-width="1.2"/>
+  <polygon points="40,40 37,47 43,47" fill="#000"/>
+  <polygon points="40,190 37,183 43,183" fill="#000"/>
+  <text x="28" y="125" font-family="Arial, sans-serif" font-size="13" fill="#000" transform="rotate(-90 28,125)">14 m</text>
+  <line x1="60" y1="208" x2="235" y2="208" stroke="#000" stroke-width="1.2"/>
+  <polygon points="60,208 67,205 67,211" fill="#000"/>
+  <polygon points="235,208 228,205 228,211" fill="#000"/>
+  <text x="135" y="226" font-family="Arial, sans-serif" font-size="13" fill="#000">12 m</text>
+  <text x="98" y="120" font-family="Arial, sans-serif" font-size="13" fill="#000">Khu nhà ở</text>
+  <text x="212" y="165" font-family="Arial, sans-serif" font-size="12" fill="#000" transform="rotate(-90 212,165)">Khu sân vườn</text>
+</svg>

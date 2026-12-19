@@ -8,6 +8,15 @@
       "term": "Học kỳ 1",
       "topic": "Đề ôn tập cuối học kỳ I",
       "file": "data/lop-5/bai-tap-ve-nha-so-1.json"
+    },
+    {
+      "id": "lop5-btvn-2",
+      "title": "Bài tập về nhà 2",
+      "date": "2026-12-19",
+      "duration": 40,
+      "term": "Học kỳ 1",
+      "topic": "Đề ôn tập cuối học kỳ I",
+      "file": "data/lop-5/bai-tap-ve-nha-2.json"
     }
   ]
 }
