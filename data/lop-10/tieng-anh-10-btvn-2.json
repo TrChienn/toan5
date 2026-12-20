@@ -1,0 +1,751 @@
+{
+  "id": "ta10-btvn-2",
+  "grade": 10,
+  "subject": "Tiếng Anh 10",
+  "topic": "Tiếng Anh 10",
+  "title": "Bài tập về nhà 2 – Vocabulary & Structure Review Test (English 10)",
+  "duration": 25,
+  "total_points": 10,
+  "questions": [
+    {
+      "no": 1,
+      "id": 1,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "Farmers in this area use ________ methods that protect the soil, so they can grow food for many years.",
+      "options": {
+        "A": "harmful",
+        "B": "sustainable",
+        "C": "wasteful",
+        "D": "useless"
+      },
+      "answer": "B",
+      "explanation": "sustainable (adj) – bền vững."
+    },
+    {
+      "no": 2,
+      "id": 2,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "The room was filled ________ laughter and music when the party began.",
+      "options": {
+        "A": "of",
+        "B": "in",
+        "C": "at",
+        "D": "with"
+      },
+      "answer": "D",
+      "explanation": "be filled with – tràn ngập, chứa đầy."
+    },
+    {
+      "no": 3,
+      "id": 3,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "When our class had to clean the school yard, everybody ________ and finished the work in an hour.",
+      "options": {
+        "A": "pitched in",
+        "B": "gave up",
+        "C": "turned down",
+        "D": "fell for"
+      },
+      "answer": "A",
+      "explanation": "pitch in = work together – chung tay, góp sức."
+    },
+    {
+      "no": 4,
+      "id": 4,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "Some people like pop music, but ________ prefer rock.",
+      "options": {
+        "A": "other",
+        "B": "another",
+        "C": "others",
+        "D": "the other"
+      },
+      "answer": "C",
+      "explanation": "other + N (số nhiều) = others – những ... khác."
+    },
+    {
+      "no": 5,
+      "id": 5,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "The telephone is a great ________ because it helps people talk to each other over long distances.",
+      "options": {
+        "A": "invention",
+        "B": "emission",
+        "C": "harmony",
+        "D": "gathering"
+      },
+      "answer": "A",
+      "explanation": "invention – phát minh."
+    },
+    {
+      "no": 6,
+      "id": 6,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "My brother spends two hours every evening ________ video games.",
+      "options": {
+        "A": "play",
+        "B": "to play",
+        "C": "played",
+        "D": "playing"
+      },
+      "answer": "D",
+      "explanation": "spend time/money + V-ing – dành thời gian/tiền làm gì."
+    },
+    {
+      "no": 7,
+      "id": 7,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "Please check all the windows to ________ that nobody is left in the building.",
+      "options": {
+        "A": "alter",
+        "B": "ensure",
+        "C": "inherit",
+        "D": "preserve"
+      },
+      "answer": "B",
+      "explanation": "ensure – đảm bảo."
+    },
+    {
+      "no": 8,
+      "id": 8,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "No matter ________ busy he is, he always calls his mother every night.",
+      "options": {
+        "A": "what",
+        "B": "who",
+        "C": "how",
+        "D": "when"
+      },
+      "answer": "C",
+      "explanation": "no matter what / how – dù ... thế nào."
+    },
+    {
+      "no": 9,
+      "id": 9,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "We usually have a big ________ at Tet, and all our relatives come to my grandparents' house.",
+      "options": {
+        "A": "school trip",
+        "B": "football match",
+        "C": "English lesson",
+        "D": "family gathering"
+      },
+      "answer": "D",
+      "explanation": "family gathering – buổi họp mặt gia đình."
+    },
+    {
+      "no": 10,
+      "id": 10,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "The good news made my mother very ________.",
+      "options": {
+        "A": "happy",
+        "B": "angry",
+        "C": "sad",
+        "D": "afraid"
+      },
+      "answer": "A",
+      "explanation": "make sb/sth + adj – làm cho ai/cái gì như thế nào."
+    },
+    {
+      "no": 11,
+      "id": 11,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "Cars and factories send harmful ________ into the air, such as carbon dioxide.",
+      "options": {
+        "A": "inventions",
+        "B": "gatherings",
+        "C": "emissions",
+        "D": "lessons"
+      },
+      "answer": "C",
+      "explanation": "emission – sự phát thải."
+    },
+    {
+      "no": 12,
+      "id": 12,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "My teacher always encourages us ________ English with foreign visitors.",
+      "options": {
+        "A": "speaking",
+        "B": "to speak",
+        "C": "speak",
+        "D": "spoke"
+      },
+      "answer": "B",
+      "explanation": "encourage sb to V – khuyến khích ai làm gì."
+    },
+    {
+      "no": 13,
+      "id": 13,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "We should ________ water and electricity because they are not endless.",
+      "options": {
+        "A": "conserve",
+        "B": "waste",
+        "C": "alter",
+        "D": "inherit"
+      },
+      "answer": "A",
+      "explanation": "conserve = preserve (conserve) – bảo tồn, giữ gìn."
+    },
+    {
+      "no": 14,
+      "id": 14,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "The neighbours live together in ________ and never argue.",
+      "options": {
+        "A": "chaos",
+        "B": "impact",
+        "C": "emission",
+        "D": "harmony"
+      },
+      "answer": "D",
+      "explanation": "harmony – giai điệu / sự hòa hợp."
+    },
+    {
+      "no": 15,
+      "id": 15,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "I have only two sisters. One lives in Hanoi, and ________ sister lives in Hue.",
+      "options": {
+        "A": "another",
+        "B": "the other",
+        "C": "other",
+        "D": "others"
+      },
+      "answer": "B",
+      "explanation": "the other + N – cái còn lại (trong 2 cái)."
+    },
+    {
+      "no": 16,
+      "id": 16,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "The street was ________ after the storm: cars stopped everywhere and people shouted loudly.",
+      "options": {
+        "A": "peaceful",
+        "B": "quiet",
+        "C": "chaotic",
+        "D": "empty"
+      },
+      "answer": "C",
+      "explanation": "chaotic (adj) – hỗn loạn."
+    },
+    {
+      "no": 17,
+      "id": 17,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "Students shouldn't spend too much time ________ social media.",
+      "options": {
+        "A": "on",
+        "B": "at",
+        "C": "for",
+        "D": "to"
+      },
+      "answer": "A",
+      "explanation": "spend time/money on + N – dành thời gian/tiền vào cái gì."
+    },
+    {
+      "no": 18,
+      "id": 18,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "Many factories were built in the city, so ________ has grown quickly in recent years.",
+      "options": {
+        "A": "harmony",
+        "B": "gathering",
+        "C": "conservation",
+        "D": "industry"
+      },
+      "answer": "D",
+      "explanation": "industry (n) – công nghiệp."
+    },
+    {
+      "no": 19,
+      "id": 19,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "When my grandfather died, my father ________ his old house, and now our family owns it.",
+      "options": {
+        "A": "altered",
+        "B": "ensured",
+        "C": "inherited",
+        "D": "invented"
+      },
+      "answer": "C",
+      "explanation": "inherit – thừa kế, kế thừa."
+    },
+    {
+      "no": 20,
+      "id": 20,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "Each ________ in my class must bring a dictionary to the lesson.",
+      "options": {
+        "A": "students",
+        "B": "student",
+        "C": "classmates",
+        "D": "friends"
+      },
+      "answer": "B",
+      "explanation": "Each / Every + N (số ít) – mỗi / mọi."
+    },
+    {
+      "no": 21,
+      "id": 21,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "Tom likes to ________ at family dinners by saying silly things to start arguments.",
+      "options": {
+        "A": "pitch in",
+        "B": "get along",
+        "C": "look after",
+        "D": "stir things up"
+      },
+      "answer": "D",
+      "explanation": "stir things up – gây rắc rối, làm rối tung."
+    },
+    {
+      "no": 22,
+      "id": 22,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "The students were made ________ the classroom after the party.",
+      "options": {
+        "A": "to clean",
+        "B": "clean",
+        "C": "cleaning",
+        "D": "cleaned"
+      },
+      "answer": "A",
+      "explanation": "be made to V – bị bắt buộc làm gì."
+    },
+    {
+      "no": 23,
+      "id": 23,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "Solar power is a kind of ________ energy because the sun never runs out.",
+      "options": {
+        "A": "noisy",
+        "B": "renewable",
+        "C": "dirty",
+        "D": "heavy"
+      },
+      "answer": "B",
+      "explanation": "renewable energy – năng lượng tái tạo."
+    },
+    {
+      "no": 24,
+      "id": 24,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "________ it was raining heavily, we decided to stay at home.",
+      "options": {
+        "A": "Although",
+        "B": "But",
+        "C": "As",
+        "D": "So"
+      },
+      "answer": "C",
+      "explanation": "as / because / since – bởi vì (chỉ nguyên nhân)."
+    },
+    {
+      "no": 25,
+      "id": 25,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "Coal, oil and gas are called ________ fuels. They formed from plants and animals that lived millions of years ago.",
+      "options": {
+        "A": "solar",
+        "B": "fossil",
+        "C": "wooden",
+        "D": "plastic"
+      },
+      "answer": "B",
+      "explanation": "fossil fuels – nhiên liệu hóa thạch."
+    },
+    {
+      "no": 26,
+      "id": 26,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "I get ________ well with all my classmates, so I enjoy going to school.",
+      "options": {
+        "A": "on",
+        "B": "in",
+        "C": "up",
+        "D": "out"
+      },
+      "answer": "A",
+      "explanation": "get on/along (well) with sb – hòa thuận với ai."
+    },
+    {
+      "no": 27,
+      "id": 27,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "There are five students in the group. Lan is the leader, and ________ are members.",
+      "options": {
+        "A": "other",
+        "B": "another",
+        "C": "the other",
+        "D": "the others"
+      },
+      "answer": "D",
+      "explanation": "the others – những cái còn lại."
+    },
+    {
+      "no": 28,
+      "id": 28,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "My mother had to ________ my old coat because it was too big. She made it smaller.",
+      "options": {
+        "A": "ensure",
+        "B": "inherit",
+        "C": "alter",
+        "D": "conserve"
+      },
+      "answer": "C",
+      "explanation": "alter – thay đổi."
+    },
+    {
+      "no": 29,
+      "id": 29,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "It is too dark in this room. Please change the ________ because it doesn't work.",
+      "options": {
+        "A": "light bulb",
+        "B": "school bag",
+        "C": "water bottle",
+        "D": "bus ticket"
+      },
+      "answer": "A",
+      "explanation": "light bulb – bóng đèn."
+    },
+    {
+      "no": 30,
+      "id": 30,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "This app helps me ________ new words quickly.",
+      "options": {
+        "A": "learning",
+        "B": "learn",
+        "C": "learned",
+        "D": "learns"
+      },
+      "answer": "B",
+      "explanation": "help sb + V / to V – giúp ai làm gì."
+    },
+    {
+      "no": 31,
+      "id": 31,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "The Internet has had a ________ impact on the way we live and work. It has changed almost everything.",
+      "options": {
+        "A": "tiny",
+        "B": "harmless",
+        "C": "profound",
+        "D": "useless"
+      },
+      "answer": "C",
+      "explanation": "have a profound impact on – có ảnh hưởng sâu sắc đến."
+    },
+    {
+      "no": 32,
+      "id": 32,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "This cup is too small. Please give me ________ cup.",
+      "options": {
+        "A": "other",
+        "B": "others",
+        "C": "the others",
+        "D": "another"
+      },
+      "answer": "D",
+      "explanation": "another + N (số ít) – một ... khác."
+    },
+    {
+      "no": 33,
+      "id": 33,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "Smartphones have a big ________ on the way teenagers study and talk to each other.",
+      "options": {
+        "A": "invention",
+        "B": "impact",
+        "C": "harmony",
+        "D": "gathering"
+      },
+      "answer": "B",
+      "explanation": "impact (on) – tác động."
+    },
+    {
+      "no": 34,
+      "id": 34,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "Museums help to ________ old paintings so that future visitors can enjoy them.",
+      "options": {
+        "A": "destroy",
+        "B": "alter",
+        "C": "preserve",
+        "D": "ensure"
+      },
+      "answer": "C",
+      "explanation": "conserve = preserve (preserve) – bảo tồn, giữ gìn."
+    },
+    {
+      "no": 35,
+      "id": 35,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "Mai loves spending time ________ her grandparents in the countryside.",
+      "options": {
+        "A": "with",
+        "B": "for",
+        "C": "to",
+        "D": "at"
+      },
+      "answer": "A",
+      "explanation": "spend time/money + with sb – dành thời gian/tiền với ai."
+    },
+    {
+      "no": 36,
+      "id": 36,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "Vietnam wants to ________ its economy and become a modern country.",
+      "options": {
+        "A": "conserve",
+        "B": "inherit",
+        "C": "ensure",
+        "D": "industrialize"
+      },
+      "answer": "D",
+      "explanation": "industrialize (v) – công nghiệp hóa."
+    },
+    {
+      "no": 37,
+      "id": 37,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "Parents can ________ a positive role in helping their children to learn.",
+      "options": {
+        "A": "do",
+        "B": "play",
+        "C": "make",
+        "D": "give"
+      },
+      "answer": "B",
+      "explanation": "play a positive role in sth – đóng vai trò tích cực."
+    },
+    {
+      "no": 38,
+      "id": 38,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "The funny story made everyone ________ loudly.",
+      "options": {
+        "A": "laugh",
+        "B": "to laugh",
+        "C": "laughing",
+        "D": "laughed"
+      },
+      "answer": "A",
+      "explanation": "make sb/sth + V – làm cho ai làm gì."
+    },
+    {
+      "no": 39,
+      "id": 39,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "Cutting down forests and burning fossil fuels are ________ that harm the Earth.",
+      "options": {
+        "A": "light bulbs",
+        "B": "family gatherings",
+        "C": "school lessons",
+        "D": "human activities"
+      },
+      "answer": "D",
+      "explanation": "human activities – hoạt động của con người."
+    },
+    {
+      "no": 40,
+      "id": 40,
+      "section": "PART I. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "A wildlife ________ group works to protect rare animals and their homes.",
+      "options": {
+        "A": "invention",
+        "B": "harmony",
+        "C": "conservation",
+        "D": "emission"
+      },
+      "answer": "C",
+      "explanation": "conservation – sự bảo tồn."
+    },
+    {
+      "no": 41,
+      "id": 41,
+      "section": "PART II. WORD FORMS",
+      "type": "word_form_passage",
+      "title": "Exercise 1",
+      "instruction": "Write the correct form of each word in brackets to complete the passage.",
+      "points": 2,
+      "question": "In the last century, the rapid (1) ________ (INDUSTRIALIZE) of many countries has brought great wealth, but it has also harmed nature. The (2) ________ (EMIT) of harmful gases from factories and cars has a profound impact on our planet. To protect the Earth, we need (3) ________ (SUSTAIN) ways of farming and living. Wildlife (4) ________ (CONSERVE) groups work hard to protect rare animals, and many governments now invest in (5) ________ (RENEW) energy such as wind and solar power.",
+      "sub_items": [
+        {
+          "no": 1,
+          "base_word": "INDUSTRIALIZE",
+          "points": 0.4,
+          "answer": "industrialization",
+          "accepted_answers": [
+            "industrialization",
+            "industrialisation"
+          ],
+          "explanation": "INDUSTRIALIZE → industrialization (n): sự công nghiệp hóa; đứng sau “the rapid”, trước “of”. (chấp nhận: industrialisation)"
+        },
+        {
+          "no": 2,
+          "base_word": "EMIT",
+          "points": 0.4,
+          "answer": "emission",
+          "explanation": "EMIT → emission (n): sự phát thải; sau “The”, động từ “has” chia số ít nên dùng danh từ số ít."
+        },
+        {
+          "no": 3,
+          "base_word": "SUSTAIN",
+          "points": 0.4,
+          "answer": "sustainable",
+          "explanation": "SUSTAIN → sustainable (adj): bền vững; đứng trước danh từ “ways”."
+        },
+        {
+          "no": 4,
+          "base_word": "CONSERVE",
+          "points": 0.4,
+          "answer": "conservation",
+          "explanation": "CONSERVE → conservation (n): sự bảo tồn; “wildlife conservation groups” (danh từ bổ nghĩa cho danh từ)."
+        },
+        {
+          "no": 5,
+          "base_word": "RENEW",
+          "points": 0.4,
+          "answer": "renewable",
+          "explanation": "RENEW → renewable (adj): có thể tái tạo; “renewable energy”."
+        }
+      ],
+      "rubric": "Mỗi ô trống đúng từ chuẩn (bỏ khoảng trắng thừa, không phân biệt hoa/thường): 0.4 điểm; riêng ô (1) chấp nhận cả 'industrialization' và 'industrialisation'; sai chính tả hoặc sai dạng từ/số ít-nhiều: 0 điểm. Tổng tối đa 2.0 điểm."
+    },
+    {
+      "no": 42,
+      "id": 42,
+      "section": "PART II. WORD FORMS",
+      "type": "word_form_passage",
+      "title": "Exercise 2",
+      "instruction": "Write the correct form of each word in brackets to complete the passage.",
+      "points": 2,
+      "question": "Vietnamese culture is rich and colourful. Life in modern cities can be (6) ________ (CHAOS), with heavy traffic and busy streets, so many people look for peace in traditional activities. Tet is a time for big family (7) ________ (GATHER), when relatives share meals and good wishes. These meetings help to build (8) ________ (HARMONY) relationships between generations. Young people also play an important role in the (9) ________ (PRESERVE) of traditional festivals and folk songs. It is difficult to give a clear (10) ________ (DEFINE) of culture, but we can feel it in daily life.",
+      "sub_items": [
+        {
+          "no": 6,
+          "base_word": "CHAOS",
+          "points": 0.4,
+          "answer": "chaotic",
+          "explanation": "CHAOS → chaotic (adj): hỗn loạn; đứng sau “can be”."
+        },
+        {
+          "no": 7,
+          "base_word": "GATHER",
+          "points": 0.4,
+          "answer": "gatherings",
+          "explanation": "GATHER → gatherings (n, số nhiều): các buổi họp mặt; “big family gatherings” (không có mạo từ nên dùng số nhiều)."
+        },
+        {
+          "no": 8,
+          "base_word": "HARMONY",
+          "points": 0.4,
+          "answer": "harmonious",
+          "explanation": "HARMONY → harmonious (adj): hòa thuận; đứng trước danh từ “relationships”."
+        },
+        {
+          "no": 9,
+          "base_word": "PRESERVE",
+          "points": 0.4,
+          "answer": "preservation",
+          "explanation": "PRESERVE → preservation (n): sự bảo tồn; đứng sau “the”, trước “of”."
+        },
+        {
+          "no": 10,
+          "base_word": "DEFINE",
+          "points": 0.4,
+          "answer": "definition",
+          "explanation": "DEFINE → definition (n): định nghĩa; “a clear definition of”."
+        }
+      ],
+      "rubric": "Mỗi ô trống đúng từ chuẩn (bỏ khoảng trắng thừa, không phân biệt hoa/thường): 0.4 điểm; sai chính tả hoặc sai dạng từ/số ít-nhiều: 0 điểm. Tổng tối đa 2.0 điểm."
+    }
+  ]
+}
