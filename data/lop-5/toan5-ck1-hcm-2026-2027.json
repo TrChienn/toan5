@@ -1,0 +1,128 @@
+{
+  "id": "toan5-ck1-hcm-2026-2027",
+  "grade": 5,
+  "title": "Kiểm tra định kỳ cuối học kỳ 1 – Môn Toán lớp 5 (TP.HCM, 2026–2027)",
+  "duration": 35,
+  "total_points": 10,
+  "questions": [
+    {
+      "no": 1,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Phân số $\\frac{207}{100}$ được viết dưới dạng số thập phân là:",
+      "options": {
+        "A": "$20{,}7$",
+        "B": "$2{,}07$",
+        "C": "$2{,}7$",
+        "D": "$0{,}207$"
+      },
+      "answer": "B",
+      "explanation": "$\\frac{207}{100} = 207 : 100 = 2{,}07$."
+    },
+    {
+      "no": 2,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Trong ngày hội thể thao, bốn bạn học sinh tham gia thi bật xa tại chỗ và đạt kết quả như sau:<table><thead><tr><th>Học sinh</th><th>An</th><th>Bình</th><th>Chi</th><th>Dũng</th></tr></thead><tbody><tr><td>Cự li bật xa (m)</td><td>$1{,}52$</td><td>$1{,}65$</td><td>$1{,}6$</td><td>$1{,}57$</td></tr></tbody></table>Bạn nào bật xa nhất?",
+      "options": {
+        "A": "Dũng",
+        "B": "Chi",
+        "C": "Bình",
+        "D": "An"
+      },
+      "answer": "C",
+      "explanation": "So sánh các số thập phân: $1{,}65 > 1{,}60 > 1{,}57 > 1{,}52$. Vậy bạn Bình bật xa nhất."
+    },
+    {
+      "no": 3,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "Làm tròn số thập phân $18{,}466$ đến hàng phần trăm, ta được số nào?",
+      "options": {
+        "A": "$18{,}4$",
+        "B": "$18{,}46$",
+        "C": "$18{,}47$",
+        "D": "$18{,}5$"
+      },
+      "answer": "C",
+      "explanation": "Chữ số ở hàng phần nghìn là $6 \\ge 5$ nên làm tròn lên chữ số hàng phần trăm: $18{,}466 \\approx 18{,}47$."
+    },
+    {
+      "no": 4,
+      "type": "mcq",
+      "points": 0.5,
+      "question": "$26\\,000\\text{ m}^2 = \\dots\\text{ ha}$. Số thích hợp điền vào chỗ chấm là:",
+      "options": {
+        "A": "$260$",
+        "B": "$26$",
+        "C": "$0{,}26$",
+        "D": "$2{,}6$"
+      },
+      "answer": "D",
+      "explanation": "Vì $1\\text{ ha} = 10\\,000\\text{ m}^2$ nên $26\\,000\\text{ m}^2 = 26\\,000 : 10\\,000 = 2{,}6\\text{ ha}$."
+    },
+    {
+      "no": 5,
+      "type": "true_false",
+      "points": 1.0,
+      "question": "Đúng ghi Đ, sai ghi S vào ô trống.",
+      "image": "assets/lop-5/toan5-ck1-hcm-2026-2027-cau-5.svg",
+      "sub_items": [
+        {
+          "key": "a",
+          "text": "Hai cạnh đáy của hình thang $ABCD$ là $AH$ và $DC$.",
+          "answer": false,
+          "explanation": "Sai. Hai cạnh đáy của hình thang $ABCD$ là $AB$ và $DC$; còn $AH$ là đường cao."
+        },
+        {
+          "key": "b",
+          "text": "Số thập phân $45{,}08$ có chữ số $8$ ở hàng phần mười.",
+          "answer": false,
+          "explanation": "Sai. Trong số $45{,}08$, chữ số $0$ ở hàng phần mười, còn chữ số $8$ ở hàng phần trăm."
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "type": "essay",
+      "points": 1.0,
+      "question": "<b>[Phần II – Tự luận]</b> Đặt tính, rồi tính: $6{,}3 \\times 2{,}5$",
+      "final_answer_hint": "Đặt tính vào vở rồi chụp ảnh bài làm (không dùng máy tính cầm tay; có thể gõ thêm kết quả).",
+      "solution": "<b>Bài giải:</b><br>Thực hiện đặt tính nhân hai số thập phân:<br>• $63 \\times 5 = 315$<br>• $63 \\times 2 = 126$ (lùi sang trái một hàng)<br>• Cộng các tích riêng: $315 + 1260 = 1575$<br>• Cả hai thừa số có tổng cộng $2$ chữ số ở phần thập phân nên kết quả là $15{,}75$.<br><b>Đáp số:</b> $15{,}75$."
+    },
+    {
+      "no": 7,
+      "type": "essay",
+      "points": 1.0,
+      "question": "<b>[Phần II – Tự luận]</b> Viết phép tính để tính diện tích hình tam giác dưới đây và ghi kết quả kèm đơn vị đo.",
+      "image": "assets/lop-5/toan5-ck1-hcm-2026-2027-cau-7.svg",
+      "final_answer_hint": "Viết phép tính và kết quả kèm đơn vị đo vào vở rồi chụp ảnh bài làm.",
+      "solution": "<b>Bài giải:</b><br>Hình tam giác có độ dài đáy là $40\\text{ cm}$ và chiều cao tương ứng là $30\\text{ cm}$.<br>Diện tích hình tam giác là:<br>$$40 \\times 30 : 2 = 600\\text{ (cm}^2)$$<br><b>Đáp số:</b> $600\\text{ cm}^2$."
+    },
+    {
+      "no": 8,
+      "type": "essay",
+      "points": 2.0,
+      "question": "<b>[Phần II – Tự luận]</b> Một cửa hàng đóng gạo vào các túi, mỗi túi có $1{,}25\\text{ kg}$ gạo. Đợt thứ nhất cửa hàng đóng được $24$ túi, đợt thứ hai cửa hàng đóng được $16$ túi.<br><br>Để tính tổng khối lượng gạo đã đóng trong cả hai đợt, Lan viết biểu thức sau:<br>$$1{,}25 \\times \\dots\\dots\\dots + 1{,}25 \\times \\dots\\dots\\dots$$<br>Em hãy hoàn thành biểu thức trên rồi tính bằng cách thuận tiện nhất.",
+      "final_answer_hint": "Hoàn thành biểu thức và trình bày các bước tính thuận tiện vào vở rồi chụp ảnh bài làm.",
+      "solution": "<b>Bài giải:</b><br>Hoàn thành biểu thức và tính bằng cách thuận tiện nhất:<br>$$1{,}25 \\times 24 + 1{,}25 \\times 16$$<br>$$= 1{,}25 \\times (24 + 16)$$<br>$$= 1{,}25 \\times 40 = 50\\text{ (kg)}$$<br><b>Đáp số:</b> $50\\text{ kg}$ gạo."
+    },
+    {
+      "no": 9,
+      "type": "essay",
+      "points": 2.0,
+      "question": "<b>[Phần II – Tự luận]</b> Giải các bài toán sau:<br><b>a)</b> <i>(1,0 điểm)</i> Một tấm bảng giới thiệu ngày hội “Sách trao tay” có dạng hình thang, đáy lớn dài $16\\text{ dm}$ và có độ dài gấp đôi đáy bé. Chiều cao của tấm bảng là $6\\text{ dm}$. Tính diện tích tấm bảng.<br><b>b)</b> <i>(1,0 điểm)</i> Nhà trường có $1\\,257$ quyển sách để gửi tặng học sinh vùng khó khăn. Nhà trường đã chuẩn bị $30$ thùng, mỗi thùng có thể chứa $40$ quyển sách. Hỏi nhà trường cần chuẩn bị thêm ít nhất bao nhiêu thùng cùng loại để chứa hết số sách gửi tặng? Giải thích ngắn gọn.",
+      "final_answer_hint": "Trình bày đầy đủ lời giải hai ý a), b) vào vở rồi chụp ảnh bài làm.",
+      "solution": "<b>Bài giải:</b><br><b>a)</b> Độ dài đáy bé của tấm bảng là:<br>$$16 : 2 = 8\\text{ (dm)}$$<br>Diện tích tấm bảng là:<br>$$(16 + 8) \\times 6 : 2 = 72\\text{ (dm}^2)$$<br><b>Đáp số a):</b> $72\\text{ dm}^2$.<br><br><b>b)</b> Số quyển sách $30$ thùng chứa được là:<br>$$30 \\times 40 = 1\\,200\\text{ (quyển)}$$<br>Số quyển sách còn lại chưa có thùng chứa là:<br>$$1\\,257 - 1\\,200 = 57\\text{ (quyển)}$$<br>Ta có: $57 : 40 = 1$ (dư $17$).<br>Vì còn dư $17$ quyển sách nên cần thêm $1$ thùng nữa để chứa nốt số sách này.<br>Vậy nhà trường cần chuẩn bị thêm ít nhất $1 + 1 = 2$ thùng cùng loại.<br><b>Đáp số b):</b> $2$ thùng."
+    },
+    {
+      "no": 10,
+      "type": "essay",
+      "points": 1.0,
+      "question": "<b>[Phần II – Tự luận]</b> Nhà trường dự định làm bồn hoa hình tròn trong sân trường theo một trong hai phương án sau:<ul><li>Phương án 1: Hai bồn hoa, mỗi bồn có bán kính $2\\text{ m}$.</li><li>Phương án 2: Một bồn hoa có bán kính $4\\text{ m}$.</li></ul>Mai cho rằng tổng diện tích hai bồn hoa ở phương án 1 bằng diện tích bồn hoa ở phương án 2 vì tổng độ dài bán kính của hai bồn hoa ở phương án 1 bằng độ dài bán kính của bồn hoa ở phương án 2.<br><br>Em có đồng ý với ý kiến của Mai không? Phương án nào chiếm ít diện tích sân trường hơn? Giải thích ngắn gọn.",
+      "image": "assets/lop-5/toan5-ck1-hcm-2026-2027-cau-10.svg",
+      "final_answer_hint": "Nêu rõ đồng ý hay không đồng ý, chọn phương án chiếm ít diện tích hơn và giải thích ngắn gọn.",
+      "solution": "<b>Bài giải:</b><br>Em không đồng ý với ý kiến của Mai.<br><b>Giải thích:</b><br>• Tổng diện tích hai bồn hoa ở phương án 1 là:<br>$$2 \\times (2 \\times 2 \\times 3{,}14) = 25{,}12\\text{ (m}^2)$$<br>• Diện tích bồn hoa ở phương án 2 là:<br>$$4 \\times 4 \\times 3{,}14 = 50{,}24\\text{ (m}^2)$$<br>Vì $25{,}12\\text{ m}^2 < 50{,}24\\text{ m}^2$ nên phương án 1 chiếm ít diện tích sân trường hơn (chỉ bằng một nửa diện tích của phương án 2).<br><b>Đáp số:</b> Không đồng ý; Phương án 1 chiếm ít diện tích hơn."
+    }
+  ]
+}

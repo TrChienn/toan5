@@ -17,6 +17,15 @@
       "term": "Học kỳ 1",
       "topic": "Đề ôn tập cuối học kỳ I",
       "file": "data/lop-5/bai-tap-ve-nha-2.json"
+    },
+    {
+      "id": "toan5-ck1-hcm-2026-2027",
+      "title": "Kiểm tra định kỳ cuối học kỳ 1 – Môn Toán lớp 5 (TP.HCM, 2026–2027)",
+      "date": "2026-12-22",
+      "duration": 35,
+      "term": "Học kỳ 1",
+      "topic": "Đề ôn tập cuối học kỳ I",
+      "file": "data/lop-5/toan5-ck1-hcm-2026-2027.json"
     }
   ]
 }
