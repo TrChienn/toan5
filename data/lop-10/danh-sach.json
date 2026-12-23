@@ -21,6 +21,15 @@
       "term": "Học kỳ 1",
       "topic": "Tiếng Anh 10",
       "file": "data/lop-10/tieng-anh-10-btvn-2.json"
+    },
+    {
+      "id": "ta10-btvn-3",
+      "title": "Bài tập về nhà 3 – Vocabulary & Structure Review Test (English 10)",
+      "date": "2026-12-23",
+      "duration": 25,
+      "term": "Học kỳ 1",
+      "topic": "Tiếng Anh 10",
+      "file": "data/lop-10/tieng-anh-10-btvn-3.json"
     }
   ]
 }

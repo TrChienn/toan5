@@ -1,0 +1,747 @@
+{
+  "id": "ta10-btvn-3",
+  "grade": 10,
+  "subject": "Tiếng Anh 10",
+  "topic": "Tiếng Anh 10",
+  "title": "Bài tập về nhà 3 – Vocabulary & Structure Review Test (English 10)",
+  "duration": 25,
+  "total_points": 10,
+  "questions": [
+    {
+      "no": 1,
+      "id": 1,
+      "section": "PART 1. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "You are writing a friendly email to an old friend. Which is the best way to begin it?",
+      "options": {
+        "A": "I look forward to your reply.",
+        "B": "I hope you're doing well.",
+        "C": "Best wishes and goodbye for now.",
+        "D": "Thank you for reading this report."
+      },
+      "answer": "B",
+      "explanation": "\"I hope you're doing well.\" là cách mở đầu email thân mật cho bạn bè; các phương án A, C, D đều dùng để kết thúc email hoặc báo cáo."
+    },
+    {
+      "no": 2,
+      "id": 2,
+      "section": "PART 1. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "Minh doesn't download songs. He listens to them directly on the Internet through a ______.",
+      "options": {
+        "A": "bus station",
+        "B": "language course",
+        "C": "post office",
+        "D": "streaming platform"
+      },
+      "answer": "D",
+      "explanation": "streaming platform – nền tảng nghe/xem trực tuyến."
+    },
+    {
+      "no": 3,
+      "id": 3,
+      "section": "PART 1. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "Large international brands ______ the market, so small local shops find it hard to compete.",
+      "options": {
+        "A": "dominate",
+        "B": "preserve",
+        "C": "reflect",
+        "D": "protest"
+      },
+      "answer": "A",
+      "explanation": "dominate (v) – thống trị, chi phối (thị trường)."
+    },
+    {
+      "no": 4,
+      "id": 4,
+      "section": "PART 1. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "The driver was using his phone, and this may ______ a serious accident.",
+      "options": {
+        "A": "result from",
+        "B": "wait for",
+        "C": "result in",
+        "D": "recover from"
+      },
+      "answer": "C",
+      "explanation": "result in + N – dẫn đến, gây ra (phân biệt với result from: bắt nguồn từ)."
+    },
+    {
+      "no": 5,
+      "id": 5,
+      "section": "PART 1. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "Hundreds of people joined a ______ against the plan to cut down the old trees.",
+      "options": {
+        "A": "platform",
+        "B": "genre",
+        "C": "protest",
+        "D": "memory"
+      },
+      "answer": "C",
+      "explanation": "protest (against sth) – cuộc biểu tình / phản đối."
+    },
+    {
+      "no": 6,
+      "id": 6,
+      "section": "PART 1. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "______ tired she is, Lan always reviews new words before bed.",
+      "options": {
+        "A": "No matter how",
+        "B": "No matter what",
+        "C": "Because of how",
+        "D": "So that"
+      },
+      "answer": "A",
+      "explanation": "No matter how + adj/adv + S + V – dù ... đến đâu."
+    },
+    {
+      "no": 7,
+      "id": 7,
+      "section": "PART 1. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "Online libraries have improved the ______ of books: people in small villages can now read them easily.",
+      "options": {
+        "A": "pollution",
+        "B": "accessibility",
+        "C": "difficulty",
+        "D": "price"
+      },
+      "answer": "B",
+      "explanation": "accessibility (n) – khả năng tiếp cận."
+    },
+    {
+      "no": 8,
+      "id": 8,
+      "section": "PART 1. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "We are looking forward to ______ you next summer.",
+      "options": {
+        "A": "see",
+        "B": "saw",
+        "C": "seen",
+        "D": "seeing"
+      },
+      "answer": "D",
+      "explanation": "look forward to + V-ing – mong đợi làm gì."
+    },
+    {
+      "no": 9,
+      "id": 9,
+      "section": "PART 1. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "Nam listens to soft music while studying. He thinks it can ______, so he remembers new words longer.",
+      "options": {
+        "A": "break his promise",
+        "B": "boost his memory",
+        "C": "waste his time",
+        "D": "lose his temper"
+      },
+      "answer": "B",
+      "explanation": "boost one's memory – tăng cường trí nhớ."
+    },
+    {
+      "no": 10,
+      "id": 10,
+      "section": "PART 1. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "Every student can ______ a cleaner school by picking up litter.",
+      "options": {
+        "A": "contribute to",
+        "B": "complain about",
+        "C": "escape from",
+        "D": "laugh at"
+      },
+      "answer": "A",
+      "explanation": "contribute to + N/V-ing – đóng góp vào."
+    },
+    {
+      "no": 11,
+      "id": 11,
+      "section": "PART 1. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "The words of many folk songs ______ the daily life of farmers in the past.",
+      "options": {
+        "A": "allow",
+        "B": "boost",
+        "C": "dominate",
+        "D": "reflect"
+      },
+      "answer": "D",
+      "explanation": "reflect (v) – phản ánh."
+    },
+    {
+      "no": 12,
+      "id": 12,
+      "section": "PART 1. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "My parents allow me ______ to music after I finish my homework.",
+      "options": {
+        "A": "listen",
+        "B": "listening",
+        "C": "to listen",
+        "D": "listened"
+      },
+      "answer": "C",
+      "explanation": "allow sb to V – cho phép ai làm gì."
+    },
+    {
+      "no": 13,
+      "id": 13,
+      "section": "PART 1. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "There is great ______ in Vietnamese food: each region has its own special dishes and flavours.",
+      "options": {
+        "A": "silence",
+        "B": "diversity",
+        "C": "pollution",
+        "D": "distance"
+      },
+      "answer": "B",
+      "explanation": "diversity (n) – sự đa dạng."
+    },
+    {
+      "no": 14,
+      "id": 14,
+      "section": "PART 1. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "It is essential that every student ______ the school rules.",
+      "options": {
+        "A": "following",
+        "B": "to follow",
+        "C": "follow",
+        "D": "followed"
+      },
+      "answer": "C",
+      "explanation": "Cấu trúc giả định: It is essential that + S + V (nguyên thể không to)."
+    },
+    {
+      "no": 15,
+      "id": 15,
+      "section": "PART 1. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "The painting is simple, but it manages to ______ village life: peace, hard work and friendship.",
+      "options": {
+        "A": "capture the essence of",
+        "B": "take no notice of",
+        "C": "take the place of",
+        "D": "run out of"
+      },
+      "answer": "A",
+      "explanation": "capture the essence of sth – nắm bắt/thể hiện đúng tinh túy, bản chất của điều gì."
+    },
+    {
+      "no": 16,
+      "id": 16,
+      "section": "PART 1. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "On the one hand, online music is cheap and easy to find. ______, it may reduce the income of some artists.",
+      "options": {
+        "A": "In other words",
+        "B": "For example",
+        "C": "As a result",
+        "D": "On the other hand"
+      },
+      "answer": "D",
+      "explanation": "On the one hand ... On the other hand ... – Một mặt ... Mặt khác ..."
+    },
+    {
+      "no": 17,
+      "id": 17,
+      "section": "PART 1. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "Hoa was feeling sad, so she listened to some cheerful songs to ______.",
+      "options": {
+        "A": "improve her mood",
+        "B": "lose her way",
+        "C": "break the rules",
+        "D": "miss the bus"
+      },
+      "answer": "A",
+      "explanation": "improve one's mood – cải thiện tâm trạng."
+    },
+    {
+      "no": 18,
+      "id": 18,
+      "section": "PART 1. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "Regular practice is key to ______ a foreign language.",
+      "options": {
+        "A": "master",
+        "B": "mastered",
+        "C": "mastering",
+        "D": "masters"
+      },
+      "answer": "C",
+      "explanation": "be key to + N/V-ing – là chìa khóa cho việc gì."
+    },
+    {
+      "no": 19,
+      "id": 19,
+      "section": "PART 1. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "My grandfather's stories ______ me: they completely changed the way I think about life.",
+      "options": {
+        "A": "took a quick look at",
+        "B": "made an appointment with",
+        "C": "ran out of",
+        "D": "had a profound effect on"
+      },
+      "answer": "D",
+      "explanation": "have a profound effect on sb/sth – có tác động sâu sắc đến ai/cái gì."
+    },
+    {
+      "no": 20,
+      "id": 20,
+      "section": "PART 1. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "The village opens free classes to ______ of singing, so that they will not disappear.",
+      "options": {
+        "A": "replace traditional forms",
+        "B": "preserve traditional forms",
+        "C": "forget traditional forms",
+        "D": "criticise traditional forms"
+      },
+      "answer": "B",
+      "explanation": "preserve traditional forms – bảo tồn các loại hình truyền thống."
+    },
+    {
+      "no": 21,
+      "id": 21,
+      "section": "PART 1. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "Babies cannot speak, but they can ______ by crying or smiling.",
+      "options": {
+        "A": "hide their toys",
+        "B": "solve problems",
+        "C": "follow instructions",
+        "D": "communicate emotions"
+      },
+      "answer": "D",
+      "explanation": "communicate emotions – truyền đạt/bộc lộ cảm xúc."
+    },
+    {
+      "no": 22,
+      "id": 22,
+      "section": "PART 1. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "I used to listen only to pop music, but this app helps me ______ such as jazz and country.",
+      "options": {
+        "A": "delete old messages",
+        "B": "discover new genres",
+        "C": "design new costumes",
+        "D": "protect rare species"
+      },
+      "answer": "B",
+      "explanation": "discover new genres – khám phá các thể loại mới."
+    },
+    {
+      "no": 23,
+      "id": 23,
+      "section": "PART 1. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "Art classes can ______: after joining them, many children have more new and original ideas.",
+      "options": {
+        "A": "damage their eyesight",
+        "B": "waste their energy",
+        "C": "enhance their creativity",
+        "D": "reduce their interest"
+      },
+      "answer": "C",
+      "explanation": "enhance one's creativity – nâng cao sự sáng tạo."
+    },
+    {
+      "no": 24,
+      "id": 24,
+      "section": "PART 1. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "Careless use of fire in dry forests can ______ serious damage.",
+      "options": {
+        "A": "lead to",
+        "B": "look after",
+        "C": "depend on",
+        "D": "run away from"
+      },
+      "answer": "A",
+      "explanation": "lead to + N – dẫn đến, gây ra."
+    },
+    {
+      "no": 25,
+      "id": 25,
+      "section": "PART 1. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "The new school rules ______ phones during lunch time, so we can call our parents then.",
+      "options": {
+        "A": "allow using",
+        "B": "avoid using",
+        "C": "stop using",
+        "D": "refuse using"
+      },
+      "answer": "A",
+      "explanation": "allow + V-ing (khi không có tân ngữ chỉ người) – cho phép làm gì."
+    },
+    {
+      "no": 26,
+      "id": 26,
+      "section": "PART 1. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "The workers stopped working as a ______ against their low pay.",
+      "options": {
+        "A": "reward",
+        "B": "habit",
+        "C": "protest",
+        "D": "festival"
+      },
+      "answer": "C",
+      "explanation": "as a protest against sth – như một hình thức phản đối điều gì."
+    },
+    {
+      "no": 27,
+      "id": 27,
+      "section": "PART 1. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "Instead of buying CDs, many teenagers now pay a monthly fee to a ______ to listen to millions of songs online.",
+      "options": {
+        "A": "recording studio",
+        "B": "streaming platform",
+        "C": "concert hall",
+        "D": "music stand"
+      },
+      "answer": "B",
+      "explanation": "streaming platform – nền tảng nghe nhạc trực tuyến."
+    },
+    {
+      "no": 28,
+      "id": 28,
+      "section": "PART 1. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "Good communication ______ a happy family.",
+      "options": {
+        "A": "is afraid of building",
+        "B": "is tired of building",
+        "C": "is far from building",
+        "D": "is key to building"
+      },
+      "answer": "D",
+      "explanation": "be key to + V-ing – là chìa khóa để xây dựng điều gì."
+    },
+    {
+      "no": 29,
+      "id": 29,
+      "section": "PART 1. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "Our class is very ______: students come from many regions and have different hobbies.",
+      "options": {
+        "A": "diverse",
+        "B": "silent",
+        "C": "similar",
+        "D": "empty"
+      },
+      "answer": "A",
+      "explanation": "diverse (adj) – đa dạng."
+    },
+    {
+      "no": 30,
+      "id": 30,
+      "section": "PART 1. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "My cousin is coming next week. I am really ______ her again.",
+      "options": {
+        "A": "giving up meeting",
+        "B": "worried about meeting",
+        "C": "forgetting about meeting",
+        "D": "looking forward to meeting"
+      },
+      "answer": "D",
+      "explanation": "look forward to + V-ing – rất mong đợi được gặp."
+    },
+    {
+      "no": 31,
+      "id": 31,
+      "section": "PART 1. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "______ hard the exercise is, Tuan never gives up.",
+      "options": {
+        "A": "Even",
+        "B": "No matter how",
+        "C": "Despite",
+        "D": "Because"
+      },
+      "answer": "B",
+      "explanation": "No matter how + adj/adv + S + V – dù bài tập khó đến đâu."
+    },
+    {
+      "no": 32,
+      "id": 32,
+      "section": "PART 1. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "Lifts and ramps improve the ______ of the museum for people in wheelchairs.",
+      "options": {
+        "A": "creativity",
+        "B": "diversity",
+        "C": "accessibility",
+        "D": "memory"
+      },
+      "answer": "C",
+      "explanation": "accessibility (n) – khả năng tiếp cận (dễ di chuyển/sử dụng)."
+    },
+    {
+      "no": 33,
+      "id": 33,
+      "section": "PART 1. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "Moving to a new city had a profound effect ______ her personality.",
+      "options": {
+        "A": "at",
+        "B": "of",
+        "C": "on",
+        "D": "with"
+      },
+      "answer": "C",
+      "explanation": "have a profound effect on sth/sb – có tác động sâu sắc lên ai/cái gì."
+    },
+    {
+      "no": 34,
+      "id": 34,
+      "section": "PART 1. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "Using private cars too much contributes to ______ the air dirtier.",
+      "options": {
+        "A": "making",
+        "B": "make",
+        "C": "made",
+        "D": "makes"
+      },
+      "answer": "A",
+      "explanation": "contribute to + V-ing – góp phần làm cho."
+    },
+    {
+      "no": 35,
+      "id": 35,
+      "section": "PART 1. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "A few very tall buildings ______ the city centre, so people can see them from everywhere.",
+      "options": {
+        "A": "allow",
+        "B": "communicate",
+        "C": "discover",
+        "D": "dominate"
+      },
+      "answer": "D",
+      "explanation": "dominate (v) – nổi trội, bao trùm/thống trị cảnh quan."
+    },
+    {
+      "no": 36,
+      "id": 36,
+      "section": "PART 1. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "The roads are very busy. To stay safe, ______ students wear helmets when they ride electric bikes.",
+      "options": {
+        "A": "it is impossible that",
+        "B": "it is essential that",
+        "C": "it is unlikely that",
+        "D": "it is untrue that"
+      },
+      "answer": "B",
+      "explanation": "it is essential that + S + V (bare) – điều thiết yếu là."
+    },
+    {
+      "no": 37,
+      "id": 37,
+      "section": "PART 1. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "This short film manages to ______ childhood: curiosity, freedom and simple joy.",
+      "options": {
+        "A": "get rid of",
+        "B": "run short of",
+        "C": "keep away from",
+        "D": "capture the essence of"
+      },
+      "answer": "D",
+      "explanation": "capture the essence of sth – nắm bắt được tinh túy/nét đặc trưng cốt lõi của."
+    },
+    {
+      "no": 38,
+      "id": 38,
+      "section": "PART 1. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "______, living in a city offers more jobs. On the other hand, it can be noisy and expensive.",
+      "options": {
+        "A": "On the one hand",
+        "B": "At the same place",
+        "C": "In the end",
+        "D": "For instance"
+      },
+      "answer": "A",
+      "explanation": "On the one hand ... On the other hand ... – Một mặt ... Mặt khác ..."
+    },
+    {
+      "no": 39,
+      "id": 39,
+      "section": "PART 1. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "You are starting an email to a friend: “Dear Mai, I hope you're ______ well.”",
+      "options": {
+        "A": "making",
+        "B": "doing",
+        "C": "taking",
+        "D": "giving"
+      },
+      "answer": "B",
+      "explanation": "be doing well – khỏe mạnh, mọi chuyện ổn thỏa (câu mở đầu email thân mật)."
+    },
+    {
+      "no": 40,
+      "id": 40,
+      "section": "PART 1. MULTIPLE CHOICE",
+      "type": "mcq",
+      "points": 0.15,
+      "question": "Her paintings ______ her love for nature: most of them show forests, rivers and birds.",
+      "options": {
+        "A": "protest",
+        "B": "allow",
+        "C": "reflect",
+        "D": "result"
+      },
+      "answer": "C",
+      "explanation": "reflect (v) – phản ánh, thể hiện."
+    },
+    {
+      "no": 41,
+      "id": 41,
+      "section": "PART 2. WORD FORMATION",
+      "type": "word_form_passage",
+      "title": "Passage 1: Our environment",
+      "instruction": "Use the correct form of the word in brackets to complete each passage.",
+      "points": 2,
+      "question": "Our planet is facing many problems. In many big cities, air and water (1) ________ (POLLUTE) is becoming more serious. Factories and vehicles also make a large (2) ________ (CONTRIBUTE) to climate change. Therefore, it is (3) ________ (ESSENCE) that everyone should take action. We can protect the (4) ________ (DIVERSE) of plants and animals by keeping our forests clean. We should also choose a more (5) ________ (SUSTAIN) way of life, for example by reusing bags and saving energy.",
+      "sub_items": [
+        {
+          "no": 1,
+          "base_word": "POLLUTE",
+          "points": 0.4,
+          "answer": "pollution",
+          "explanation": "POLLUTE → pollution (n): sự ô nhiễm; làm chủ ngữ cùng \"air and water\", đi với động từ số ít \"is\"."
+        },
+        {
+          "no": 2,
+          "base_word": "CONTRIBUTE",
+          "points": 0.4,
+          "answer": "contribution",
+          "explanation": "CONTRIBUTE → contribution (n): sự đóng góp; cấu trúc \"make a large contribution to sth\"."
+        },
+        {
+          "no": 3,
+          "base_word": "ESSENCE",
+          "points": 0.4,
+          "answer": "essential",
+          "explanation": "ESSENCE → essential (adj): thiết yếu; cấu trúc \"it is essential that...\"."
+        },
+        {
+          "no": 4,
+          "base_word": "DIVERSE",
+          "points": 0.4,
+          "answer": "diversity",
+          "explanation": "DIVERSE → diversity (n): sự đa dạng; đứng sau \"the\" và trước \"of\"."
+        },
+        {
+          "no": 5,
+          "base_word": "SUSTAIN",
+          "points": 0.4,
+          "answer": "sustainable",
+          "explanation": "SUSTAIN → sustainable (adj): bền vững; đứng sau \"more\", bổ nghĩa cho \"way of life\"."
+        }
+      ],
+      "rubric": "Mỗi ô trống đúng từ chuẩn (bỏ khoảng trắng thừa, không phân biệt hoa/thường): 0.4 điểm; sai chính tả hoặc sai dạng từ/số ít-nhiều: 0 điểm. Tổng tối đa 2.0 điểm."
+    },
+    {
+      "no": 42,
+      "id": 42,
+      "section": "PART 2. WORD FORMATION",
+      "type": "word_form_passage",
+      "title": "Passage 2: Our culture",
+      "instruction": "Use the correct form of the word in brackets to complete each passage.",
+      "points": 2,
+      "question": "Viet Nam has a rich and (6) ________ (DIVERSITY) culture. Today, the Internet makes traditional music more (7) ________ (ACCESS) to young people. They can listen to folk songs online and use them in new ways to show their (8) ________ (CREATE). Many of these songs express deep (9) ________ (EMOTIONAL) such as love for family and hometown. The (10) ________ (PRESERVE) of these traditions is the duty of everyone.",
+      "sub_items": [
+        {
+          "no": 6,
+          "base_word": "DIVERSITY",
+          "points": 0.4,
+          "answer": "diverse",
+          "explanation": "DIVERSITY → diverse (adj): đa dạng; song song với \"rich\", đứng trước danh từ \"culture\"."
+        },
+        {
+          "no": 7,
+          "base_word": "ACCESS",
+          "points": 0.4,
+          "answer": "accessible",
+          "explanation": "ACCESS → accessible (adj): dễ tiếp cận; cấu trúc \"make sth more accessible to sb\"."
+        },
+        {
+          "no": 8,
+          "base_word": "CREATE",
+          "points": 0.4,
+          "answer": "creativity",
+          "explanation": "CREATE → creativity (n): sự sáng tạo; đứng sau tính từ sở hữu \"their\"."
+        },
+        {
+          "no": 9,
+          "base_word": "EMOTIONAL",
+          "points": 0.4,
+          "answer": "emotions",
+          "explanation": "EMOTIONAL → emotions (n, số nhiều): những cảm xúc; không có mạo từ và theo sau là \"such as ...\"."
+        },
+        {
+          "no": 10,
+          "base_word": "PRESERVE",
+          "points": 0.4,
+          "answer": "preservation",
+          "explanation": "PRESERVE → preservation (n): sự bảo tồn; đứng sau \"The\", trước \"of\"."
+        }
+      ],
+      "rubric": "Mỗi ô trống đúng từ chuẩn (bỏ khoảng trắng thừa, không phân biệt hoa/thường): 0.4 điểm; sai chính tả hoặc sai dạng từ/số ít-nhiều: 0 điểm. Tổng tối đa 2.0 điểm."
+    }
+  ]
+}
